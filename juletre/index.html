@@ -118,7 +118,10 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
     var t = k.dataset.t, plass = tilfeldigPlass(t);
     pynt.push({t: t, x: +plass.x.toFixed(1), y: +plass.y.toFixed(1)}); lagre(); tegn();
     status.textContent = (NAVN[t] || "Pynt") + " er hengt på treet.";
+    lyd(t === "bjelle" ? "tada" : "tink");
   });
+  /* Lyden kommer fra julepynten (lib/jul.js), og spiller bare hvis lyden er slått på */
+  function lyd(navn){ if(window.JulLyd){ window.JulLyd.spill(navn); } }
 
   /* Dra pynten dit du vil (mus og finger) */
   var dra = null;
@@ -148,7 +151,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
 
   document.getElementById("tenn").addEventListener("click", function(){
     tent = !tent; try{ localStorage.setItem(NOKKEL + "-tent", tent ? "1" : "0"); }catch(e){}
-    tegn(); status.textContent = tent ? "Lysene er tent." : "Lysene er slukket.";
+    tegn(); status.textContent = tent ? "Lysene er tent." : "Lysene er slukket."; if(tent){ lyd("akkord"); }
   });
   document.getElementById("angre").addEventListener("click", function(){
     if(!pynt.length){ return; } pynt.pop(); lagre(); tegn(); status.textContent = "Den siste pynten er tatt bort.";
@@ -160,6 +163,6 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:28px}
   tegn();
 })();
 </script>
-<script src="/lib/jul.js?v=2026-11-28b" defer></script>
+<script src="/lib/jul.js?v=2026-11-28d" defer></script>
 </body>
 </html>
