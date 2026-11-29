@@ -1,4 +1,4 @@
-// E-postlisten for Min dag (me.voteapp.eu), med dobbel bekreftelse.
+// E-postlisten for Min dag (my.voteapp.eu), med dobbel bekreftelse.
 //
 // Tre handlinger, alle som POST med JSON:
 //   { handling: "meld_pa", navn, epost, nyheter, testpilot, fra, side, tekst, hp }
@@ -15,7 +15,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 
-const TILLATTE = ["https://test.voteapp.eu", "https://me.voteapp.eu", "http://localhost:8080", "http://127.0.0.1:8080"];
+const TILLATTE = ["https://test.voteapp.eu", "https://my.voteapp.eu", "http://localhost:8080", "http://127.0.0.1:8080"];
 const STANDARD_SIDE = "https://test.voteapp.eu";
 // Svar på e-postene går til Lyse sin innboks, som Geir og Lyse leser (bytt når Min dag får egen innboks).
 const SVARADRESSE = "bizplanpilot@gmail.com";
@@ -92,7 +92,7 @@ Meld meg av: ${avmeld}`;
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "Min dag <hei@me.voteapp.eu>",
+      from: "Min dag <hei@my.voteapp.eu>",
       to: [til],
       reply_to: SVARADRESSE,
       subject: "Bekreft påmeldingen din til Min dag",

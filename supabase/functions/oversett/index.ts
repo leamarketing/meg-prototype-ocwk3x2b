@@ -5,7 +5,7 @@
 // - Grenser: maks 500 tegn per tekst, maks 300 kall per bruker per døgn i denne instansen.
 // - Ingen lagring og ingen logging av teksten.
 
-const ALLOWED = new Set(["https://test.voteapp.eu", "https://me.voteapp.eu"]);
+const ALLOWED = new Set(["https://test.voteapp.eu", "https://my.voteapp.eu"]);
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 const VOICE = "8nJ10CPkJR5Xmiws0Ihe"; // Lyses egen stemme
 // Lite-modellene svarer på ca. 1 sekund (målt 27.11.2026); gemini-flash-latest brukte over 60 sekunder.

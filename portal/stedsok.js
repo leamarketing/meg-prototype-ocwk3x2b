@@ -6,7 +6,7 @@
    Tidssonen hentes med ett oppslag hos Open-Meteo (timezone=auto) når et sted velges, så klokkeslettet regnes
    i lokal tid der man ble født.
    NB: Photon skal brukes med måte (vi søker først etter en pause i skrivingen), og Open-Meteo er gratis for
-   ikke-kommersiell bruk. Før me.voteapp.eu tar betalt, må dette avklares (egen plan eller egen tjener). */
+   ikke-kommersiell bruk. Før my.voteapp.eu tar betalt, må dette avklares (egen plan eller egen tjener). */
 (function(){
   "use strict";
   var API = "https://ws.geonorge.no/stedsnavn/v1/sted";
