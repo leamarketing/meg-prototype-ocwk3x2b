@@ -110,6 +110,15 @@
       transform: translateY(-1px);
     }
 
+    .day-btn:disabled,
+    .day-btn:disabled:hover {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 207, 92, 0.15);
+    }
+
     .day-btn.active {
       background: linear-gradient(135deg, var(--gold), var(--gold-warm));
       color: #1a1104;
@@ -734,18 +743,35 @@
     const modalSpark = document.getElementById("modalSpark");
     const stepIndicator = document.getElementById("stepIndicator");
 
+    // Datolås: en dag kan bare åpnes fra og med sin dato (norsk tid).
+    function apenDag() {
+      const s = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Oslo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      const [y, m, d] = s.split("-").map(Number);
+      if (y > 2026 || (y === 2026 && m === 12 && d >= 24)) return 24;
+      if (y === 2026 && m === 12) return d;
+      return 0;
+    }
+    const OPEN = apenDag();
+
     // Build 1-24 day buttons
     calendarDays.forEach((d, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "day-btn" + (d.day === 24 ? " day-24" : "");
       btn.textContent = d.day;
-      btn.setAttribute("aria-label", `${d.day}. desember: ${d.theme}`);
-      btn.addEventListener("click", () => selectDay(idx));
+      if (d.day > OPEN) {
+        btn.disabled = true;
+        btn.setAttribute("aria-label", `${d.day}. desember: åpnes ${d.day}. desember`);
+        btn.title = `Åpnes ${d.day}. desember`;
+      } else {
+        btn.setAttribute("aria-label", `${d.day}. desember: ${d.theme}`);
+        btn.addEventListener("click", () => selectDay(idx));
+      }
       dayGrid.appendChild(btn);
     });
 
     function selectDay(dayIdx) {
+      if (OPEN === 0 || calendarDays[dayIdx].day > OPEN) return;
       currentDayIndex = dayIdx;
       const dayObj = calendarDays[dayIdx];
 
@@ -797,6 +823,7 @@
       const id = el.getAttribute("data-id");
 
       el.addEventListener("mouseenter", () => {
+        if (OPEN === 0) return;
         const dayObj = calendarDays[currentDayIndex];
         const item = dayObj.lights.find((l) => l.id === id);
         hoverBanner.textContent = item.hover;
@@ -804,6 +831,7 @@
       });
 
       el.addEventListener("focus", () => {
+        if (OPEN === 0) return;
         const dayObj = calendarDays[currentDayIndex];
         const item = dayObj.lights.find((l) => l.id === id);
         hoverBanner.textContent = item.hover;
@@ -821,6 +849,7 @@
       });
 
       el.addEventListener("click", () => {
+        if (OPEN === 0) return;
         const dayObj = calendarDays[currentDayIndex];
         const idx = dayObj.lights.findIndex((l) => l.id === id);
         openModal(idx);
@@ -843,11 +872,13 @@
     });
 
     document.getElementById("prevDayBtn").addEventListener("click", () => {
-      selectDay((currentDayIndex - 1 + calendarDays.length) % calendarDays.length);
+      if (OPEN === 0) return;
+      selectDay(currentDayIndex > 0 ? currentDayIndex - 1 : OPEN - 1);
     });
 
     document.getElementById("nextDayBtn").addEventListener("click", () => {
-      selectDay((currentDayIndex + 1) % calendarDays.length);
+      if (OPEN === 0) return;
+      selectDay(currentDayIndex + 1 < OPEN ? currentDayIndex + 1 : 0);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -879,8 +910,14 @@
       snowContainer.appendChild(flake);
     }
 
-    // Initialize day 1
-    selectDay(0);
+    // Start på dagens luke, eller vis at kalenderen ikke har åpnet ennå
+    if (OPEN > 0) {
+      selectDay(OPEN - 1);
+    } else {
+      dayBadge.textContent = "✨ Lyskalender";
+      dayTitle.textContent = "Kalenderen åpner 1. desember";
+      daySubtitle.textContent = "Første luke tennes ved midnatt. Velkommen tilbake da!";
+    }
   </script>
 </body>
 </html>
