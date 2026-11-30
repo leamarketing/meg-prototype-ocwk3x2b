@@ -61,7 +61,7 @@ async function sendBekreftelse(til: string, navn: string | null, lenke: string, 
     .filter(Boolean);
   const valgHtml = valg.map((v) => `<li style="margin:4px 0">${v}</li>`).join("");
   const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#1d2430;line-height:1.55">
-  <p style="font-size:13px;letter-spacing:1px;color:#5a6372;margin:0 0 8px">MIN DAG · ME.VOTEAPP.EU</p>
+  <p style="font-size:13px;letter-spacing:1px;color:#5a6372;margin:0 0 8px">MIN DAG · MY.VOTEAPP.EU</p>
   <h1 style="font-size:22px;margin:0 0 14px">Bekreft påmeldingen din</h1>
   <p>${hei}</p>
   <p>Noen, forhåpentlig du, skrev inn denne e-postadressen på Min dag og ba om:</p>
