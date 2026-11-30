@@ -110,6 +110,27 @@
       transform: translateY(-1px);
     }
 
+    .dag-bilde {
+      max-width: 640px;
+      margin: 1rem auto 0.5rem;
+      padding: 0 16px;
+    }
+
+    .dag-bilde img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .dag-bilde figcaption {
+      margin-top: 0.7rem;
+      font-size: 1rem;
+      line-height: 1.55;
+      text-align: left;
+    }
+
     .day-btn:disabled,
     .day-btn:disabled:hover {
       opacity: 0.35;
@@ -646,6 +667,10 @@
     <div class="badge" id="dayBadge">✨ Lyskalender • 1. desember</div>
     <h1 id="dayTitle">Den første gnisten</h1>
     <p class="subtitle" id="daySubtitle">Tenn det aller første lyset i desembermørket!</p>
+    <figure class="dag-bilde" id="dayFigure" hidden>
+      <img id="dayImage" alt="" width="1216" height="832" decoding="async">
+      <figcaption id="dayCaption"></figcaption>
+    </figure>
   </header>
 
   <div class="hover-banner" id="hoverBanner">
@@ -753,6 +778,28 @@
     }
     const OPEN = apenDag();
 
+    // Bilde og fortelling bak dagens luke (laget i Artistly, godkjent av Geir)
+    const DAG_BILDER = {
+      2: {
+        base: "bilder/luke02_nisse-skyggedyr",
+        alt: "Tegnet nisse med rød lue sitter på senga og lager skyggedyr av en rein og en rev på veggen med en lommelykt. Nordlys utenfor vinduet.",
+        tekst: "Har du prøvd å lage skyggedyr i det siste? Nissen har. Med én lommelykt og to hender ble soverommet en hel fjellheim: en rein som springer og en rev som lurer seg forbi. I kveld er det din tur. Slukk taklyset, finn en lykt, og se hvem som dukker opp på veggen hjemme hos deg."
+      }
+    };
+    const dayFigure = document.getElementById("dayFigure");
+    const dayImage = document.getElementById("dayImage");
+    const dayCaption = document.getElementById("dayCaption");
+    function visDagBilde(dag) {
+      const b = DAG_BILDER[dag];
+      if (!b) { dayFigure.hidden = true; dayImage.removeAttribute("src"); return; }
+      dayImage.srcset = `${b.base}_480w.webp 480w, ${b.base}_960w.webp 960w, ${b.base}_1216w.webp 1216w`;
+      dayImage.sizes = "(max-width: 680px) 100vw, 640px";
+      dayImage.src = `${b.base}_960w.webp`;
+      dayImage.alt = b.alt;
+      dayCaption.textContent = b.tekst;
+      dayFigure.hidden = false;
+    }
+
     // Build 1-24 day buttons
     calendarDays.forEach((d, idx) => {
       const btn = document.createElement("button");
@@ -780,6 +827,7 @@
         : `✨ Lyskalender • ${dayObj.day}. desember`;
       dayTitle.textContent = dayObj.theme;
       daySubtitle.textContent = dayObj.subtitle;
+      visDagBilde(dayObj.day);
 
       windowWrapper.classList.toggle("julaften-glow", dayObj.day === 24);
 
