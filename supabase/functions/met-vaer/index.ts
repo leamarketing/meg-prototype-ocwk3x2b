@@ -5,8 +5,8 @@
 // Kun GET, kun gyldige koordinater, CORS bare for Min dag-adressene.
 
 const MET = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
-const UA = "me.voteapp.eu Min dag (kontakt: https://test.voteapp.eu)";
-const ALLOWED = new Set(["https://test.voteapp.eu", "https://me.voteapp.eu"]);
+const UA = "my.voteapp.eu Min dag (kontakt: https://test.voteapp.eu)";
+const ALLOWED = new Set(["https://test.voteapp.eu", "https://my.voteapp.eu"]);
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/;
 
 // Enkel minnebuffer i denne instansen, nøkkel = avrundet punkt. Holdes til MET sin Expires.

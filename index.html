@@ -13,7 +13,7 @@
 })();
 </script>
 <script src="/lib/sprak.js?v=2026-11-22j"></script>
-<title>Min dag · me.voteapp.eu (prototype)</title>
+<title>Min dag · my.voteapp.eu (prototype)</title>
 <meta name="description" content="Prototype av Min dag: dagsoversikt, planlegging, middag og handleliste, interesser og fellesskap koblet til saker i VoteApp. Eksempeldata, ingen ekte persondata.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +225,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div class="wrap">
   <div class="langbar"><label for="lang-select"><span aria-hidden="true">&#127760;</span> Språk</label><select id="lang-select"><option value="nb" selected>Norsk</option><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option><option value="zh">中文</option><option value="se">Davvisámegiella (utkast)</option><option value="fkv">Kväänin kieli (utkast)</option></select></div>
-  <div class="demo" role="note"><b>Prototype</b><span id="demo-text">Alt her er eksempeldata for testpersonen «Kari». Ingen ekte persondata lagres eller sendes. Bygget for å prøve ideene i me.voteapp.eu før noe utvikles.</span></div>
+  <div class="demo" role="note"><b>Prototype</b><span id="demo-text">Alt her er eksempeldata for testpersonen «Kari». Ingen ekte persondata lagres eller sendes. Bygget for å prøve ideene i my.voteapp.eu før noe utvikles.</span></div>
 
   <header class="sky" id="sky">
     <canvas id="skycanvas" aria-hidden="true"></canvas>
@@ -247,7 +247,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </header>
   <canvas id="confetti" aria-hidden="true"></canvas>
 
-  <nav class="tabs" aria-label="Deler av me.voteapp.eu">
+  <nav class="tabs" aria-label="Deler av my.voteapp.eu">
     <a href="#dag">Min dag</a>
     <a href="#plan">Hva gjør jeg i dag?</a>
     <a href="#mat">Middag og handleliste</a>
@@ -408,7 +408,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   <!-- HELSE -->
   <section class="view" id="view-helse" aria-labelledby="h-helse" hidden>
-    <div class="note"><b>Viktig:</b> me.voteapp.eu stiller ingen diagnose. Her ser du matvarer som er naturlig rike på det du selv har valgt å følge med på. Snakk med lege eller annet helsepersonell hvis du lurer på om du har en mangel.</div>
+    <div class="note"><b>Viktig:</b> my.voteapp.eu stiller ingen diagnose. Her ser du matvarer som er naturlig rike på det du selv har valgt å følge med på. Snakk med lege eller annet helsepersonell hvis du lurer på om du har en mangel.</div>
     <div class="grid">
       <article class="card">
         <div class="card-head"><h2 id="h-helse">Mine målinger</h2><span class="tag fact">Lagt inn av deg</span></div>
@@ -575,13 +575,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
           </tbody>
         </table></div>
         <ul class="plain">
-          <li><b>Stemmene dine er helt atskilt.</b> Ingenting fra me.voteapp.eu brukes til politisk profilering, annonser eller vekting av stemmer.</li>
+          <li><b>Stemmene dine er helt atskilt.</b> Ingenting fra my.voteapp.eu brukes til politisk profilering, annonser eller vekting av stemmer.</li>
           <li><b>Lagret i EU</b>, kryptert. Helseopplysninger krever ditt eget samtykke. <span class="tag hyp planned">Planlagt i ekte versjon</span></li>
           <li><b>Bare for voksne</b> (18 år og eldre) i første versjon. <span class="tag hyp planned">Planlagt i ekte versjon</span></li>
         </ul>
         <div class="row">
           <button type="button" id="export-btn">Last ned mine data</button>
-          <button type="button" id="delete-btn">Slett alt i me.voteapp.eu</button>
+          <button type="button" id="delete-btn">Slett alt i my.voteapp.eu</button>
         </div>
         <div id="pv-msg" aria-live="polite"></div>
       </article>
@@ -600,7 +600,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
-  <footer>me.voteapp.eu · prototype v0.3 · 13. november 2026 · eksempeldata, ingen ekte persondata · <a href="/portal/">Medlemsportal</a></footer>
+  <footer>my.voteapp.eu · prototype v0.3 · 13. november 2026 · eksempeldata, ingen ekte persondata · <a href="/portal/">Medlemsportal</a></footer>
 </div>
 
 <style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
@@ -1486,7 +1486,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   /* «Last ned mine data» lages i Livet mitt-blokken under; den tar med alle meg-nøkler, også stedet (meg-sted). */
   $("delete-btn").addEventListener("click", function(){
     var box = $("pv-msg"); box.textContent = "";
-    var c = el("div", {"class":"confirm"}); c.appendChild(el("b", null, "Slette alt du har lagt inn i me.voteapp.eu?"));
+    var c = el("div", {"class":"confirm"}); c.appendChild(el("b", null, "Slette alt du har lagt inn i my.voteapp.eu?"));
     c.appendChild(el("span", null, "VoteApp-kontoen og stemmene dine berøres ikke. I prototypen nullstilles bare eksempeldataene."));
     var row = el("div", {"class":"row"}), yes = el("button", {type:"button", "class":"primary"}, "Ja, slett"), no = el("button", {type:"button"}, "Avbryt");
     yes.addEventListener("click", function(){ ["todos","chosen","have","following","interests","joined","sted"].forEach(function(k){ try{ localStorage.removeItem("meg-"+k); }catch(e){} }); cache = {}; renderLokal(); visSted(); box.textContent = ""; box.appendChild(el("p", {"class":"note"}, "Slettet. Last siden på nytt for å starte med eksempeldata igjen.")); });
@@ -1521,7 +1521,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var key = "otd-" + pad(m) + pad(d), cached = store(key);
     if(cached){ return Promise.resolve(cached); }
     if(!window.fetch){ return Promise.reject(new Error("fetch mangler")); }
-    return fetch("https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/events/" + pad(m) + "/" + pad(d), {headers:{"Api-User-Agent":"me.voteapp.eu prototype"}})
+    return fetch("https://api.wikimedia.org/feed/v1/wikipedia/en/onthisday/events/" + pad(m) + "/" + pad(d), {headers:{"Api-User-Agent":"my.voteapp.eu prototype"}})
       .then(function(r){ if(!r.ok){ throw new Error("HTTP " + r.status); } return r.json(); })
       .then(function(j){
         var list = (j.events || []).map(function(e){ var pg = (e.pages || [])[0]; return {y:e.year, t:e.text, u: pg && pg.content_urls && pg.content_urls.desktop ? pg.content_urls.desktop.page : ""}; });
@@ -1607,7 +1607,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var info = el("p", {"class":"muted"}, (window.MegKonto && window.MegKonto.paKonto ? "Planen, middagene, interessene, de store dagene og sangene dine lagres på kontoen din, adskilt fra stemmene dine. Stedet lagres bare på denne enheten. Alt er med når du laster ned, og blir borte fra både enheten og kontoen når du sletter." : "Dine store dager i Livet mitt lagres bare på denne enheten. De er med når du laster ned, og blir borte når du sletter."));
     msg.parentNode.insertBefore(info, msg);
     $("export-btn").addEventListener("click", function(){
-      var data = {laget: new Date().toISOString(), kilde: "me.voteapp.eu prototype, lagret i nettleseren", data: {}};
+      var data = {laget: new Date().toISOString(), kilde: "my.voteapp.eu prototype, lagret i nettleseren", data: {}};
       try{ for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k.indexOf("meg-") === 0 && k.indexOf("meg-otd-") !== 0){ data.data[k.slice(4)] = JSON.parse(localStorage.getItem(k)); } } }catch(e){}
       if(!data.data.dager){ data.data.dager = days; }
       var url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
