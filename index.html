@@ -100,6 +100,15 @@ button:hover{filter:brightness(1.05)}
 .smile{background:var(--soft-sun);border-color:transparent}
 .smile .q{font-family:var(--display);font-size:20px;font-weight:700}
 ul.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.naer-liste{margin:12px 0 8px!important}
+.naer-liste li{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.naer-dag{flex:0 0 46px;text-align:center;font-weight:700;line-height:1.15}
+.naer-dag small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.naer-info{flex:1;min-width:0}
+.naer-info .s{font-size:14px;opacity:.8}
+.naer-info .k{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.naer-info .k button,.naer-info .k a{font-size:13px;padding:3px 9px}
+#naer-kart{height:260px;border-radius:12px;margin-top:8px;border:1px solid var(--line)}
 .todo li{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--surface-2)}
 .todo li label{display:flex;gap:10px;align-items:center;flex:1;min-width:0;cursor:pointer}
 .todo li .time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);min-width:46px}
@@ -373,9 +382,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
         </ul>
         <h4 style="margin:12px 0 4px">Juleting i nærheten</h4>
         <ul class="plain" id="merke-arr"></ul>
-        <p class="muted" id="merke-arr-kilde">Ekte arrangementer fra offentlige oversikter, hentet 28.11.2026. Sjekk tid og sted hos arrangøren før du drar.</p>
+        <p class="muted" id="merke-arr-kilde">Ekte arrangementer fra offentlige oversikter, hentet 01.12.2026. Sjekk tid og sted hos arrangøren før du drar.</p>
         <p class="muted">Senere kan én kalender kobles til med lesetilgang. Appen endrer aldri kalenderen din selv.</p>
         <div class="row"><a class="btn" href="#livet">Dine store dager i Livet mitt</a></div>
+      </article>
+      <article class="card" id="naer-kort">
+        <div class="card-head"><h3>Nær deg denne uka</h3><span class="tag fact">Lokalt</span></div>
+        <p id="naer-sum">Arrangementer de neste sju dagene.</p>
+        <div class="seg" role="group" aria-label="Avstand" id="naer-km"><button type="button" data-km="15" aria-pressed="false">15 km</button><button type="button" data-km="50" aria-pressed="true">50 km</button><button type="button" data-km="150" aria-pressed="false">150 km</button></div>
+        <div class="seg" role="group" aria-label="Type" id="naer-type" style="margin-top:6px"><button type="button" data-type="alle" aria-pressed="true">Alle</button><button type="button" data-type="jul" aria-pressed="false">Jul</button><button type="button" data-type="konsert" aria-pressed="false">Konserter</button><button type="button" data-type="mote" aria-pressed="false">Møter</button><button type="button" data-type="familie" aria-pressed="false">Familie</button></div>
+        <ul class="plain naer-liste" id="naer-liste"></ul>
+        <div class="row"><button type="button" id="naer-kart-knapp" aria-expanded="false" aria-controls="naer-kart">Vis på kart</button></div>
+        <div id="naer-kart" hidden></div>
+        <p class="muted">Offentlige arrangementer fra kommunenes kalendere og Hei Nord-Troms, med lenke til kilden. Plassen på kartet er midten av tettstedet, ikke nøyaktig adresse. «Legg i kalenderen» lager en kalenderfil på telefonen din. Ingenting sendes ut, og ingen registrerer hva du ser på.</p>
+        <p class="muted">Flere julekonserter i hele landet: <a href="https://julekonsert.no/" target="_blank" rel="noopener">julekonsert.no</a></p>
       </article>
       <article class="card">
         <div class="card-head"><h3>Bevegelse i dag</h3><span class="tag fact">Forslag</span></div>
@@ -618,7 +638,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="/lib/medlem-meny.js?v=2026-11-30a"></script>
 <script src="/lib/jul.js?v=2026-11-28d" defer></script>
 <script src="/lib/mybiz.js?v=2026-11-21"></script>
-<script src="/lib/arrangementer.js?v=2026-11-28"></script>
+<script src="/lib/arrangementer.js?v=2026-12-01b"></script>
 <script>
 (function(){
   "use strict";
@@ -1278,6 +1298,93 @@ button:disabled{opacity:.5;cursor:not-allowed}
     });
   }
   renderArr();
+
+  /* ---- «Nær deg denne uka» (01.12.2026): arrangementer innen valgt avstand fra stedet ditt, neste 7 dager.
+     Avstanden regnes på telefonen fra tettstedets midtpunkt (lat/lon i lib/arrangementer.js). Kartet lastes først
+     når du trykker «Vis på kart» (sparer strøm). «Legg i kalenderen» lager en .ics-fil lokalt. Ingenting sendes ut. ---- */
+  (function(){
+    var liste = $("naer-liste"); if(!liste){ return; }
+    var ALLE = window.MEG_ARR || [], km = 50, type = "alle", kart = null, lag = null, visAlle = false;
+    var GRUPPE = {jul:["julemarked","juletre_tenning","julekonsert","jul_familie","julebord_fest"], konsert:["julekonsert","konsert"], mote:["offentlig_mote","horingsfrist"], familie:["jul_familie","kino","juletre_tenning"]};
+    function ukedag(dt){ try{ return dt.toLocaleDateString((window.MegSprak && window.MegSprak.locale) || "nb-NO", {weekday:"short"}); }catch(e){ return ["søn.","man.","tir.","ons.","tor.","fre.","lør."][dt.getDay()]; } }
+    function avstand(a, b){ var r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+      var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+    function utvalg(){
+      var s = hentSted() || STANDARD, fra = isoDag(now), til = isoDag(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 6));
+      return ALLE.filter(function(a){ return typeof a.lat === "number" && (a.til || a.d) >= fra && a.d <= til; })
+        .map(function(a){ return {a:a, km:avstand(s, a)}; })
+        .filter(function(x){ return x.km <= km && (type === "alle" || GRUPPE[type].indexOf(x.a.kat) > -1); })
+        .map(function(x){ x.paagaar = x.a.d < fra; x.dag = x.paagaar ? fra : x.a.d; return x; })
+        /* det som starter i løpet av uka først, så det som allerede er i gang (julemarkeder som varer i ukevis) */
+        .sort(function(x, y){ return (x.paagaar - y.paagaar) || (x.dag < y.dag ? -1 : x.dag > y.dag ? 1 : 0) || x.km - y.km; });
+    }
+    function ics(a){
+      var t = /(\d{1,2}):(\d{2})/.exec(a.tid || ""), d = a.d.replace(/-/g, ""), n = new Date();
+      var stamp = n.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+      var esc = function(s){ return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); };
+      var slutt = /\d{1,2}:\d{2}\s*[–-]\s*(\d{1,2}):(\d{2})/.exec(a.tid || ""), to = function(h){ return (h.length < 2 ? "0" : "") + h; };
+      var start = t ? "DTSTART;TZID=Europe/Oslo:" + d + "T" + to(t[1]) + t[2] + "00" : "DTSTART;VALUE=DATE:" + d;
+      var end = t && slutt && (to(slutt[1]) + slutt[2]) > (to(t[1]) + t[2]) ? "DTEND;TZID=Europe/Oslo:" + d + "T" + to(slutt[1]) + slutt[2] + "00"
+        : (!t && a.til && a.til > a.d ? "DTEND;VALUE=DATE:" + (function(){ var x = new Date(a.til + "T12:00:00"); x.setDate(x.getDate() + 1); return isoDag(x).replace(/-/g, ""); })() : null);
+      /* Norsk tidssone med sommertid, så kalenderen på telefonen viser riktig klokkeslett også utenfor Norge */
+      var TZ = ["BEGIN:VTIMEZONE","TZID:Europe/Oslo","BEGIN:STANDARD","DTSTART:19701025T030000","TZOFFSETFROM:+0200","TZOFFSETTO:+0100","RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU","TZNAME:CET","END:STANDARD",
+        "BEGIN:DAYLIGHT","DTSTART:19700329T020000","TZOFFSETFROM:+0100","TZOFFSETTO:+0200","RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU","TZNAME:CEST","END:DAYLIGHT","END:VTIMEZONE"];
+      var tekst = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//VoteApp//Min dag//NO","CALSCALE:GREGORIAN"].concat(t ? TZ : []).concat(["BEGIN:VEVENT",
+        "UID:" + d + "-" + Math.abs(String(a.navn + a.sted).split("").reduce(function(h, c){ return (h * 31 + c.charCodeAt(0)) | 0; }, 7)) + "@me.voteapp.eu",
+        "DTSTAMP:" + stamp, start].concat(end ? [end] : []).concat(["SUMMARY:" + esc(a.navn), "LOCATION:" + esc(arrSted(a)),
+        "DESCRIPTION:" + esc("Kilde: " + a.url + ". Sjekk tid og sted hos arrangøren."), "URL:" + a.url, "END:VEVENT","END:VCALENDAR"])).join("\r\n");
+      var url = URL.createObjectURL(new Blob([tekst], {type:"text/calendar;charset=utf-8"}));
+      var l = document.createElement("a"); l.href = url; l.download = "arrangement-" + a.d + ".ics"; document.body.appendChild(l); l.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); l.remove(); }, 1000);
+    }
+    function tegnKart(rader){
+      if(!kart || !window.L){ return; }
+      if(lag){ lag.remove(); } lag = window.L.layerGroup().addTo(kart);
+      var s = hentSted() || STANDARD, pk = [[s.lat, s.lon]];
+      window.L.circleMarker([s.lat, s.lon], {radius:6}).addTo(lag).bindPopup(s.type === "posisjon" ? "Din posisjon" : s.navn);
+      rader.forEach(function(x){ pk.push([x.a.lat, x.a.lon]); window.L.marker([x.a.lat, x.a.lon]).addTo(lag).bindPopup(arrDato(x.a.d) + " " + x.a.navn); });
+      kart.fitBounds(pk, {padding:[24, 24], maxZoom:11});
+    }
+    function vis(){
+      var rader = utvalg(), s = hentSted() || STANDARD; liste.textContent = "";
+      $("naer-sum").textContent = rader.length ? rader.length + " arrangementer innen " + km + " km fra " + (s.type === "posisjon" ? "posisjonen din" : s.navn) + " de neste sju dagene."
+        : "Ingen arrangementer i registeret innen " + km + " km fra " + (s.type === "posisjon" ? "posisjonen din" : s.navn) + " de neste sju dagene. Prøv lengre avstand.";
+      rader.slice(0, visAlle ? rader.length : 12).forEach(function(x){
+        var a = x.a, dt = new Date(a.d + "T12:00:00"), li = el("li"), dag = el("div", {"class":"naer-dag"}, x.paagaar ? "Nå" : String(dt.getDate()));
+        dag.appendChild(x.paagaar ? el("small", null, "åpent") : el("small", {"data-ikke-oversett":""}, ukedag(dt))); li.appendChild(dag);
+        var info = el("div", {"class":"naer-info"}); info.appendChild(el("b", {"data-ikke-oversett":""}, a.navn));
+        info.appendChild(el("div", {"class":"s", "data-ikke-oversett":""}, arrSted(a) + (a.til && a.til > a.d ? " · til " + arrDato(a.til) : "") + (a.tid ? " · " + a.tid : "") + (a.ca ? "" : " · ca. " + Math.max(1, Math.round(x.km)) + " km")));
+        var k = el("div", {"class":"k"}), b = el("button", {type:"button"}, "Legg i kalenderen");
+        b.addEventListener("click", function(){ ics(a); }); k.appendChild(b);
+        k.appendChild(el("a", {"class":"btn", href:a.url, target:"_blank", rel:"noopener"}, "Kilde")); info.appendChild(k);
+        li.appendChild(info); liste.appendChild(li);
+      });
+      if(!visAlle && rader.length > 12){
+        var mer = el("li"), mk = el("button", {type:"button"}, "Vis alle");
+        mk.addEventListener("click", function(){ visAlle = true; vis(); }); mer.appendChild(mk); liste.appendChild(mer);
+      }
+      tegnKart(rader);
+    }
+    function velg(gruppe, attr, sett){ var g = $(gruppe); if(!g){ return; } g.addEventListener("click", function(e){ var b = e.target.closest("button"); if(!b){ return; }
+      Array.prototype.forEach.call(g.querySelectorAll("button"), function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); sett(b.getAttribute(attr)); visAlle = false; vis(); }); }
+    velg("naer-km", "data-km", function(v){ km = +v; });
+    velg("naer-type", "data-type", function(v){ type = v; });
+    $("naer-kart-knapp").addEventListener("click", function(){
+      var boks = $("naer-kart"), apen = boks.hidden; boks.hidden = !apen; this.setAttribute("aria-expanded", apen ? "true" : "false");
+      this.textContent = apen ? "Skjul kartet" : "Vis på kart";
+      if(!apen || kart){ if(kart){ setTimeout(function(){ kart.invalidateSize(); }, 50); } return; }
+      function start(){ var s = hentSted() || STANDARD; kart = window.L.map(boks).setView([s.lat, s.lon], 9);
+        window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"© OpenStreetMap"}).addTo(kart); vis(); }
+      if(window.L){ start(); return; }
+      var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = ""; document.head.appendChild(css);
+      var js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = ""; js.onload = start;
+      js.onerror = function(){ boks.textContent = "Kartet kunne ikke lastes. Listen over viser det samme."; }; document.head.appendChild(js);
+    });
+    vis();
+  })();
 
   /* ---- «Hva betyr dagen i dag for meg?»: ferdigskrevne linjer bygget av det som står på siden. Ingen KI. ---- */
   function renderMeaning(){
