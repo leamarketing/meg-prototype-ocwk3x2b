@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rampenissens hemmelige hjelper</title>
+<meta name="description" content="24 rampenisse-ideer for foreldre som trenger inspirasjon. Passordlåst: kun for voksne.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#0d1824; --card:#16283a; --ink:#f2efe8; --muted:#b9c4cf;
+  --line:#2a4256; --gold:#f2c76b; --red:#d9584a; --green:#5fd1a4;
+  --door:#1e3a52; --door-open:#2c5672;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  min-height:100vh}
+a{color:var(--gold)}
+
+/* ---- Passordskjerm ---- */
+.las{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center}
+.las-boks{max-width:380px;width:100%}
+.las-ikon{font-size:4rem;margin:0 0 12px}
+.las h1{font-size:1.6rem;margin:0 0 6px}
+.las p{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.las input{width:100%;font:inherit;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;
+  padding:14px 16px;text-align:center;font-size:1.1rem;letter-spacing:.1em}
+.las input:focus{outline:none;border-color:var(--gold)}
+.las button{width:100%;margin:12px 0 0;font:700 1rem system-ui,sans-serif;background:var(--gold);color:#1b1b1b;border:0;
+  border-radius:10px;padding:14px;cursor:pointer}
+.las button:hover{filter:brightness(1.1)}
+.feil{color:var(--red);font-size:.9rem;margin:8px 0 0;min-height:1.4em}
+.hint{color:var(--muted);font-size:.82rem;margin:16px 0 0}
+
+/* ---- Innhold ---- */
+.innhold{display:none;max-width:720px;margin:0 auto;padding:24px 16px 80px}
+.innhold.vis{display:block}
+.topp{text-align:center;padding:32px 0 20px}
+.topp h1{font-size:2rem;margin:0 0 8px}
+.topp p{color:var(--muted);max-width:50ch;margin:0 auto}
+.seksjon{margin:32px 0 0}
+.seksjon h2{font-size:1.3rem;margin:0 0 12px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.seksjon h2 span{font-size:1.4rem;margin-right:6px}
+.ide{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 10px}
+.ide summary{font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.ide summary::before{content:"";display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--door);
+  border:2px solid var(--line);flex-shrink:0;text-align:center;line-height:24px;font-size:.85rem;font-weight:700;color:var(--gold)}
+.ide[open] summary::before{background:var(--green);border-color:var(--green);color:var(--bg)}
+.ide .detaljer{margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;line-height:1.6}
+.ide .detaljer strong{color:var(--ink)}
+.merke{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.04em}
+.merke.rask{background:#1a3a2a;color:var(--green)}
+.merke.enkel{background:#2a3516;color:#c8d86a}
+.merke.stor{background:#3a2a1a;color:#f0b050}
+.nod{background:var(--red);color:#fff;border-radius:14px;padding:20px 22px;margin:24px 0}
+.nod h3{margin:0 0 8px;font-size:1.1rem}
+.nod ul{margin:8px 0 0;padding:0 0 0 20px}
+.nod li{margin:4px 0}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0}
+.tips h3{margin:0 0 10px;font-size:1.05rem}
+.tips li{margin:6px 0}
+.tilbake{text-align:center;margin:40px 0 0}
+.tilbake a{color:var(--gold);font-size:.95rem}
+
+/* ---- Temaknapp ---- */
+.tema-knapp{position:fixed;top:16px;right:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  border-radius:8px;padding:6px 10px;font-size:.85rem;cursor:pointer;z-index:10}
+</style>
+</head>
+<body>
+
+<!-- Passordlås -->
+<div class="las" id="las">
+  <div class="las-boks">
+    <div class="las-ikon">🔒</div>
+    <h1>Kun for foreldre</h1>
+    <p>Denne siden er for voksne som trenger hjelp med rampenissen. Skriv inn passordet du fikk.</p>
+    <form id="passordskjema">
+      <input type="password" id="passord" placeholder="Passord" autocomplete="off" autofocus>
+      <button type="submit">Lås opp</button>
+    </form>
+    <div class="feil" id="feil"></div>
+    <p class="hint">Tips: Spør en annen forelder i nabolaget.</p>
+  </div>
+</div>
+
+<!-- Selve innholdet (skjult til passord er riktig) -->
+<div class="innhold" id="innhold">
+<div class="topp">
+  <div style="font-size:3rem">🎅</div>
+  <h1>Rampenissens hemmelige hjelper</h1>
+  <p>24 ideer, nødløsninger og tips for foreldre som holder rampenisse-magien i live.</p>
+</div>
+
+<!-- NØDLØSNING -->
+<div class="nod">
+  <h3>🚨 Klokka er 23 og du glemte rampenissen?</h3>
+  <ul>
+    <li><strong>Toalettpapirsporet:</strong> Rull ut litt dopapir fra badet til stua. Legg nissen i enden. 30 sekunder.</li>
+    <li><strong>Tegningen:</strong> Tegn en enkel strekmann på et lite ark. Legg det foran nissen med en blyant. «Nissen har prøvd å tegne familien.»</li>
+    <li><strong>Flyttet seg bare:</strong> Flytt nissen til et nytt sted (oppå kjøleskapet, i skohylla, på toppen av juletreet). Ferdig.</li>
+    <li><strong>Brev:</strong> Skriv en lapp med venstrehånd: «I natt var det så kaldt at eg berre sat og fraus. God morgen!»</li>
+  </ul>
+</div>
+
+<section class="seksjon">
+  <h2><span>⚡</span> Lynraske (under 2 minutter)</h2>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Nissen i kjøleskapet</summary>
+    <div class="detaljer">Sett nissen inn i kjøleskapet, gjerne med en lapp: «Trengte litt frisk luft.» Lukk døra. Barnet finner nissen ved frokost.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Opp ned</summary>
+    <div class="detaljer">Snu noen familiebilder opp ned på veggen. Nissen sitter ved siden av og «ser uskyldig ut».</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Sko-bytte</summary>
+    <div class="detaljer">Flytt familiens sko slik at alle par er blandet. Sett nissen midt i haugen.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Googly-øyne</summary>
+    <div class="detaljer">Sett klistremerke-øyne på melkekartongen, juiceflaska og et eple i kjøleskapet. <strong>Du trenger:</strong> Googly-øyne (kjøp en pakke i starten av desember, holder hele måneden).</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Nissen leser</summary>
+    <div class="detaljer">Legg nissen oppi en av barnas bøker, med boka åpen. Nissen «leste seg i søvn».</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Toalett-sete</summary>
+    <div class="detaljer">Nissen sitter på toalettlokket med et stykke dopapir i hånda og en lapp: «Opptatt!»</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Fisketuren</summary>
+    <div class="detaljer">Fest en tråd (sytråd) til nissen som «fiskestang» ned i vasken eller et glass vann. Legg en fiskekjeks i vannet.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke rask">Rask</span> Marshmallow-bad</summary>
+    <div class="detaljer">Legg nissen i en kopp eller bolle fylt med marshmallows. «Nissen tar boblebad.»</div>
+  </details>
+</section>
+
+<section class="seksjon">
+  <h2><span>🎨</span> Enkle (5 til 10 minutter)</h2>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Rosa melk</summary>
+    <div class="detaljer">Drypp litt rød konditorfarge i melkekartongen kvelden før. Om morgenen er melka rosa. Nissen sitter ved siden av med «uskyldig» mine. <strong>Trygt å drikke,</strong> konditorfarge er matfargestoff.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Snøengel inne</summary>
+    <div class="detaljer">Strø litt mel eller melis på kjøkkenbenken. Legg nissen i midten, og lag «armer og bein» i melet med en gaffel. Snoengel!</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Nissen maler</summary>
+    <div class="detaljer">Legg nissen foran et lite ark med noen tusjer. Tegn et enkelt bilde «fra nissen» (en snømann, et juletre). Barn elsker å se at nissen har «kunstneriske evner».</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Båttur i vasken</summary>
+    <div class="detaljer">Fyll vasken med litt vann. Sett nissen i en plastkopp som «båt». Legg noen legoklosser rundt som «havn».</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Adventsoppgave</summary>
+    <div class="detaljer">Nissen har en lapp med en oppgave til barna: «I dag skal vi bake pepperkaker sammen» eller «I dag bestemmer du hva vi har til middag.» <strong>Bonus:</strong> Barnet føler seg sett.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Tape-fella</summary>
+    <div class="detaljer">Sett noen strips med tape (klisterflata opp) foran barnets dør. Nissen sitter fast i en av dem med en panisk lapp: «HJELP!» <strong>Viktig:</strong> Bruk maskeringstape (den ødelegger ikke gulvet).</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Fotspor i melet</summary>
+    <div class="detaljer">Strø et tynt lag mel på kjøkkenbenken. Lag bitte små «fotspor» med fingertuppen (to prikker for føtter). Fører fra vinduet til nissen.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke enkel">Enkel</span> Selfie-nissen</summary>
+    <div class="detaljer">Ta et morsomt bilde med nissen foran kameraet på en iPad eller telefon (la den stå åpen på bildet). Lapp fra nissen: «Fant denne rare tingsen. Tok bilde av meg selv 14 ganger.»</div>
+  </details>
+</section>
+
+<section class="seksjon">
+  <h2><span>🌟</span> Litt mer (spesielle dager)</h2>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Bakedagen</summary>
+    <div class="detaljer">Sett frem alt dere trenger til å bake (mel, sukker, former). Nissen har en lapp: «I dag baker vi! Jeg har funnet frem alt.» Barnet «hjelper nissen» med å bake. <strong>Fungerer best i helga.</strong></div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Godteri-sporet</summary>
+    <div class="detaljer">Legg en liten sti av Smarties eller rosiner fra barnas seng til et sted der nissen sitter med en liten gave (en liten sjokolade, en tegning, et klistremerke). <strong>Morgenoverraskelse.</strong></div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Filmkveld-invitasjonen</summary>
+    <div class="detaljer">Nissen sitter foran TV-en med en popcornbolle. Lapp: «I kveld skal vi se julefilm sammen. Jeg har valgt.» <strong>Perfekt på en fredag.</strong></div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Juleverksted</summary>
+    <div class="detaljer">Nissen har lagt frem papir, saks, lim og glitter. Lapp: «I dag lager vi julekort til noen vi er glad i.» Barna lager kort som faktisk kan sendes. <strong>To fluer i en smekk:</strong> rampenisse-idé og julekort.</div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Skattejakt</summary>
+    <div class="detaljer">Nissen har gjemt 5 små lapper rundt i huset. Hver lapp har en gåte som leder til neste. Den siste leder til en liten overraskelse (en mandarinklementine, en sjokoladebit). <strong>Tar 10 til 15 min å lage.</strong></div>
+  </details>
+
+  <details class="ide">
+    <summary><span class="merke stor">Litt mer</span> Avskjedsbrevet (julaften)</summary>
+    <div class="detaljer">Siste dag. Nissen etterlater et brev: «Takk for at eg fekk bu hos dykk i desember. Eg har hatt det så fint. No reiser eg tilbake til Nordpolen, men eg kjem att neste år. Husk å vere snille med kvarandre. Klem frå Nansen.» <strong>Gi nissen et navn som passer familien.</strong> Mange barn tar vare på brevet.</div>
+  </details>
+</section>
+
+<section class="seksjon">
+  <h2><span>💡</span> Tips for foreldre</h2>
+
+  <div class="tips">
+    <h3>Etter alder</h3>
+    <ul>
+      <li><strong>1 til 3 år:</strong> Bare flytt nissen til et nytt sted. Barn i denne alderen trenger ikke mer. «Se, nissen har flytta seg!» er nok til å lyse opp hele morgenen.</li>
+      <li><strong>3 til 5 år:</strong> Enkle streker som rosa melk, opp-ned-bilder og fotspor. De elsker å «oppdage» hva nissen har gjort.</li>
+      <li><strong>5 til 8 år:</strong> Nå kan du lage oppgaver og skattejakter. De liker å delta, ikke bare se. Lapper med oppgaver fungerer bra.</li>
+      <li><strong>8 til 10 år:</strong> Noen begynner å tvile. La dem «hjelpe nissen» med småsøsken. Det gir dem en ny rolle i stedet for at magien bare tar slutt.</li>
+    </ul>
+  </div>
+
+  <div class="tips">
+    <h3>Overlevelsestips</h3>
+    <ul>
+      <li><strong>Skriv en liste i starten av desember.</strong> 24 ideer virker mye, men med en ferdig liste trenger du bare å sjekke hva som er neste.</li>
+      <li><strong>Sett en alarm på telefonen</strong> kl. 21:00 hver kveld. «Rampenissen» i kalenderen. Du glemmer ikke.</li>
+      <li><strong>Det trenger ikke være avansert.</strong> Å flytte nissen til et nytt sted er nok de fleste dagene. Strekene er bonusen, ikke kravet.</li>
+      <li><strong>Det er lov å hoppe over en dag.</strong> Nissen kan legge igjen en lapp: «I natt var det så mye snø at eg ikkje kom meg ut.»</li>
+      <li><strong>Nissen trenger ikke bare lage rampestreker.</strong> Noen dager kan nissen gi en kompliment, en tegning, eller foreslå noe hyggelig familien kan gjøre sammen.</li>
+      <li><strong>Bruk helgene til de større tingene.</strong> Mandag til fredag: flytt nissen. Lørdag/søndag: litt ekstra.</li>
+    </ul>
+  </div>
+
+  <div class="tips">
+    <h3>Når barnet begynner å tvile</h3>
+    <ul>
+      <li>Ikke lyg. Si: «Hva tror du selv?» og la barnet komme med sin egen konklusjon.</li>
+      <li>Noen familier lar det eldste barnet bli «nissens hjelper» og ta over for yngre søsken. Det gir ansvar i stedet for skuffelse.</li>
+      <li>Det er helt greit å avslutte tradisjonen når det føles naturlig.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="seksjon">
+  <h2><span>📦</span> Handleliste for hele desember</h2>
+  <div class="tips">
+    <ul>
+      <li>En rampenisse-figur (eller en vanlig liten nisse)</li>
+      <li>En pakke googly-øyne (klistremerke-øyne)</li>
+      <li>Maskeringstape</li>
+      <li>Konditorfarge (rød)</li>
+      <li>Små lappepapir eller Post-it</li>
+      <li>En pose marshmallows</li>
+      <li>Noen få små «gaver» (klistremerker, sjokoladebit, viskelær)</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.88rem;margin:12px 0 0">Alt dette koster under 200 kroner og holder hele desember.</p>
+  </div>
+</section>
+
+<div class="tilbake">
+  <a href="../">&#8592; Tilbake til lyskalenderen</a>
+</div>
+</div>
+
+<script>
+(function(){
+  var PASSORD = 'foreldre2026';
+  var LAGRET_NOKKEL = 'rampelast';
+
+  function sjekk(p){
+    return p === PASSORD;
+  }
+
+  function lasOpp(){
+    document.getElementById('las').style.display = 'none';
+    document.getElementById('innhold').classList.add('vis');
+    try{ sessionStorage.setItem(LAGRET_NOKKEL, '1'); }catch(e){}
+  }
+
+  try{
+    if(sessionStorage.getItem(LAGRET_NOKKEL) === '1') lasOpp();
+  }catch(e){}
+
+  document.getElementById('passordskjema').addEventListener('submit', function(e){
+    e.preventDefault();
+    var inp = document.getElementById('passord');
+    if(sjekk(inp.value)){
+      lasOpp();
+    } else {
+      document.getElementById('feil').textContent = 'Feil passord. Prøv igjen.';
+      inp.value = '';
+      inp.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>
