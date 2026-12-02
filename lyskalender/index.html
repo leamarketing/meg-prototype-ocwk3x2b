@@ -1405,7 +1405,7 @@
       modalKind = "gave";
       markerApnet(g.id);
       const dagObj = calendarDays.find((d) => d.day === g.dag) || calendarDays[currentDayIndex];
-      modalDayTag.textContent = `${dagObj.day}. desember • ${dagObj.theme}`;
+      modalDayTag.textContent = g.dag === 0 ? "En pakke som passer når som helst" : `${dagObj.day}. desember • ${dagObj.theme}`;
       modalSegment.textContent = `🎁 Gave${g.merking ? " • " + g.merking : ""}`;
       modalHover.hidden = true;
       modalTitle.textContent = g.tittel || "Gave";
@@ -1486,7 +1486,9 @@
 
     // Bare pakker fra dager som er åpnet (norsk tid, se datolåset). Ingen fremtidige.
     function velgNyPakke(valgtDag) {
-      const aapne = GAVER.filter((g) => erPakke(g) && Number.isInteger(g.dag) && g.dag >= 1 && g.dag <= OPEN);
+      if (OPEN === 0) return null;
+      // dag 0 = en pakke som passer når som helst, med fra første åpne dag
+      const aapne = GAVER.filter((g) => erPakke(g) && Number.isInteger(g.dag) && g.dag >= 0 && g.dag <= OPEN);
       if (!aapne.length) return null;
       if (forsteValg) {
         forsteValg = false;
