@@ -11,6 +11,8 @@ declare
   v_meg text := nullif(trim(left(p_for_meg, 500)), '');
   v_andre text := nullif(trim(left(p_for_andre, 500)), '');
 begin
+  -- Skjemaet stenger ved midnatt norsk tid mellom 30. og 31. januar 2027, før enkeltønskene slettes (jobber/20270131_slett_jul_onsker.sql)
+  if now() >= timestamptz '2027-01-31 00:00:00+01' then raise exception 'skjemaet er stengt'; end if;
   if coalesce(p_samtykke, false) = false then raise exception 'samtykke mangler'; end if;
   if v_meg is null and v_andre is null then raise exception 'tomt'; end if;
   if p_alder in ('1-6', '7-14') then

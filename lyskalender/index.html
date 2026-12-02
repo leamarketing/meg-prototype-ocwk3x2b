@@ -1229,13 +1229,14 @@
       </fieldset>
       <div class="liten-tekst" id="personvernTekst">
         <p>Lea-Amdal (org.nr. 926929763) er ansvarlig for skjemaet. Vi lagrer aldersgruppe og det du velger eller skriver, uten navn, for å forstå hva folk i ulike aldre ønsker seg. Bare vi som driver siden kan lese svarene. Alle enkeltønsker slettes 31. januar 2027. Da beholder vi bare tall.</p>
-        <p>Vi kan ikke finne igjen ønsket ditt, fordi det ikke er knyttet til deg. Vil du ha noe slettet, skriv til <mark class="mangler">[MANGLER: e-post for personvern]</mark> med det du skrev og omtrent når, så prøver vi. Du kan klage til Datatilsynet. <a href="/liste/personvern.html#onsker">Les mer om personvern for ønskene</a>.</p>
+        <p>Du kan trekke samtykket tilbake når som helst ved å skrive til <mark class="mangler">[MANGLER: e-post for personvern]</mark>. Ønsket er ikke knyttet til deg, så fortell oss hva du skrev og omtrent når, så sletter vi det hvis vi finner det. Du kan klage til Datatilsynet. <a href="/liste/personvern.html#onsker">Les mer om personvern for ønskene</a>.</p>
       </div>
       <label class="sjekk"><input type="checkbox" id="samtykke"> <span>Jeg samtykker til at ønsket lagres uten navn og brukes i samlet statistikk for Min dag og VoteApp. Ikke skriv navn eller annet som viser hvem du er.</span></label>
       <p class="feil-tekst" id="onskeFeil" role="alert" hidden></p>
       <p><button type="submit" class="hoved-knapp">Send ønsket</button></p>
       <p class="takk-tekst" id="onskeTakk" role="status" hidden>Takk! Ønsket ditt er sendt til Julenissen.</p>
     </form>
+    <p id="onskeStengt" role="status" hidden>Ønskeskjemaet er stengt. Takk til alle som sendte inn et ønske.</p>
   </section>
 
   <section class="kort" aria-labelledby="h-snakke">
@@ -1947,8 +1948,18 @@
     });
     // Nettleseren kan gjenopprette valgt alder uten at "change" kjøres
     visSkjemaForAlder(document.getElementById("alder").value);
+    // Skjemaet stenger ved midnatt norsk tid mellom 30. og 31. januar 2027, før enkeltønskene slettes. Serveren stenger samtidig.
+    const ONSKE_STENGER = Date.parse("2027-01-31T00:00:00+01:00");
+    function stengSkjemaHvisFrist() {
+      if (Date.now() < ONSKE_STENGER) { return false; }
+      document.getElementById("onskeskjema").hidden = true;
+      document.getElementById("onskeStengt").hidden = false;
+      return true;
+    }
+    stengSkjemaHvisFrist();
     document.getElementById("onskeskjema").addEventListener("submit", function (e) {
       e.preventDefault();
+      if (stengSkjemaHvisFrist()) { return; }
       const feil = document.getElementById("onskeFeil");
       const takk = document.getElementById("onskeTakk");
       const alder = document.getElementById("alder").value;
