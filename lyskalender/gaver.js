@@ -66,7 +66,7 @@ window.GAVER = [
       hoyde: 1477,
       alt: "Tegnet nisse med rød lue og lykt i et gammelt sjøhus mellom stabler av tørrfisk. Gjennom den åpne døra ligger en båt ved en fjord under grønt nordlys."
     },
-    kilde: "https://lokalhistoriewiki.no/wiki/Havnnes_handelssted (bevillingen 22. august 1795, først bosatt på Rotsund, flyttet til Havnnes før 1800, husene ikke brent høsten 1944 i motsetning til alle andre hus på Uløya, fredet, eksport av tørrfisk). Siden oppgir blant annet Guttorm Friis: Handelsstedet Havnnes, Kongsberg 1987. Boka er ikke åpnet. snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
+    kilde: "https://lokalhistoriewiki.no/wiki/Havnnes_handelssted (bevillingen 22. august 1795, først bosatt på Rotsund, flyttet til Havnnes før 1800, husene ikke brent høsten 1944 i motsetning til alle andre hus på Uløya, fredet, eksport av tørrfisk). snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
     av: "Erling"
   },
   {
