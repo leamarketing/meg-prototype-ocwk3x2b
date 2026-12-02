@@ -203,5 +203,31 @@ window.GAVER = [
     },
     kilde: "Kilder, lest som søkeutdrag 2.12.2026: https://www.npr.org/2006/12/22/6665738/christmas-eve-and-the-birth-of-talk-radio; https://www.radioworld.com/columns-and-views/in-search-of-the-truth-about-fessenden",
     av: "Sigurd Nett"
+  },
+  {
+    id: "ingrid-tre-navn-pa-samme-sted",
+    dag: 6,
+    plassering: "pakke",
+    tittel: "Tre navn på samme sted",
+    merking: "fakta",
+    tekst: [
+      "Nordreisa. Ráisa. Raisi. Ett sted. Tre navn. Tre folk.",
+      "Siden 27. april 2018 har kommunen hatt et samisk og et kvensk navn ved siden av det norske: Ráisa og Raisi. Rundt Lyngenfjorden har nordmenn, samer og kvener levd og arbeidet side om side i hundrevis av år.",
+      "I 2019 fortalte Statens vegvesen om rundt 180 steder i Nord-Norge som hadde fått skilt på flere språk, eller som hadde planer om det. Over 50 av de nye navnene var kvenske.",
+      "Hvilket navn brukte din bestemor?"
+    ],
+    bilde: {
+      base: "bilder/gave_ingrid-tre-navn-pa-samme-sted",
+      bredder: [480, 896],
+      bredde: 896,
+      hoyde: 1088,
+      alt: "Elvedal i vintermørke og blått kveldslys. Mørk elv mellom snø og bjørkeskog, noen røde hus med lys i vinduene, snødekte fjell og grønt nordlys på himmelen."
+    },
+    lyd: {
+      src: "lyd/gave_ingrid-tre-navn-pa-samme-sted.mp3",
+      utskrift: "Nordreisa. Ráisa. Raisi. Nordreisa har tre offisielle navn: på norsk, samisk og kvensk. Rundt Lyngenfjorden har nordmenn, samer og kvener levd side om side i hundrevis av år. I 2019 fortalte Statens vegvesen om rundt 180 steder i Nord-Norge som hadde fått skilt på flere språk, eller som hadde planer om det. Hvilket navn brukte din bestemor?"
+    },
+    kilde: "Lovdata, FOR-2018-04-27-629, fastsettelse av Ráisa som samisk og Raisi som kvensk navn på Nordreisa kommune (https://lovdata.no/dokument/LTII/forskrift/2018-04-27-629). Statens vegvesen, 6. november 2019 (https://www.vegvesen.no/om-oss/presse/aktuelt/lokalt/region-nord/180-nye-steder-i-nord-norge-har-fatt-skilt-pa-flere-sprak/). Visit Lyngenfjord om nordmenn, samer og kvener (https://visit-lyngenfjord.com/kultur-i-nordreisa). Bildet er laget med KI og viser et tenkt sted.",
+    av: "Ingrid"
   }
 ];

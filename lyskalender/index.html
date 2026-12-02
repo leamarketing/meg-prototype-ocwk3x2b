@@ -764,6 +764,11 @@
       margin: 0 0 0.9rem;
     }
 
+    .gave-liten-tekst,
+    .gave-tekst {
+      overflow-wrap: anywhere; /* lange nettadresser i kilder skal ikke gi sidelengs rulling */
+    }
+
     .gave-liten-tekst {
       font-size: 0.85rem;
       line-height: 1.5;
@@ -1374,6 +1379,7 @@
           const d = document.createElement("details");
           const s = document.createElement("summary");
           s.textContent = "Tekst til lyden";
+          d.open = true; // utskriften skal stå synlig ved siden av lyden
           d.appendChild(s);
           d.appendChild(lagTekst("gave-liten-tekst", g.lyd.utskrift));
           mal.appendChild(d);
