@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lyskalender – 1.–24. desember</title>
+  <title>Lyskalender: julekalender med 24 luker i desember</title>
+  <meta name="description" content="Lyskalender er en julekalender fra Min dag, 1. til 24. desember. Åpne en luke hver dag og få historier, bilder og små oppdrag. Ingen sporing og ingen reklame." />
+  <link rel="canonical" href="https://my.voteapp.eu/lyskalender/" />
   <style>
     :root {
       --bg-night: #080d1a;
@@ -764,6 +766,11 @@
       margin: 0 0 0.9rem;
     }
 
+    .gave-liten-tekst,
+    .gave-tekst {
+      overflow-wrap: anywhere; /* lange nettadresser i kilder skal ikke gi sidelengs rulling */
+    }
+
     .gave-liten-tekst {
       font-size: 0.85rem;
       line-height: 1.5;
@@ -1202,7 +1209,7 @@
   </section>
 
   <footer class="bunntekst">
-    <p>Lyskalenderen er laget av Min dag (my.voteapp.eu). Stjernene telles uten navn, og hva du har åpnet huskes bare på denne enheten. Ingen sporing og ingen reklame.</p>
+    <p>Lyskalenderen er julekalenderen fra Min dag (my.voteapp.eu). Stjernene telles uten navn, og hva du har åpnet huskes bare på denne enheten. Ingen sporing og ingen reklame.</p>
     <p><a href="/">Tilbake til Min dag</a></p>
   </footer>
 
@@ -1375,6 +1382,7 @@
           const d = document.createElement("details");
           const s = document.createElement("summary");
           s.textContent = "Tekst til lyden";
+          d.open = true; // utskriften skal stå synlig ved siden av lyden
           d.appendChild(s);
           d.appendChild(lagTekst("gave-liten-tekst", g.lyd.utskrift));
           mal.appendChild(d);
