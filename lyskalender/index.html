@@ -696,6 +696,15 @@
       filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
     }
 
+    .gave-rad.uten-gulv {
+      border-bottom: 0;
+      padding-bottom: 0.2rem;
+    }
+
+    .ny-pakke {
+      margin-top: 2.2rem;
+    }
+
     .gave.liten { width: 64px; }
     .gave.middels { width: 88px; }
     .gave.stor { width: 116px; }
@@ -810,7 +819,7 @@
 
   <header>
     <div class="badge" id="dayBadge">✨ Lyskalender • 1. desember</div>
-    <h1 id="dayTitle">Den første gnisten</h1>
+    <h1 id="dayTitle" tabindex="-1">Den første gnisten</h1>
     <p class="subtitle" id="daySubtitle">Tenn det aller første lyset i desembermørket!</p>
     <figure class="dag-bilde" id="dayFigure" hidden>
       <img id="dayImage" alt="" width="1216" height="832" decoding="async">
@@ -866,6 +875,13 @@
       </button>
     </div>
   </main>
+
+  <!-- Ny pakke til deg: én pakke besøkende ikke har åpnet før (fra dager som er åpnet) -->
+  <section class="gave-hylle ny-pakke" id="nyPakke" aria-labelledby="nyPakkeTittel" hidden>
+    <h2 class="gave-tittel" id="nyPakkeTittel">Ny pakke til deg</h2>
+    <p class="gave-hjelp">Du har ikke åpnet denne før.</p>
+    <div class="gave-rad uten-gulv" id="nyPakkeRad"></div>
+  </section>
 
   <!-- Gaver: pakker i rommet. Fylles av gaver.js for valgt luke -->
   <section class="gave-hylle" id="gaveHylle" aria-labelledby="gaveTittel" hidden>
@@ -927,6 +943,8 @@
     const gaveHylle = document.getElementById("gaveHylle");
     const gaveRad = document.getElementById("gaveRad");
     const modalMedia = document.getElementById("modalMedia");
+    const nyPakke = document.getElementById("nyPakke");
+    const nyPakkeRad = document.getElementById("nyPakkeRad");
     const modalNav = document.getElementById("modalNav");
     const modalClose = document.getElementById("modalClose");
     let modalKind = "lys";
@@ -1069,6 +1087,7 @@
 
     function openGave(g) {
       modalKind = "gave";
+      markerApnet(g.id);
       const dagObj = calendarDays.find((d) => d.day === g.dag) || calendarDays[currentDayIndex];
       modalDayTag.textContent = `${dagObj.day}. desember • ${dagObj.theme}`;
       modalSegment.textContent = `🎁 Gave${g.merking ? " • " + g.merking : ""}`;
@@ -1084,24 +1103,99 @@
       aapneModalVindu();
     }
 
+    function erPakke(g) {
+      return !g.plassering || g.plassering === "pakke";
+    }
+
+    function lagGaveKnapp(g, nr) {
+      const h = gaveHash(String(g.id));
+      const farge = GAVE_FARGER[Number.isInteger(g.farge) && g.farge >= 0 && g.farge < GAVE_FARGER.length ? g.farge : h % GAVE_FARGER.length];
+      const pynt = GAVE_PYNT.includes(g.pynt) ? g.pynt : GAVE_PYNT[(h >>> 3) % GAVE_PYNT.length];
+      const storrelse = GAVE_STORRELSER.includes(g.storrelse) ? g.storrelse : GAVE_STORRELSER[(h >>> 5) % GAVE_STORRELSER.length];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `gave ${storrelse}`;
+      b.setAttribute("aria-label", `Åpne gaven: ${g.tittel || "gave"}`);
+      b.title = `Åpne gaven: ${g.tittel || "gave"}`;
+      b.innerHTML = gaveSvg(farge, pynt, nr);
+      b.addEventListener("click", () => openGave(g));
+      return b;
+    }
+
     function visGaver(dag) {
-      const pakker = GAVER.filter((g) => g.dag === dag && (!g.plassering || g.plassering === "pakke"));
+      const pakker = GAVER.filter((g) => g.dag === dag && erPakke(g));
       gaveHylle.hidden = pakker.length === 0;
       gaveRad.replaceChildren();
-      pakker.forEach((g, i) => {
-        const h = gaveHash(String(g.id));
-        const farge = GAVE_FARGER[Number.isInteger(g.farge) && g.farge >= 0 && g.farge < GAVE_FARGER.length ? g.farge : h % GAVE_FARGER.length];
-        const pynt = GAVE_PYNT.includes(g.pynt) ? g.pynt : GAVE_PYNT[(h >>> 3) % GAVE_PYNT.length];
-        const storrelse = GAVE_STORRELSER.includes(g.storrelse) ? g.storrelse : GAVE_STORRELSER[(h >>> 5) % GAVE_STORRELSER.length];
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `gave ${storrelse}`;
-        b.setAttribute("aria-label", `Åpne gaven: ${g.tittel || "gave"}`);
-        b.title = `Åpne gaven: ${g.tittel || "gave"}`;
-        b.innerHTML = gaveSvg(farge, pynt, i);
-        b.addEventListener("click", () => openGave(g));
-        gaveRad.appendChild(b);
-      });
+      pakker.forEach((g, i) => gaveRad.appendChild(lagGaveKnapp(g, i)));
+      visNyPakke(dag);
+    }
+
+    // ---- Ny pakke til deg: én pakke besøkende ikke har åpnet før ----
+    // Hva som er åpnet huskes bare i denne nettleseren (localStorage). Ingenting sendes noe sted.
+    // Uten lagring (privat modus, blokkert) virker siden likevel: da velges en tilfeldig pakke hver gang.
+    const APNET_NOKKEL = "lyskal-apnede-gaver";
+    let apnetMinne = [];
+    let sisteApnet = null;
+    let nyRekkefolge = null;
+    let forsteValg = true;
+
+    function lesApnet() {
+      try {
+        const v = JSON.parse(localStorage.getItem(APNET_NOKKEL) || "[]");
+        return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function skrivApnet() {
+      try { localStorage.setItem(APNET_NOKKEL, JSON.stringify(apnetMinne)); } catch (e) { /* uten lagring virker siden likevel */ }
+    }
+
+    function markerApnet(id) {
+      sisteApnet = id;
+      if (!apnetMinne.includes(id)) apnetMinne.push(id);
+      skrivApnet();
+    }
+
+    function tilfeldigRekkefolge(liste) {
+      const ider = liste.map((g) => g.id);
+      for (let i = ider.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ider[i], ider[j]] = [ider[j], ider[i]];
+      }
+      return ider;
+    }
+
+    // Bare pakker fra dager som er åpnet (norsk tid, se datolåset). Ingen fremtidige.
+    function velgNyPakke(valgtDag) {
+      const aapne = GAVER.filter((g) => erPakke(g) && Number.isInteger(g.dag) && g.dag >= 1 && g.dag <= OPEN);
+      if (!aapne.length) return null;
+      if (forsteValg) {
+        forsteValg = false;
+        apnetMinne = lesApnet();
+        nyRekkefolge = tilfeldigRekkefolge(aapne);
+        // Alt er åpnet: begynn på nytt ved neste besøk
+        if (aapne.every((g) => apnetMinne.includes(g.id))) {
+          apnetMinne = [];
+          skrivApnet();
+        }
+      }
+      if (nyRekkefolge.length !== aapne.length || aapne.some((g) => !nyRekkefolge.includes(g.id))) {
+        // Nye pakker er kommet til i løpet av besøket: legg dem bakerst
+        aapne.forEach((g) => { if (!nyRekkefolge.includes(g.id)) nyRekkefolge.push(g.id); });
+      }
+      const kandidater = nyRekkefolge
+        .map((id) => aapne.find((g) => g.id === id))
+        .filter((g) => g && !apnetMinne.includes(g.id) && g.id !== sisteApnet && g.dag !== valgtDag);
+      return kandidater[0] || null;
+    }
+
+    function visNyPakke(valgtDag) {
+      const g = velgNyPakke(valgtDag);
+      nyPakke.hidden = !g;
+      nyPakkeRad.replaceChildren();
+      if (g) nyPakkeRad.appendChild(lagGaveKnapp(g, 999));
     }
 
     // Datolås: en dag kan bare åpnes fra og med sin dato (norsk tid).
@@ -1208,9 +1302,20 @@
     }
 
     function closeModal() {
+      const varGave = modalKind === "gave";
+      const fokusVarINyPakke = Boolean(lastFocus) && nyPakkeRad.contains(lastFocus);
       tomModalMedia();
       modalBackdrop.classList.remove("open");
-      if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      if (varGave) {
+        // Gaven er åpnet: vis neste pakke som ikke er åpnet (kan være ingen)
+        visNyPakke(calendarDays[currentDayIndex].day);
+      }
+      if (fokusVarINyPakke) {
+        const neste = nyPakkeRad.querySelector(".gave");
+        (neste || dayTitle).focus();
+      } else if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      }
       lastFocus = null;
     }
 
