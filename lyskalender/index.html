@@ -794,6 +794,38 @@
       font-size: 0.9rem;
     }
 
+    /* Tekst ved pekeren (rutene a til g) */
+    .pekertekst {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 30;
+      max-width: min(280px, calc(100vw - 16px));
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      background: #1a243d;
+      border: 1px solid var(--gold);
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .pekertekst[hidden] {
+      display: none;
+    }
+
+    .modal-hover {
+      margin: 0 0 0.8rem;
+      font-size: 0.95rem;
+      color: var(--gold);
+    }
+
+    .modal-hover[hidden] {
+      display: none;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .gave { transition: none; }
       .gave:hover { transform: none; }
@@ -896,12 +928,16 @@
     <button class="btn-control" id="nextDayBtn" type="button">Neste dag →</button>
   </div>
 
+  <!-- Tekst ved pekeren: vises ved rutene a til g, også ved forstørret skjerm -->
+  <div class="pekertekst" id="pekertekst" role="tooltip" hidden></div>
+
   <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card" id="modalCard">
       <button class="modal-close" id="modalClose" aria-label="Lukk">✕</button>
       <div class="modal-day-tag" id="modalDayTag"></div>
       <div class="modal-segment" id="modalSegment"></div>
+      <p class="modal-hover" id="modalHover" hidden></p>
       <h2 class="modal-title" id="modalTitle"></h2>
       <p class="modal-body" id="modalBody"></p>
       <div class="modal-spark" id="modalSpark"></div>
@@ -1079,6 +1115,7 @@
     }
 
     function aapneModalVindu() {
+      skjulPekertekst();
       if (!modalBackdrop.classList.contains("open")) lastFocus = document.activeElement;
       modalBackdrop.classList.add("open");
       modalCard.scrollTop = 0;
@@ -1091,6 +1128,7 @@
       const dagObj = calendarDays.find((d) => d.day === g.dag) || calendarDays[currentDayIndex];
       modalDayTag.textContent = `${dagObj.day}. desember • ${dagObj.theme}`;
       modalSegment.textContent = `🎁 Gave${g.merking ? " • " + g.merking : ""}`;
+      modalHover.hidden = true;
       modalTitle.textContent = g.tittel || "Gave";
       modalBody.hidden = true;
       modalBody.textContent = "";
@@ -1286,6 +1324,9 @@
 
       modalDayTag.textContent = `${dayObj.day}. desember • ${dayObj.theme}`;
       modalSegment.textContent = `${item.code} • ${item.segment}`;
+      // Uten mus finnes ingen hover: vis «hvem passer det for»-teksten øverst i pop-upen
+      modalHover.textContent = item.hover || "";
+      modalHover.hidden = !(item.hover && ingenHover.matches);
       modalTitle.textContent = item.title;
       modalBody.textContent = item.body;
       modalSpark.textContent = item.spark;
@@ -1400,6 +1441,68 @@
       if (e.shiftKey && document.activeElement === forst) { e.preventDefault(); sist.focus(); }
       else if (!e.shiftKey && document.activeElement === sist) { e.preventDefault(); forst.focus(); }
     });
+
+    // ---- Tekst ved pekeren (hover/fokus). På berøringsskjerm vises teksten øverst i pop-upen ----
+    const pekertekst = document.getElementById("pekertekst");
+    const modalHover = document.getElementById("modalHover");
+    const ingenHover = window.matchMedia("(hover: none)");
+
+    function hoverTekst(id) {
+      if (OPEN === 0) return "";
+      const item = calendarDays[currentDayIndex].lights.find((l) => l.id === id);
+      return item && item.hover ? item.hover : "";
+    }
+
+    // Plasseres ved pekeren og holdes innenfor skjermen: snur til andre siden ved kanten
+    function plasserPekertekst(x, y) {
+      const m = 8;
+      // Mål først ved 0,0, ellers bryter en boks nær kanten teksten annerledes enn den måles
+      pekertekst.style.left = "0px";
+      pekertekst.style.top = "0px";
+      const b = pekertekst.offsetWidth;
+      const h = pekertekst.offsetHeight;
+      let left = x + 14;
+      let top = y + 18;
+      if (left + b > innerWidth - m) left = x - b - 14;
+      if (top + h > innerHeight - m) top = y - h - 14;
+      pekertekst.style.left = Math.max(m, Math.min(left, innerWidth - b - m)) + "px";
+      pekertekst.style.top = Math.max(m, Math.min(top, innerHeight - h - m)) + "px";
+    }
+
+    function skjulPekertekst() {
+      pekertekst.hidden = true;
+    }
+
+    function visPekertekst(id, x, y) {
+      const tekst = hoverTekst(id);
+      if (!tekst) { skjulPekertekst(); return; }
+      pekertekst.textContent = tekst;
+      pekertekst.hidden = false;
+      plasserPekertekst(x, y);
+    }
+
+    document.querySelectorAll("[data-id]").forEach((el) => {
+      const id = el.getAttribute("data-id");
+      el.setAttribute("aria-describedby", "pekertekst");
+      el.addEventListener("mouseenter", (e) => {
+        if (!ingenHover.matches) visPekertekst(id, e.clientX, e.clientY);
+      });
+      el.addEventListener("mousemove", (e) => {
+        if (!pekertekst.hidden && !ingenHover.matches) plasserPekertekst(e.clientX, e.clientY);
+      }, { passive: true });
+      el.addEventListener("mouseleave", skjulPekertekst);
+      el.addEventListener("focus", () => {
+        if (!el.matches(":focus-visible")) return; // fokus fra et museklikk skal ikke vise den
+        const r = el.getBoundingClientRect();
+        visPekertekst(id, r.left + r.width / 2, r.bottom - 6);
+      });
+      el.addEventListener("blur", skjulPekertekst);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !pekertekst.hidden) skjulPekertekst();
+    });
+    window.addEventListener("wheel", skjulPekertekst, { passive: true });
+    window.addEventListener("touchmove", skjulPekertekst, { passive: true });
 
     // Toggle room lights
     const toggleDarkBtn = document.getElementById("toggleDarkBtn");
