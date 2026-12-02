@@ -1,4 +1,4 @@
-// Velkomstserien for Min dag (me.voteapp): fem e-poster i prøveuka, sendt via Resend fra me.voteapp.eu.
+// Velkomstserien for Min dag (my.voteapp): fem e-poster i prøveuka, sendt via Resend fra my.voteapp.eu.
 // Kalles av timeren hver time med en hemmelig nøkkel (?key=..., sha256 i public.app_secrets).
 // Moduser (POST-body {"mode": ...}):
 //   "dry"  : viser hva som ville blitt sendt nå, sender ingenting.
@@ -12,9 +12,9 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 const resendApiToken = Deno.env.get("RESEND_API_KEY") || "";
-const FROM = "Geir i Min dag <geir@me.voteapp.eu>";
+const FROM = "Geir i Min dag <geir@my.voteapp.eu>";
 const REPLY_TO = "bizplanpilot@gmail.com";
-const SITE = "https://test.voteapp.eu";
+const SITE = "https://my.voteapp.eu";
 const DAY = 86400000;
 
 type Mail = { key: string; from: number; to: number; marketing: boolean; subject: (n: string) => string; pre: string; body: string[]; button: [string, string]; after?: string[] };
