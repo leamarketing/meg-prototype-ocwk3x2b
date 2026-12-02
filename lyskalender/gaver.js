@@ -54,7 +54,7 @@ window.GAVER = [
     tittel: "Tørrfiskens julereise",
     merking: "Mat og handel (fakta, kilder under)",
     tekst: [
-      "Ute på sørspissen av Uløya i Nordreisa ligger Havnnes handelssted. I 1795 fikk Tomas A. Lyng kongelig bevilling til å drive handel. Høsten 1944 ble de andre husene på øya brent, men husene på Havnnes ble stående. I dag er stedet fredet, og folk foredler fortsatt fisk og sender tørrfisk ut i verden.",
+      "Ute på sørspissen av Uløya i Nordreisa ligger Havnnes handelssted. I 1795 fikk Tomas A. Lyng kongelig bevilling til å drive handel, og før 1800 hadde han og Ovidia Fredrikke flyttet til Havnnes. Høsten 1944 ble de andre husene på øya brent, men husene på Havnnes ble stående. I dag er stedet fredet, og folk foredler fortsatt fisk og sender tørrfisk ut i verden.",
       "Hobbyen min er matens vei: hvor maten kommer fra, hvem som lager den, og hvordan den binder mennesker sammen på tvers av hav. Tørrfisken trenger bare luft og tid, og blir gjerne ferdig på to til fire måneder. Klippfisken er den yngre slektningen. Den blir både saltet og tørket, og i Brasil kalles den bacalhau.",
       "Tørrfisken fra Havnnes reiser blant annet til Italia. Klippfisken fra Norge reiser til Brasil, der mange spiser bacalhau til jul og nyttår. To fisker, to reiser, og begge begynner i det kalde vannet her nord.",
       "God jul fra Erling."
@@ -63,10 +63,10 @@ window.GAVER = [
       base: "bilder/gave_erling-torrfiskens-julereise",
       bredder: [480, 960, 1216],
       bredde: 1216,
-      hoyde: 1476,
-      alt: "Tegnet nisse med rød lue står under trehjeller med fisk. I bakgrunnen ligger en liten båt ved en fjord, og nordlyset lyser over snødekte fjell."
+      hoyde: 1477,
+      alt: "Tegnet nisse med rød lue og lykt i et gammelt sjøhus mellom stabler av tørrfisk. Gjennom den åpne døra ligger en båt ved en fjord under grønt nordlys."
     },
-    kilde: "lokalhistoriewiki.no/wiki/Havnnes_handelssted (1795, 1944, fredet, eksport), snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
+    kilde: "https://lokalhistoriewiki.no/wiki/Havnnes_handelssted (bevillingen 22. august 1795, først bosatt på Rotsund, flyttet til Havnnes før 1800, husene ikke brent høsten 1944 i motsetning til alle andre hus på Uløya, fredet, eksport av tørrfisk). Siden oppgir blant annet Guttorm Friis: Handelsstedet Havnnes, Kongsberg 1987. Boka er ikke åpnet. snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
     av: "Erling"
   },
   {
@@ -145,6 +145,22 @@ window.GAVER = [
     av: "Verdandi"
   },
   {
+    id: "fra-lofoten-til-maragogi",
+    dag: 18,
+    plassering: "pakke",
+    tittel: "Fra Lofoten til Maragogi",
+    merking: "Mat og handel (fakta, kilder under). De to bordene er fantasi.",
+    tekst: [
+      "Lofoten er så kjent for tørrfisken sin at navnet er beskyttet. Torsken henger på hjell til vind og kulde har gjort jobben. Her i Nordreisa har vi vår egen fiskehistorie. Tomas A. Lyng fikk kongelig bevilling til handel i 1795, og før 1800 hadde han og kona flyttet til Havnnes på Uløya. Lokalhistoriewiki forteller at det også er eksportert tørrfisk derfra.",
+      "Klippfisken er en annen slektning. Den blir saltet og tørket, og på portugisisk heter torsken bacalhau. På 1800-tallet begynte en handel som er vakker å tenke på: norsk klippfisk ble byttet mot brasiliansk kaffe. Regjeringen skrev i 2024 at Brasil er det nest viktigste markedet for norsk klippfisk, etter Portugal, og at det meste som går dit, er klippfisk av sei.",
+      "Jeg ser for meg to bord denne kvelden. På det ene, i nord, er det mørkt ute og kaffen er varm. På det andre, i Maragogi, står døra åpen mot havet, og en gryte med fisk settes fram. Folkene ved bordene har aldri møttes. Likevel har de smakt på hverandres land i over hundre år.",
+      "Kanskje du kan løfte kaffekoppen i kveld og sende en tanke til den andre siden av havet.",
+      "God jul fra Astrid."
+    ],
+    kilde: "Regjeringen 18.11.2024 (bytte mot kaffe på 1800-tallet, nest viktigste marked, sei): https://www.regjeringen.no/no/aktuelt/brasil-et-voksende-marked-for-norsk-sjomat/id3074796/ ; Store norske leksikon om klippfisk (saltet og tørket, bacalhau): https://snl.no/klippfisk ; Store norske leksikon om tørrfisk (beskyttet navn, hjell): https://snl.no/tørrfisk ; Lokalhistoriewiki om Havnnes (bevilling 1795, flytting til Havnnes før 1800, eksport av tørrfisk): https://www.lokalhistoriewiki.no/wiki/Havnnes_handelssted",
+    av: "Astrid"
+  },
+  {
     id: "runa-runenes-hemmelighet",
     dag: 2,
     plassering: "pakke",
@@ -203,21 +219,5 @@ window.GAVER = [
     },
     kilde: "Kilder, lest som søkeutdrag 2.12.2026: https://www.npr.org/2006/12/22/6665738/christmas-eve-and-the-birth-of-talk-radio; https://www.radioworld.com/columns-and-views/in-search-of-the-truth-about-fessenden",
     av: "Sigurd Nett"
-  },
-  {
-    id: "fra-lofoten-til-maragogi",
-    dag: 18,
-    plassering: "pakke",
-    tittel: "Fra Lofoten til Maragogi",
-    merking: "Mat og handel (fakta, kilder under). De to bordene er fantasi.",
-    tekst: [
-      "Lofoten er så kjent for tørrfisken sin at navnet er beskyttet. Torsken henger på hjell til vind og kulde har gjort jobben. Her i Nordreisa har vi vår egen fiskehistorie: på Havnnes på Uløya ble det gitt bevilling til handel i 1795, og derfra ble det sendt tørrfisk ut i verden.",
-      "Klippfisken er en annen slektning. Den blir saltet og tørket, og på portugisisk heter torsken bacalhau. På 1800-tallet begynte en handel som er vakker å tenke på: norsk klippfisk ble byttet mot brasiliansk kaffe. Regjeringen skrev i 2024 at Brasil er det nest viktigste markedet for norsk klippfisk, etter Portugal, og at det meste som går dit, er klippfisk av sei.",
-      "Jeg ser for meg to bord denne kvelden. På det ene, i nord, er det mørkt ute og kaffen er varm. På det andre, i Maragogi, står døra åpen mot havet, og en gryte med fisk settes fram. Folkene ved bordene har aldri møttes. Likevel har de smakt på hverandres land i over hundre år.",
-      "Kanskje du kan løfte kaffekoppen i kveld og sende en tanke til den andre siden av havet.",
-      "God jul fra Astrid."
-    ],
-    kilde: "Regjeringen 18.11.2024 (bytte mot kaffe på 1800-tallet, nest viktigste marked, sei): https://www.regjeringen.no/no/aktuelt/brasil-et-voksende-marked-for-norsk-sjomat/id3074796/ ; Store norske leksikon om klippfisk (saltet og tørket, bacalhau): https://snl.no/klippfisk ; Store norske leksikon om tørrfisk (beskyttet navn, hjell): https://snl.no/tørrfisk ; Lokalhistoriewiki om Havnnes (bevilling 1795, eksport av tørrfisk): https://www.lokalhistoriewiki.no/wiki/Havnnes_handelssted",
-    av: "Astrid"
   }
 ];
