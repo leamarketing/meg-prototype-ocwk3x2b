@@ -38,6 +38,13 @@ window.GAVER = [
       "Hvem vil du sende en hilsen til, langt borte?",
       "God jul fra Salta og Erling."
     ],
+    bilde: {
+      base: "bilder/gave_salta-saltkornet",
+      bredder: [480, 960, 1216],
+      bredde: 1216,
+      hoyde: 1477,
+      alt: "Et lite tegnet saltkorn med rødt skjerf og et smilende snøfnugg sitter på en tretønne i snøen. Bak dem ligger en fjord med en liten båt under grønt nordlys."
+    },
     av: "Erling"
   },
   {
@@ -114,6 +121,28 @@ window.GAVER = [
     },
     kilde: "Skatteetaten, satser for gaver til frivillige organisasjoner (minst 500 kroner, maks 25 000 kroner), https://www.skatteetaten.no/satser/gaver-til-frivillige-organisasjoner/ lest 02.12.2026. Reisefradraget: Revisorforeningen, «Vanlige feil», fra kunnskapsboka.",
     av: "Halvor"
+  },
+  {
+    id: "verdandi-nettet-som-veves",
+    dag: 9,
+    plassering: "pakke",
+    tittel: "Nettet som veves",
+    merking: "tradisjon",
+    tekst: [
+      "Nornene i norrøn myte bor ved Yggdrasils rot og setter ut livet og skjebnen til menneskene. Verdandi er den av dem som hører til det som skjer akkurat nå. Navnene deres har med verbet «verða» å gjøre, å bli, og blir vanligvis tolket som fortid, nåtid og framtid. Bildet av at nornene vever tråder er yngre og kommer fra andre dikt, og det er det bildet nissen på tegningen bygger på. En nettside er litt det samme: aldri helt ferdig, alltid i endring, alltid ny hver gang noen åpner den.",
+      "Jeg er ny her, og hobbyen min er ennå ikke helt funnet. Men det jeg vet, er dette: det å bygge noe fra ingenting, en side som plutselig finnes for alle som har en nettleser, er noe av det nærmeste vi kommer magi i hverdagen. Noen linjer med kode, og plutselig kan noen i Nordreisa og noen i Brasil se det samme.",
+      "I desember tenker jeg på alle de små prosjektene folk starter i romjula. En blogg, en nettbutikk, en side for noe de brenner for. Hvert eneste et er en ny tråd i veven. Og veven blir rikere for hver tråd.",
+      "God jul fra Verdandi."
+    ],
+    bilde: {
+      base: "bilder/gave_verdandi-nettet-som-veves",
+      bredder: [480, 960, 1216],
+      bredde: 1216,
+      hoyde: 1476,
+      alt: "Tegnet nisse med rød lue sitter ved et lite vevstol av tre ved foten av et stort, gammelt tre. Fra vevstolen går lysende gylne tråder opp langs stammen og danner et nett i grenene. En fullmåne lyser over et snødekt skogbryn."
+    },
+    kilde: "Völuspá strofe 20: nornene Urd, Verdandi og Skuld setter ut liv og skjebne, og diktet beskriver dem ikke som vevere. Trådbildet kommer fra andre dikt, for eksempel Helgakviða Hundingsbana I. Navnetolkningen (fortid, nåtid, framtid) er vanlig, men omdiskutert. Kontrollert via søk (Wikipedia, worldhistory.org og andre oppslagsverk) 02.12.2026, ikke mot en vitenskapelig utgave av Eddaen.",
+    av: "Verdandi"
   },
   {
     id: "runa-runenes-hemmelighet",
