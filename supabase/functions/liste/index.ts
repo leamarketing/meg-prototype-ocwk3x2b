@@ -16,7 +16,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 });
 
 const TILLATTE = ["https://test.voteapp.eu", "https://my.voteapp.eu", "http://localhost:8080", "http://127.0.0.1:8080"];
-const STANDARD_SIDE = "https://test.voteapp.eu";
+const STANDARD_SIDE = "https://my.voteapp.eu";
 // Svar på e-postene går til Lyse sin innboks, som Geir og Lyse leser (bytt når Min dag får egen innboks).
 const SVARADRESSE = "bizplanpilot@gmail.com";
 const RYDD_ETTER_DAGER = 30; // ubekreftede påmeldinger slettes etter så mange dager
