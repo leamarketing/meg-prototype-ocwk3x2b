@@ -966,6 +966,25 @@
       flex: none;
     }
 
+    .kort fieldset {
+      border: 0;
+      margin: 0.9rem 0 0;
+      padding: 0;
+    }
+
+    .kort legend {
+      padding: 0;
+      font-weight: 600;
+    }
+
+    .kort fieldset .sjekk {
+      margin: 0.5rem 0 0;
+    }
+
+    #personvernTekst {
+      margin-top: 1rem;
+    }
+
     .kort select:focus-visible,
     .kort textarea:focus-visible,
     .kort input:focus-visible,
@@ -1186,16 +1205,30 @@
         <option value="40-59">40 til 59 år</option>
         <option value="60-120">60 år og eldre</option>
       </select>
-      <p class="liten-tekst" id="barnTekst" hidden>Er du under 13 år, fyll ut sammen med en voksen.</p>
-      <label for="forMeg">Hva ønsker du deg mest? Noe man ikke kan kjøpe teller også.</label>
-      <textarea id="forMeg" rows="2" maxlength="500"></textarea>
-      <label for="forAndre">Hva ønsker du for noen andre?</label>
-      <textarea id="forAndre" rows="2" maxlength="500"></textarea>
+      <p class="liten-tekst" id="barnTekst" hidden>Er du under 13 år, må mamma, pappa eller en annen med foreldreansvar si ja før du sender. Velg ett av forslagene under.</p>
+      <div id="fritekst">
+        <label for="forMeg">Hva ønsker du deg mest? Noe man ikke kan kjøpe teller også.</label>
+        <textarea id="forMeg" rows="2" maxlength="500"></textarea>
+        <label for="forAndre">Hva ønsker du for noen andre?</label>
+        <textarea id="forAndre" rows="2" maxlength="500"></textarea>
+      </div>
+      <fieldset id="faste" hidden>
+        <legend>Hva ønsker du deg mest?</legend>
+        <label class="sjekk"><input type="radio" name="fastValg" value="Mer tid sammen"> <span>Mer tid sammen</span></label>
+        <label class="sjekk"><input type="radio" name="fastValg" value="Noen å leke med"> <span>Noen å leke med</span></label>
+        <label class="sjekk"><input type="radio" name="fastValg" value="Ro hjemme"> <span>Ro hjemme</span></label>
+        <label class="sjekk"><input type="radio" name="fastValg" value="At noen har det bedre"> <span>At noen har det bedre</span></label>
+      </fieldset>
+      <div class="liten-tekst" id="personvernTekst">
+        <p>Lea-Amdal (org.nr. 926929763) er ansvarlig for skjemaet. Vi lagrer aldersgruppe og det du velger eller skriver, uten navn, for å forstå hva folk i ulike aldre ønsker seg. Bare vi som driver siden kan lese svarene. Alle enkeltønsker slettes 31. januar 2027. Da beholder vi bare tall.</p>
+        <p>Du kan trekke samtykket tilbake når som helst ved å skrive til <a href="mailto:admin@leasupport.com">admin@leasupport.com</a>. Ønsket er ikke knyttet til deg, så fortell oss hva du skrev og omtrent når, så sletter vi det hvis vi finner det. Du kan klage til Datatilsynet. <a href="/liste/personvern.html#onsker">Les mer om personvern for ønskene</a>.</p>
+      </div>
       <label class="sjekk"><input type="checkbox" id="samtykke"> <span>Jeg samtykker til at ønsket lagres uten navn og brukes i samlet statistikk for Min dag og VoteApp. Ikke skriv navn eller annet som viser hvem du er.</span></label>
       <p class="feil-tekst" id="onskeFeil" role="alert" hidden></p>
       <p><button type="submit" class="hoved-knapp">Send ønsket</button></p>
       <p class="takk-tekst" id="onskeTakk" role="status" hidden>Takk! Ønsket ditt er sendt til Julenissen.</p>
     </form>
+    <p id="onskeStengt" role="status" hidden>Ønskeskjemaet er stengt. Takk til alle som sendte inn et ønske.</p>
   </section>
 
   <section class="kort" aria-labelledby="h-snakke">
@@ -1886,20 +1919,51 @@
     });
 
     // Ønskeskjemaet (samme som i den gamle kalenderen)
+    // Barn (1-6 og 7-14) får faste valg i stedet for fri tekst. Samme regel gjelder i jul_send_onske på serveren.
+    const FASTE_VALG = ["Mer tid sammen", "Noen å leke med", "Ro hjemme", "At noen har det bedre"];
+    function erBarn(alder) { return alder === "1-6" || alder === "7-14"; }
+    function visSkjemaForAlder(alder) {
+      const barn = erBarn(alder);
+      document.getElementById("barnTekst").hidden = !barn;
+      document.getElementById("fritekst").hidden = barn;
+      document.getElementById("faste").hidden = !barn;
+      if (barn) {
+        // Tøm fritekst, så ingenting skrevet før alderen ble valgt kan bli sendt
+        document.getElementById("forMeg").value = "";
+        document.getElementById("forAndre").value = "";
+      } else {
+        document.querySelectorAll("input[name=fastValg]").forEach((r) => { r.checked = false; });
+      }
+    }
     document.getElementById("alder").addEventListener("change", function () {
-      document.getElementById("barnTekst").hidden = !(this.value === "1-6" || this.value === "7-14");
+      visSkjemaForAlder(this.value);
     });
+    // Nettleseren kan gjenopprette valgt alder uten at "change" kjøres
+    visSkjemaForAlder(document.getElementById("alder").value);
+    // Skjemaet stenger ved midnatt norsk tid mellom 30. og 31. januar 2027, før enkeltønskene slettes. Serveren stenger samtidig.
+    const ONSKE_STENGER = Date.parse("2027-01-31T00:00:00+01:00");
+    function stengSkjemaHvisFrist() {
+      if (Date.now() < ONSKE_STENGER) { return false; }
+      document.getElementById("onskeskjema").hidden = true;
+      document.getElementById("onskeStengt").hidden = false;
+      return true;
+    }
+    stengSkjemaHvisFrist();
     document.getElementById("onskeskjema").addEventListener("submit", function (e) {
       e.preventDefault();
+      if (stengSkjemaHvisFrist()) { return; }
       const feil = document.getElementById("onskeFeil");
       const takk = document.getElementById("onskeTakk");
       const alder = document.getElementById("alder").value;
-      const forMeg = document.getElementById("forMeg").value.trim();
-      const forAndre = document.getElementById("forAndre").value.trim();
+      const barn = erBarn(alder);
+      const valgt = document.querySelector("input[name=fastValg]:checked");
+      const forMeg = barn ? (valgt && FASTE_VALG.indexOf(valgt.value) !== -1 ? valgt.value : "") : document.getElementById("forMeg").value.trim();
+      const forAndre = barn ? "" : document.getElementById("forAndre").value.trim();
       const ok = document.getElementById("samtykke").checked;
       feil.hidden = true;
       takk.hidden = true;
       if (!alder) { feil.textContent = "Velg alderen din først."; feil.hidden = false; return; }
+      if (barn && !forMeg) { feil.textContent = "Velg ett av forslagene."; feil.hidden = false; return; }
       if (!forMeg && !forAndre) { feil.textContent = "Skriv minst ett ønske."; feil.hidden = false; return; }
       if (!ok) { feil.textContent = "Kryss av for samtykke for å sende."; feil.hidden = false; return; }
       const knapp = this.querySelector("button[type=submit]");
@@ -1907,7 +1971,7 @@
       rpc("jul_send_onske", { p_alder: alder, p_for_meg: forMeg, p_for_andre: forAndre, p_samtykke: true }).then(() => {
         takk.hidden = false;
         document.getElementById("onskeskjema").reset();
-        document.getElementById("barnTekst").hidden = true;
+        visSkjemaForAlder("");
       }).catch(() => {
         feil.textContent = "Ønsket kom ikke fram akkurat nå. Prøv igjen om litt."; feil.hidden = false;
       }).then(() => { knapp.disabled = false; });
