@@ -358,6 +358,33 @@
       filter: drop-shadow(0 0 6px rgba(255, 207, 92, 0.35));
     }
 
+    /* Hvem ruten er for, skrevet ut så den kan leses uten å holde pekeren over */
+    .pane-tekst {
+      position: relative;
+      z-index: 6; /* over lysringens glød (5), så teksten i rute c og d ikke skjules */
+      pointer-events: none; /* trykket går til ruten eller lysringen under */
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: inherit;
+      gap: 0.1rem;
+    }
+
+    .pane-seg {
+      font-size: 0.85rem;
+      line-height: 1.25;
+      font-weight: 600;
+      color: #f2efe8;
+    }
+
+    /* Tydelig svar ved trykk, også der det ikke finnes hover */
+    .pane:active {
+      transform: scale(0.97);
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(66, 52, 26, 0.92), rgba(32, 26, 18, 0.96));
+      box-shadow: 0 0 22px rgba(255, 207, 92, 0.45), inset 0 0 14px rgba(255, 207, 92, 0.25);
+    }
+
     /* Center Flaming Ring (g) for those who are alone */
     .flame-ring-btn {
       position: absolute;
@@ -872,6 +899,28 @@
       text-align: left;
     }
 
+    /* Ønskeskjemaet: eget kort med tydelig skille fra historien over */
+    .kort.onske-kort {
+      margin-top: 2.8rem;
+      padding: 1.3rem 1.3rem 1.2rem;
+      border: 2px solid rgba(255, 207, 92, 0.6);
+      background: linear-gradient(160deg, rgba(255, 207, 92, 0.1), rgba(255, 255, 255, 0.05));
+      box-shadow: 0 0 26px rgba(255, 207, 92, 0.16);
+    }
+
+    .kort .onske-merke {
+      margin: 0 0 0.3rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .kort.onske-kort h2 {
+      font-size: 1.4rem;
+    }
+
     .kort h2 {
       font-size: 1.2rem;
       margin: 0 0 0.5rem;
@@ -1110,33 +1159,33 @@
 
   <main class="window-wrapper" id="windowWrapper" aria-label="Julevindu">
     <div class="window-grid">
-      <button class="pane" data-id="a" type="button">
+      <button class="pane" data-id="a" type="button" aria-label="Rute a: Barn">
         <span class="pane-letter">a</span>
-        <span class="pane-icon" id="icon-a">🔦</span>
+        <span class="pane-tekst"><span class="pane-icon" id="icon-a">🔦</span><span class="pane-seg">Barn</span></span>
       </button>
 
-      <button class="pane" data-id="b" type="button">
+      <button class="pane" data-id="b" type="button" aria-label="Rute b: Hele familien">
         <span class="pane-letter">b</span>
-        <span class="pane-icon" id="icon-b">🏕️</span>
+        <span class="pane-tekst"><span class="pane-icon" id="icon-b">🏕️</span><span class="pane-seg">Hele familien</span></span>
       </button>
 
-      <button class="pane" data-id="c" type="button">
+      <button class="pane" data-id="c" type="button" aria-label="Rute c: En kjæreste">
         <span class="pane-letter">c</span>
-        <span class="pane-icon" id="icon-c">☕</span>
+        <span class="pane-tekst"><span class="pane-icon" id="icon-c">☕</span><span class="pane-seg">En kjæreste</span></span>
       </button>
 
-      <button class="pane" data-id="d" type="button">
+      <button class="pane" data-id="d" type="button" aria-label="Rute d: Vennegjengen">
         <span class="pane-letter">d</span>
-        <span class="pane-icon" id="icon-d">🕺</span>
+        <span class="pane-tekst"><span class="pane-icon" id="icon-d">🕺</span><span class="pane-seg">Vennegjengen</span></span>
       </button>
 
-      <button class="pane" data-id="e" type="button">
-        <span class="pane-icon" id="icon-e">💼</span>
+      <button class="pane" data-id="e" type="button" aria-label="Rute e: Bedrift">
+        <span class="pane-tekst"><span class="pane-icon" id="icon-e">💼</span><span class="pane-seg">Bedrift</span></span>
         <span class="pane-letter">e</span>
       </button>
 
-      <button class="pane" data-id="f" type="button">
-        <span class="pane-icon" id="icon-f">📱</span>
+      <button class="pane" data-id="f" type="button" aria-label="Rute f: Følgere på sosiale medier">
+        <span class="pane-tekst"><span class="pane-icon" id="icon-f">📱</span><span class="pane-seg">Følgere på sosiale medier</span></span>
         <span class="pane-letter">f</span>
       </button>
 
@@ -1190,7 +1239,8 @@
     <button class="btn-control" id="nextDayBtn" type="button">Neste dag →</button>
   </div>
 
-  <section class="kort" aria-labelledby="h-onske">
+  <section class="kort onske-kort" id="onskekort" aria-labelledby="h-onske">
+    <p class="onske-merke">🎁 Til Julenissen</p>
     <h2 id="h-onske">Hva ønsker du deg denne julen?</h2>
     <p class="liten-tekst">Helt frivillig og uten navn. Julenissen og hjelperne samler ønskene for å forstå hva folk i ulike aldre trenger. Svarene brukes bare som samlet statistikk.</p>
     <form id="onskeskjema" novalidate>
@@ -1283,6 +1333,10 @@
     const daySubtitle = document.getElementById("daySubtitle");
     const windowWrapper = document.getElementById("windowWrapper");
     const hoverBanner = document.getElementById("hoverBanner");
+    // På berøringsskjerm finnes ingen «hold over»: si «trykk på»
+    if (window.matchMedia("(hover: none)").matches) {
+      hoverBanner.textContent = hoverBanner.textContent.replace("Hold over en rute", "Trykk på en rute");
+    }
     const defaultBannerText = hoverBanner.textContent;
 
     const modalBackdrop = document.getElementById("modalBackdrop");
