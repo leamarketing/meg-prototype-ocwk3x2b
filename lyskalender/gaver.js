@@ -245,5 +245,28 @@ window.GAVER = [
     },
     kilde: "Lovdata, FOR-2018-04-27-629, fastsettelse av Ráisa som samisk og Raisi som kvensk navn på Nordreisa kommune (https://lovdata.no/dokument/LTII/forskrift/2018-04-27-629). Statens vegvesen, 6. november 2019 (https://www.vegvesen.no/om-oss/presse/aktuelt/lokalt/region-nord/180-nye-steder-i-nord-norge-har-fatt-skilt-pa-flere-sprak/). Visit Lyngenfjord om nordmenn, samer og kvener (https://visit-lyngenfjord.com/kultur-i-nordreisa). Bildet er laget med KI og viser et tenkt sted.",
     av: "Ingrid"
+  },
+  {
+    id: "torstein-bakstua-og-julebrodet",
+    dag: 4,
+    plassering: "pakke",
+    tittel: "Eldhuset og julebaksten",
+    merking: "fakta om eldhus og takke",
+    tekst: [
+      "På gårdene før strømmen kom, ble mye av maten laget i et eget hus: eldhuset. Der sto flere ildsteder koblet til én felles pipe. Det kunne være en storgryte, en bakstehelle, en brødovn og en peis.",
+      "Eldhuset var gjerne husmorens viktigste arbeidsplass, med arbeidsbenk og langbord. Der ble det kjernet smør og ystet ost, og ved slakting ble huset også tatt i bruk.",
+      "Flatbrød og lefse ble ikke bakt i ovnen. De ble stekt på takka, en flat jernplate. De eldste takkene sto rett over åpen ild. Brødet på bildet hører til brødovnen.",
+      "Hobbyen min er matens steder og hus: rommene og byggene der mat lages, lagres og deles. Det vi bygger rundt maten, sier noe om hva vi tar vare på. I desember var det her varmen og duften var.",
+      "God jul fra Torstein."
+    ],
+    bilde: {
+      base: "bilder/gave_torstein-bakstua-og-julebrodet",
+      bredder: [480, 960, 1216],
+      bredde: 1216,
+      hoyde: 1476,
+      alt: "En tegnet nisse med rød lue står ved et melete trebord med ferske brød, foran en steinovn med fyr i et gammelt tømmerhus mens det snør utenfor vinduet"
+    },
+    kilde: "Kilder, lest 3.12.2026: https://lokalhistoriewiki.no/wiki/Eldhus; https://lokalhistoriewiki.no/wiki/Takke",
+    av: "Torstein Bygg"
   }
 ];
