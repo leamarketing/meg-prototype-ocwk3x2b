@@ -54,7 +54,7 @@ window.GAVER = [
     tittel: "Tørrfiskens julereise",
     merking: "Mat og handel (fakta, kilder under)",
     tekst: [
-      "Ute på sørspissen av Uløya i Nordreisa ligger Havnnes handelssted. I 1795 fikk Tomas A. Lyng kongelig bevilling til å drive handel, og før 1800 hadde han og Ovidia Fredrikke flyttet til Havnnes. Høsten 1944 ble de andre husene på øya brent, men husene på Havnnes ble stående. I dag er stedet fredet, og folk foredler fortsatt fisk og sender tørrfisk ut i verden.",
+      "Ute på sørspissen av Uløya i Nordreisa ligger Havnnes handelssted. I 1795 fikk Tomas A. Lyng kongelig bevilling til å drive handel, og før 1800 hadde han og Ovidia Fredrikke flyttet til Havnnes. Høsten 1944 ble de andre husene på øya brent, men husene på Havnnes ble stående. I dag er stedet fredet. Familiefirmaet Johs. H. Giæver AS holder fortsatt til der, og skriver selv at det produserer og eksporterer fiskeprodukter, mest tørrfisk.",
       "Hobbyen min er matens vei: hvor maten kommer fra, hvem som lager den, og hvordan den binder mennesker sammen på tvers av hav. Tørrfisken trenger bare luft og tid, og blir gjerne ferdig på to til fire måneder. Klippfisken er den yngre slektningen. Den blir både saltet og tørket, og i Brasil kalles den bacalhau.",
       "Tørrfisken fra Havnnes reiser blant annet til Italia. Klippfisken fra Norge reiser til Brasil, der mange spiser bacalhau til jul og nyttår. To fisker, to reiser, og begge begynner i det kalde vannet her nord.",
       "God jul fra Erling."
@@ -66,7 +66,7 @@ window.GAVER = [
       hoyde: 1477,
       alt: "Tegnet nisse med rød lue og lykt i et gammelt sjøhus mellom stabler av tørrfisk. Gjennom den åpne døra ligger en båt ved en fjord under grønt nordlys."
     },
-    kilde: "https://lokalhistoriewiki.no/wiki/Havnnes_handelssted (bevillingen 22. august 1795, først bosatt på Rotsund, flyttet til Havnnes før 1800, husene ikke brent høsten 1944 i motsetning til alle andre hus på Uløya, fredet, eksport av tørrfisk). snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
+    kilde: "https://lokalhistoriewiki.no/wiki/Havnnes_handelssted (bevillingen 22. august 1795, først bosatt på Rotsund, flyttet til Havnnes før 1800, husene ikke brent høsten 1944 i motsetning til alle andre hus på Uløya, fredet, eksport av tørrfisk). https://www.stockfish-norway.com/about (Johs. H. Giæver AS sin egen side, lest 3.12.2026: firmaet driver på Havnnes og Djupvik og produserer og eksporterer fiskeprodukter, mest tørrfisk). Enhetsregisteret (data.brreg.no, slått opp 3.12.2026): Johs. H. Giæver A/S, org.nr. 940 315 468, næringskode produksjon av saltfisk, tørrfisk og klippfisk, siste årsregnskap 2025. snl.no/tørrfisk (to til fire måneder), snl.no/klippfisk (saltet og tørket, yngre metode), visit-lyngenfjord.com (usaltet, italiensk marked), viva.com.br 31.3.2026 (bacalhau til jul og nyttår).",
     av: "Erling"
   },
   {
