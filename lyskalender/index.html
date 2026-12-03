@@ -1612,6 +1612,11 @@
       if (OPEN === 0 || calendarDays[dayIdx].day > OPEN) return;
       currentDayIndex = dayIdx;
       const dayObj = calendarDays[dayIdx];
+      // Hver rute får et lesbart navn (bokstav og hvem det passer for), uten emoji
+      document.querySelectorAll(".pane[data-id]").forEach((p) => {
+        const l = dayObj.lights.find((x) => x.id === p.getAttribute("data-id"));
+        if (l) p.setAttribute("aria-label", "Rute " + l.id + ": " + String(l.hover || "").replace(/^[^\p{L}]+/u, ""));
+      });
 
       dayBadge.textContent = dayObj.day === 24
         ? `🌟 Lyskalender • 24. desember: JULAFTEN`
