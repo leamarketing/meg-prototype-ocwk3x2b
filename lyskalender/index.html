@@ -848,6 +848,22 @@
       background: linear-gradient(180deg, #0d1824, #132a3a);
     }
 
+    .nordlys-tom {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0 1rem;
+      text-align: center;
+      font-size: 1rem;
+      color: var(--text-light);
+      text-shadow: 0 0 12px rgba(95, 209, 164, 0.7);
+    }
+
+    .nordlys-tom[hidden] { display: none; }
+
     .nordlys-band::before {
       content: "";
       position: absolute;
@@ -1148,6 +1164,7 @@
     <h2 class="gave-tittel" id="nordlysTittel">Vårt felles nordlys</h2>
     <div class="nordlys-band" id="nordlysBand" aria-hidden="true">
       <div class="nordlys-dotter" id="stjerneDotter"></div>
+      <p class="nordlys-tom" id="nordlysTom" hidden>Nordlyset venter på sin første stjerne. Din kan bli den første.</p>
     </div>
     <p class="stjerne-teller" aria-live="polite"><strong id="stjerneAntall">…</strong> stjerner tent så langt</p>
     <p class="gave-hjelp">Gjør du en liten ting for noen, eller tenker på dem, tenner du en stjerne. Alt teller like mye.</p>
@@ -1915,8 +1932,9 @@
       el.textContent = new Intl.NumberFormat("no").format(n);
       const andel = Math.min(n / 500, 1);
       const band = document.getElementById("nordlysBand");
-      band.style.setProperty("--lys", (35 + andel * 85) + "%");
-      band.style.setProperty("--styrke", (0.35 + andel * 0.5).toFixed(2));
+      band.style.setProperty("--lys", (60 + andel * 60) + "%");
+      band.style.setProperty("--styrke", (0.6 + andel * 0.35).toFixed(2));
+      document.getElementById("nordlysTom").hidden = n > 0;
       let x = 12345;
       let html = "";
       for (let i = 0; i < Math.min(n, 150); i++) {
