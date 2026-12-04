@@ -1158,6 +1158,7 @@
       <span id="stjerneHenter">Henter antall stjerner …</span>
       <span id="stjerneTall" hidden><strong id="stjerneAntall">0</strong> stjerner tent så langt</span>
       <span id="stjerneNull" hidden>Ingen stjerner er tent ennå. Du kan tenne den første under «Dagens lille ting».</span>
+      <span id="stjerneFeil" hidden>Fikk ikke hentet antall stjerner nå. Prøv igjen om litt.</span>
     </p>
     <p class="gave-hjelp">Gjør du en liten ting for noen, eller tenker på dem, tenner du en stjerne. Alt teller like mye.</p>
   </section>
@@ -1917,6 +1918,15 @@
     }
 
     // Nordlyset og stjernene vokser med antall tente stjerner (ingen bevegelse, ingen løkker)
+    // Feilet kall: rolig linje, ingen tall og ingen prikker (de hører til et ekte 0)
+    function visNordlysFeil() {
+      document.getElementById("stjerneHenter").hidden = true;
+      document.getElementById("stjerneTall").hidden = true;
+      document.getElementById("stjerneNull").hidden = true;
+      document.getElementById("stjerneFeil").hidden = false;
+      document.getElementById("stjerneDotter").innerHTML = "";
+    }
+
     function tegnNordlys(antall) {
       const n = Number(antall);
       const el = document.getElementById("stjerneAntall");
@@ -1924,7 +1934,8 @@
       const tall = document.getElementById("stjerneTall");
       const null0 = document.getElementById("stjerneNull");
       henter.hidden = true;
-      if (!Number.isFinite(n) || n < 0) { el.textContent = "?"; tall.hidden = false; null0.hidden = true; return; }
+      if (!Number.isFinite(n) || n < 0) { visNordlysFeil(); return; }
+      document.getElementById("stjerneFeil").hidden = true;
       el.textContent = new Intl.NumberFormat("no").format(n);
       tall.hidden = n === 0;
       null0.hidden = n !== 0;
@@ -2049,11 +2060,7 @@
       }).then(() => { knapp.disabled = false; });
     });
 
-    rpc("jul_nordlys").then(tegnNordlys).catch(() => {
-      document.getElementById("stjerneAntall").textContent = "?";
-      document.getElementById("stjerneHenter").hidden = true;
-      document.getElementById("stjerneTall").hidden = false;
-    });
+    rpc("jul_nordlys").then(tegnNordlys).catch(visNordlysFeil);
 
     // Toggle room lights
     const toggleDarkBtn = document.getElementById("toggleDarkBtn");
