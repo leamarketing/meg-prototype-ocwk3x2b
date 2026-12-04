@@ -881,6 +881,35 @@
       opacity: 0.28;
     }
 
+    /* Besøkerens egne stjerner: gule med glød, større enn de andre */
+    .nordlys-dotter i.din {
+      width: 9px;
+      height: 9px;
+      margin: -3px 0 0 -3px;
+      background: #ffd98a;
+      opacity: 1;
+      box-shadow: 0 0 10px 3px rgba(255, 217, 138, 0.85);
+    }
+
+    .nordlys-dotter i.din.ny {
+      animation: dinStjerneInn 0.7s ease-out 1;
+    }
+
+    @keyframes dinStjerneInn {
+      from { transform: scale(0.2); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .nordlys-dotter i.din.ny { animation: none; }
+    }
+
+    .stjerne-din {
+      margin: 0.2rem 0 0;
+      color: #ffd98a;
+      font-weight: 700;
+    }
+
     .stjerne-teller {
       margin: 0.3rem 0 0;
       font-weight: 700;
@@ -1160,6 +1189,7 @@
       <span id="stjerneNull" hidden>Ingen stjerner er tent ennå. Du kan tenne den første under «Dagens lille ting».</span>
       <span id="stjerneFeil" hidden>Fikk ikke hentet antall stjerner nå. Prøv igjen om litt.</span>
     </p>
+    <p class="stjerne-din" id="stjerneDin" aria-live="polite" hidden></p>
     <p class="gave-hjelp">Gjør du en liten ting for noen, eller tenker på dem, tenner du en stjerne. Alt teller like mye.</p>
   </section>
 
@@ -1927,7 +1957,7 @@
       document.getElementById("stjerneDotter").innerHTML = "";
     }
 
-    function tegnNordlys(antall) {
+    function tegnNordlys(antall, nyStjerne) {
       const n = Number(antall);
       const el = document.getElementById("stjerneAntall");
       const henter = document.getElementById("stjerneHenter");
@@ -1946,14 +1976,32 @@
       let x = 12345;
       let html = "";
       // Ved 0 vises 14 svake prikker (ikke tent ennå), ellers én prikk per tent stjerne
-      const antallPrikker = n === 0 ? 14 : Math.min(n, 150);
+      const egne = Math.min(Object.keys(gjort || {}).length, n, 24);
+      const antallPrikker = n === 0 ? 14 : Math.min(n - egne, 150);
       const klasse = n === 0 ? ' class="svak"' : "";
       for (let i = 0; i < antallPrikker; i++) {
         x = (x * 1103515245 + 12345) % 2147483648; const a = x / 2147483648;
         x = (x * 1103515245 + 12345) % 2147483648; const b = x / 2147483648;
         html += `<i${klasse} style="left:${(a * 100).toFixed(2)}%;top:${(b * 85).toFixed(2)}%"></i>`;
       }
+      // Besøkerens egne stjerner (lagret bare i denne nettleseren): gule med glød, aldri flere enn det finnes
+      let y = 987654;
+      for (let i = 0; i < egne; i++) {
+        y = (y * 1103515245 + 12345) % 2147483648; const a = y / 2147483648;
+        y = (y * 1103515245 + 12345) % 2147483648; const b = y / 2147483648;
+        const ny = nyStjerne && i === egne - 1 ? " ny" : "";
+        html += `<i class="din${ny}" style="left:${(8 + a * 84).toFixed(2)}%;top:${(8 + b * 66).toFixed(2)}%"></i>`;
+      }
       document.getElementById("stjerneDotter").innerHTML = html;
+      const din = document.getElementById("stjerneDin");
+      din.hidden = egne === 0;
+      din.textContent = egne === 0 ? "" : (egne === 1
+        ? "Din stjerne er tent. Du ser den som den store gule prikken i nordlyset."
+        : "Dine " + egne + " stjerner er tent. De er de store gule prikkene i nordlyset.");
+      if (nyStjerne && egne > 0) {
+        const f = document.getElementById("fellesNordlys");
+        if (f && f.scrollIntoView) f.scrollIntoView({ block: "center" });
+      }
     }
 
     function visDagensTing(dag) {
@@ -1994,7 +2042,7 @@
         takk.textContent = storrelse === "tanke"
           ? "Stjernen er tent. Å tenke på noen er også kjærlighet."
           : "Stjernen er tent. Takk for at du gjorde noe for en annen i dag.";
-        tegnNordlys(antall);
+        tegnNordlys(antall, true);
       }).catch(() => {
         takk.hidden = false;
         takk.textContent = "Stjernen kom ikke fram akkurat nå. Prøv igjen om litt.";
