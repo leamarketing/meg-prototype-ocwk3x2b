@@ -842,7 +842,7 @@
     .nordlys-band {
       position: relative;
       overflow: hidden;
-      height: 78px;
+      height: calc(58px + var(--vekst, 0) * 20px);
       border-radius: 16px;
       margin: 0.4rem 0;
       background: linear-gradient(180deg, #0d1824, #132a3a);
@@ -1932,6 +1932,7 @@
       el.textContent = new Intl.NumberFormat("no").format(n);
       const andel = Math.min(n / 500, 1);
       const band = document.getElementById("nordlysBand");
+      band.style.setProperty("--vekst", andel.toFixed(2));
       band.style.setProperty("--lys", (60 + andel * 60) + "%");
       band.style.setProperty("--styrke", (0.6 + andel * 0.35).toFixed(2));
       document.getElementById("nordlysTom").hidden = n > 0;
