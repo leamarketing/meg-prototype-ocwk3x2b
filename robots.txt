@@ -1,2 +1,8 @@
 User-agent: *
-Disallow: /
+Disallow: /portal/
+Disallow: /test/
+Disallow: /liste/
+Disallow: /avmelding/
+Disallow: /julekalender/foreldre/
+Disallow: /supabase/
+Allow: /
