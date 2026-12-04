@@ -854,8 +854,8 @@
       left: -10%;
       right: -10%;
       top: -20%;
-      height: var(--lys, 30%);
-      opacity: var(--styrke, 0.35);
+      height: var(--lys, 60%);
+      opacity: var(--styrke, 0.6);
       background:
         radial-gradient(60% 80% at 30% 100%, rgba(95, 209, 164, 0.55), transparent 70%),
         radial-gradient(50% 70% at 70% 100%, rgba(130, 120, 230, 0.4), transparent 70%);
@@ -874,6 +874,11 @@
       border-radius: 50%;
       background: #ffffff;
       opacity: 0.85;
+    }
+
+    /* Før noen har tent en stjerne: svake prikker som viser hvor de kommer */
+    .nordlys-dotter i.svak {
+      opacity: 0.28;
     }
 
     .stjerne-teller {
@@ -1149,7 +1154,11 @@
     <div class="nordlys-band" id="nordlysBand" aria-hidden="true">
       <div class="nordlys-dotter" id="stjerneDotter"></div>
     </div>
-    <p class="stjerne-teller" aria-live="polite"><strong id="stjerneAntall">…</strong> stjerner tent så langt</p>
+    <p class="stjerne-teller" aria-live="polite">
+      <span id="stjerneHenter">Henter antall stjerner …</span>
+      <span id="stjerneTall" hidden><strong id="stjerneAntall">0</strong> stjerner tent så langt</span>
+      <span id="stjerneNull" hidden>Ingen stjerner er tent ennå. Du kan tenne den første under «Dagens lille ting».</span>
+    </p>
     <p class="gave-hjelp">Gjør du en liten ting for noen, eller tenker på dem, tenner du en stjerne. Alt teller like mye.</p>
   </section>
 
@@ -1911,18 +1920,27 @@
     function tegnNordlys(antall) {
       const n = Number(antall);
       const el = document.getElementById("stjerneAntall");
-      if (!Number.isFinite(n) || n < 0) { el.textContent = "?"; return; }
+      const henter = document.getElementById("stjerneHenter");
+      const tall = document.getElementById("stjerneTall");
+      const null0 = document.getElementById("stjerneNull");
+      henter.hidden = true;
+      if (!Number.isFinite(n) || n < 0) { el.textContent = "?"; tall.hidden = false; null0.hidden = true; return; }
       el.textContent = new Intl.NumberFormat("no").format(n);
+      tall.hidden = n === 0;
+      null0.hidden = n !== 0;
       const andel = Math.min(n / 500, 1);
       const band = document.getElementById("nordlysBand");
-      band.style.setProperty("--lys", (35 + andel * 85) + "%");
-      band.style.setProperty("--styrke", (0.35 + andel * 0.5).toFixed(2));
+      band.style.setProperty("--lys", (60 + andel * 60) + "%");
+      band.style.setProperty("--styrke", (0.6 + andel * 0.3).toFixed(2));
       let x = 12345;
       let html = "";
-      for (let i = 0; i < Math.min(n, 150); i++) {
+      // Ved 0 vises 14 svake prikker (ikke tent ennå), ellers én prikk per tent stjerne
+      const antallPrikker = n === 0 ? 14 : Math.min(n, 150);
+      const klasse = n === 0 ? ' class="svak"' : "";
+      for (let i = 0; i < antallPrikker; i++) {
         x = (x * 1103515245 + 12345) % 2147483648; const a = x / 2147483648;
         x = (x * 1103515245 + 12345) % 2147483648; const b = x / 2147483648;
-        html += `<i style="left:${(a * 100).toFixed(2)}%;top:${(b * 85).toFixed(2)}%"></i>`;
+        html += `<i${klasse} style="left:${(a * 100).toFixed(2)}%;top:${(b * 85).toFixed(2)}%"></i>`;
       }
       document.getElementById("stjerneDotter").innerHTML = html;
     }
@@ -2033,6 +2051,8 @@
 
     rpc("jul_nordlys").then(tegnNordlys).catch(() => {
       document.getElementById("stjerneAntall").textContent = "?";
+      document.getElementById("stjerneHenter").hidden = true;
+      document.getElementById("stjerneTall").hidden = false;
     });
 
     // Toggle room lights
