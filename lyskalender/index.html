@@ -1077,6 +1077,22 @@
       outline-offset: 2px;
     }
 
+    /* Samtale med Julenissen: skjult til JULENISSE_PA er true */
+    .nisse-kort[hidden] { display: none; }
+    .visuelt-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .nisse-logg {
+      list-style: none;
+      margin: 0.6rem 0;
+      padding: 0;
+      max-height: 18rem;
+      overflow-y: auto;
+    }
+    .nisse-logg li { margin: 0.4rem 0; padding: 0.55rem 0.8rem; border-radius: 10px; }
+    .nisse-logg .nisse { background: rgba(255, 207, 92, 0.14); }
+    .nisse-logg .deg { background: rgba(255, 255, 255, 0.08); margin-left: 1.5rem; }
+    .nisse-rad { display: flex; gap: 0.5rem; }
+    .nisse-rad input { flex: 1; min-width: 0; }
+
     .hoved-knapp {
       background: var(--gold);
       color: #1b1b1b;
@@ -1319,6 +1335,33 @@
       <p class="takk-tekst" id="onskeTakk" role="status" hidden>Takk! Ønsket ditt er sendt til Julenissen.</p>
     </form>
     <p id="onskeStengt" role="status" hidden>Ønskeskjemaet er stengt. Takk til alle som sendte inn et ønske.</p>
+  </section>
+
+  <section class="kort nisse-kort" id="nissekort" aria-labelledby="h-nisse" hidden>
+    <p class="onske-merke">🎅 Prat med Julenissen</p>
+    <h2 id="h-nisse">Julenissen svarer på korte spørsmål</h2>
+    <p class="liten-tekst">Julenissen er en datamaskin, ikke et menneske. Han kan ta feil. Bare fra 15 år. Ikke skriv navn, adresse eller annet som viser hvem du er. Samtalen lagres ikke og forsvinner når du lukker siden.</p>
+    <label for="nisseAlder">Alderen din</label>
+    <select id="nisseAlder">
+      <option value="">Velg alder</option>
+      <option value="under">Under 15 år</option>
+      <option value="15-17">15 til 17 år</option>
+      <option value="18-25">18 til 25 år</option>
+      <option value="26-39">26 til 39 år</option>
+      <option value="40-59">40 til 59 år</option>
+      <option value="60-120">60 år og eldre</option>
+    </select>
+    <p class="liten-tekst" id="nisseUnder" hidden>Julenissen snakker bare med de som er 15 år og eldre. Bruk gjerne ønskeskjemaet over, eller snakk med en voksen.</p>
+    <div id="nisseSamtale" hidden>
+      <label class="sjekk"><input type="checkbox" id="nisseSamtykke"> <span>Jeg forstår at jeg snakker med en datamaskin, og at det jeg skriver sendes til en KI-tjeneste for å få svar. Lea-Amdal (org.nr. 926929763) er ansvarlig. Ingenting lagres hos oss.</span></label>
+      <ul class="nisse-logg" id="nisseLogg" role="log" aria-live="polite" aria-label="Samtale med Julenissen"></ul>
+      <form id="nisseSkjema" class="nisse-rad" novalidate>
+        <label for="nisseTekst" class="visuelt-skjult">Skriv til Julenissen</label>
+        <input type="text" id="nisseTekst" maxlength="300" autocomplete="off" disabled>
+        <button type="submit" class="hoved-knapp" id="nisseSend" disabled>Send</button>
+      </form>
+      <p class="feil-tekst" id="nisseFeil" role="alert" hidden></p>
+    </div>
   </section>
 
   <section class="kort" aria-labelledby="h-snakke">
@@ -1946,6 +1989,58 @@
         body: JSON.stringify(data || {})
       }).then((r) => { if (!r.ok) throw new Error("svar " + r.status); return r.json(); });
     }
+
+    // Samtale med Julenissen. Av til Geir og Ingrid har sagt ja (JULENISSE_PA = true) og funksjonen er utplassert.
+    const JULENISSE_PA = false;
+    (function nisseSamtale() {
+      if (!JULENISSE_PA) return;
+      const kort = document.getElementById("nissekort");
+      const alder = document.getElementById("nisseAlder");
+      const under = document.getElementById("nisseUnder");
+      const sam = document.getElementById("nisseSamtale");
+      const samtykke = document.getElementById("nisseSamtykke");
+      const logg = document.getElementById("nisseLogg");
+      const felt = document.getElementById("nisseTekst");
+      const send = document.getElementById("nisseSend");
+      const feil = document.getElementById("nisseFeil");
+      const hist = []; // bare i minnet
+      kort.hidden = false;
+
+      function klar() {
+        const ok = samtykke.checked && alder.value && alder.value !== "under";
+        felt.disabled = !ok; send.disabled = !ok;
+      }
+      function legg(rolle, tekst) {
+        const li = document.createElement("li");
+        li.className = rolle; li.textContent = (rolle === "nisse" ? "Julenissen: " : "Du: ") + tekst;
+        logg.appendChild(li); logg.scrollTop = logg.scrollHeight;
+      }
+      alder.addEventListener("change", () => {
+        const u = alder.value === "under";
+        under.hidden = !u; sam.hidden = u || !alder.value; klar();
+      });
+      samtykke.addEventListener("change", klar);
+      document.getElementById("nisseSkjema").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = felt.value.trim();
+        if (!t || hist.length >= 40) return;
+        feil.hidden = true; felt.value = ""; legg("deg", t);
+        hist.push({ rolle: "deg", tekst: t }); send.disabled = true;
+        const s = window.ME_SUPABASE;
+        if (!s) { feil.textContent = "Julenissen er ikke våken ennå."; feil.hidden = false; return; }
+        fetch(s.url + "/functions/v1/julenisse", {
+          method: "POST",
+          headers: { "apikey": s.publishable, "Authorization": "Bearer " + s.publishable, "Content-Type": "application/json" },
+          body: JSON.stringify({ alder: alder.value, samtykke: true, meldinger: hist })
+        }).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+          .then(({ d }) => {
+            const svar = d && d.tekst ? d.tekst : "Julenissen hører deg ikke akkurat nå. Prøv igjen om litt.";
+            legg("nisse", svar); hist.push({ rolle: "nisse", tekst: svar });
+          })
+          .catch(() => { feil.textContent = "Julenissen hører deg ikke akkurat nå. Prøv igjen om litt."; feil.hidden = false; })
+          .finally(() => { klar(); felt.focus(); });
+      });
+    })();
 
     // Nordlyset og stjernene vokser med antall tente stjerner (ingen bevegelse, ingen løkker)
     // Feilet kall: rolig linje, ingen tall og ingen prikker (de hører til et ekte 0)
