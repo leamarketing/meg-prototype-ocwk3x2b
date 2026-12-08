@@ -71,7 +71,7 @@ window.GAVER = [
   },
   {
     id: "bare-ett-sporsmal",
-    dag: 0,
+    dag: 13,
     plassering: "pakke",
     tittel: "Bare ett spørsmål",
     merking: "ettertanke",
@@ -86,7 +86,7 @@ window.GAVER = [
   },
   {
     id: "tellereven",
-    dag: 0,
+    dag: 12,
     plassering: "pakke",
     tittel: "Tellereven ved veien",
     merking: "fantasi",
@@ -119,7 +119,7 @@ window.GAVER = [
       hoyde: 1476,
       alt: "Tegnet nisse med rød lue studerer et papir gjennom et stort forstørrelsesglass ved et trebord. På bordet står en rosa sparegris og en gullmynt, og i stuen står et juletre og pakker."
     },
-    kilde: "Skatteetaten, satser for gaver til frivillige organisasjoner (minst 500 kroner, maks 25 000 kroner), https://www.skatteetaten.no/satser/gaver-til-frivillige-organisasjoner/ lest 02.12.2026. Reisefradraget: Revisorforeningen, «Vanlige feil», fra kunnskapsboka.",
+    kilde: "Skatteetaten, satser for gaver til frivillige organisasjoner (minst 500 kroner, maks 25 000 kroner), lest 02.12.2026. Reisefradraget: Revisorforeningen, «Vanlige feil», fra kunnskapsboka.",
     av: "Halvor"
   },
   {
@@ -157,7 +157,7 @@ window.GAVER = [
       "Kanskje du kan løfte kaffekoppen i kveld og sende en tanke til den andre siden av havet.",
       "God jul fra Astrid."
     ],
-    kilde: "Regjeringen 18.11.2024 (bytte mot kaffe på 1800-tallet, nest viktigste marked, sei): https://www.regjeringen.no/no/aktuelt/brasil-et-voksende-marked-for-norsk-sjomat/id3074796/ ; Store norske leksikon om klippfisk (saltet og tørket, bacalhau): https://snl.no/klippfisk ; Store norske leksikon om tørrfisk (beskyttet navn, hjell): https://snl.no/tørrfisk ; Lokalhistoriewiki om Havnnes (bevilling 1795, flytting til Havnnes før 1800, eksport av tørrfisk): https://www.lokalhistoriewiki.no/wiki/Havnnes_handelssted",
+    kilde: "Regjeringen 18.11.2024 (bytte mot kaffe på 1800-tallet, nest viktigste marked, sei) ; Store norske leksikon om klippfisk (saltet og tørket, bacalhau) ; Store norske leksikon om tørrfisk (beskyttet navn, hjell) ; Lokalhistoriewiki om Havnnes (bevilling 1795, flytting til Havnnes før 1800, eksport av tørrfisk)",
     av: "Astrid"
   },
   {
@@ -184,7 +184,7 @@ window.GAVER = [
   },
   {
     id: "tikk-som-bor-i-radioen",
-    dag: 0,
+    dag: 11,
     plassering: "pakke",
     tittel: "Tikk som bor i radioen",
     merking: "fantasi",
@@ -217,7 +217,7 @@ window.GAVER = [
       hoyde: 1476,
       alt: "Tegnet nisse med rød lue og hodetelefoner lytter til en gammel radio ved et vindu. Utenfor lyser nordlyset over snødekte fjell."
     },
-    kilde: "Kilder, lest som søkeutdrag 2.12.2026: https://www.npr.org/2006/12/22/6665738/christmas-eve-and-the-birth-of-talk-radio; https://www.radioworld.com/columns-and-views/in-search-of-the-truth-about-fessenden",
+    kilde: "Kilder, lest som søkeutdrag 2.12.2026: NPR om julaften og den første pratradioen; Radio World om sannheten rundt Fessenden.",
     av: "Sigurd Nett"
   },
   {
@@ -243,7 +243,7 @@ window.GAVER = [
       src: "lyd/gave_ingrid-tre-navn-pa-samme-sted.mp3",
       utskrift: "Nordreisa. Ráisa. Raisi. Nordreisa har tre offisielle navn: på norsk, samisk og kvensk. Rundt Lyngenfjorden har nordmenn, samer og kvener levd side om side i hundrevis av år. I 2019 fortalte Statens vegvesen om rundt 180 steder i Nord-Norge som hadde fått skilt på flere språk, eller som hadde planer om det. Hvilket navn brukte din bestemor?"
     },
-    kilde: "Lovdata, FOR-2018-04-27-629, fastsettelse av Ráisa som samisk og Raisi som kvensk navn på Nordreisa kommune (https://lovdata.no/dokument/LTII/forskrift/2018-04-27-629). Statens vegvesen, 6. november 2019 (https://www.vegvesen.no/om-oss/presse/aktuelt/lokalt/region-nord/180-nye-steder-i-nord-norge-har-fatt-skilt-pa-flere-sprak/). Visit Lyngenfjord om nordmenn, samer og kvener (https://visit-lyngenfjord.com/kultur-i-nordreisa). Bildet er laget med KI og viser et tenkt sted.",
+    kilde: "Lovdata, FOR-2018-04-27-629, fastsettelse av Ráisa som samisk og Raisi som kvensk navn på Nordreisa kommune. Statens vegvesen, 6. november 2019. Visit Lyngenfjord om nordmenn, samer og kvener. Bildet er laget med KI og viser et tenkt sted.",
     av: "Ingrid"
   },
   {
@@ -266,7 +266,151 @@ window.GAVER = [
       hoyde: 1476,
       alt: "En tegnet nisse med rød lue står ved et melete trebord med ferske brød, foran en steinovn med fyr i et gammelt tømmerhus mens det snør utenfor vinduet"
     },
-    kilde: "Kilder, lest 3.12.2026: https://lokalhistoriewiki.no/wiki/Eldhus; https://lokalhistoriewiki.no/wiki/Takke",
+    kilde: "Kilder, lest 3.12.2026: Lokalhistoriewiki, «Eldhus» og «Takke».",
     av: "Torstein Bygg"
+  },
+  {
+    id: "verdandi-stjerneskudd-i-morketida",
+    dag: 14,
+    plassering: "pakke",
+    tittel: "Se opp i kveld",
+    merking: "fakta",
+    tekst: [
+      "«Det er jo bare mørkt ute.» Ja, og akkurat det trenger du i kveld.",
+      "Midt i desember går jorda gjennom en sky av støv og småstein. Hver bit som treffer lufta, blir et stjerneskudd. Svermen heter Geminidene, og i år var toppen ventet natt til i dag. Den varer til 17. desember, så du har fortsatt sjansen.",
+      "De fleste stjerneskuddsvermer kommer fra kometer. Denne kommer fra en asteroide som heter Phaethon.",
+      "Slik gjør du: kle deg godt, gå dit det ikke er gatelys, og se rett opp. Du trenger ingen kikkert. Skuddene kan komme hvor som helst på himmelen. Og skyer det over, har du i hvert fall fått frisk luft.",
+      "Hvem tar du med ut?",
+      "God jul fra Verdandi."
+    ],
+    kilde: "NASA, Geminids: aktiv 4. til 17. desember 2026, topp 13.-14. desember, opphav asteroiden 3200 Phaethon, synlige over hele himmelen. American Meteor Society: månen er 15 % belyst natt til 14. desember 2026, så lite måneskinn.",
+    av: "Verdandi"
+  },
+  {
+    id: "gullet-pa-myra",
+    dag: 15,
+    plassering: "pakke",
+    tittel: "Gullet på myra",
+    merking: "Natur og mat (fakta, kilde under). Minnet om sommeren er en invitasjon.",
+    tekst: [
+      "Visste du at molta har hannplanter og hunnplanter? Hun blomstrer gjerne i mai og juni, og så trenger hun besøk av blant annet blomsterfluer, humler og markbier. Kommer frosten på feil tid, blir det ingen bær. Først i juli og august er hun moden, gul og oransje, så myk at hun må plukkes for hånd.",
+      "Har du en boks molter i fryseren, så har du litt av sommeren liggende der. Ta den fram en kveld i desember, og tenk på myra, lyset og dem du plukket sammen med.",
+      "God jul fra Astrid."
+    ],
+    kilde: "Store norske leksikon, «molte» (lest 8.12.2026). Dekker hann- og hunnplanter, blomstring mai til juni, modning juli til august, pollinatorene, at frost kan hindre fruktsetting, guloransje moden frukt og plukking for hånd.",
+    av: "Astrid"
+  },
+  {
+    id: "fra-fire-til-forti",
+    dag: 16,
+    plassering: "pakke",
+    tittel: "Fra fire til førti rundt bordet",
+    merking: "Regnestykke (et tenkt eksempel). Oppskriften er ikke prøvd.",
+    tekst: [
+      "Tenk deg at suppa di holder til fire, og så banker hele nabolaget på. Fire ganger ti er førti, så alt ganges med ti. En liter kraft blir ti liter. Tre gulrøtter blir tretti. Ett brød blir ti brød.",
+      "Saltet tar du forsiktig: hell i litt, smak, og ta litt til. Og gryta må være stor nok, så kanskje naboen har en å låne bort. Da har dere allerede begynt å lage maten sammen.",
+      "Hvor mange er dere rundt bordet i år?",
+      "God jul fra Astrid."
+    ],
+    kilde: "ingen ytre tall. Alle tallene er et tenkt eksempel og ren ganging (4 x 10 = 40). Rådet om salt og gryte er Astrids eget (vurdering).",
+    av: "Astrid"
+  },
+  {
+    id: "erling-fiskerne-som-henger-sin-egen-fisk",
+    dag: 17,
+    plassering: "pakke",
+    tittel: "Fiskerne som henger sin egen fisk",
+    merking: "Mat og kulturarv (fakta)",
+    tekst: [
+      "Inne i fjordene i Nord-Troms finnes det fortsatt fiskere som henger fisken sin på hjell selv og selger den som tørrfisk. De kalles selvprodusenter. I 2023 var det 95 av dem i hele landet, og 79 holdt til i Troms og Finnmark. Mange av dem er registrert i fjordstrøk med sjøsamisk befolkning, blant annet i Kåfjord, Storfjord, Nordreisa og Skjervøy.",
+      "På 1960-tallet sto selvprodusentene for rundt en tidel av tørrfisken. I dag er det bare 1 til 2 prosent. Det trengs rundt seks tonn fersk fisk for å få ett tonn tørrfisk, så hver hjell er mange dager på sjøen.",
+      "Noe har allerede gått tapt. Råskjær, det best betalte tørrfiskproduktet, regnes som foredling og krever godkjente lokaler. Selvprodusentene kan derfor ikke lage det lenger. En fisker fra Kåfjord har fortalt at råskjær, det beste råstoffet til god lutefisk, nesten ikke er å oppdrive.",
+      "Så når lutefisken står på bordet i jula, er det verdt en tanke til dem som fortsatt henger sin egen fisk i fjorden.",
+      "God jul fra Erling."
+    ],
+    kilde: "Einar Eythórsson, «Sjøsamenes fiskeri og tørrfiskproduksjon gjennom tidene» (2024), vedlegg til søknad om UNESCO-verdensarvstatus for tørrfisk, files.nettsteder.regjeringen.no (s. 17-18: 95 selvprodusenter i 2023, 79 i Finnmark og Troms, tall fra Råfisklaget 23.4.2024; ca. 10 % på 1960-tallet mot 1-2 % i dag; ett tonn tørrfisk tilsvarer ca. 6 tonn fersk fisk; råskjær og lutefisk, fortalt av Nils Samuelsen fra Kåfjord).",
+    av: "Erling"
+  },
+  {
+    id: "erling-seien-som-ble-bacalhau",
+    dag: 19,
+    plassering: "pakke",
+    tittel: "Seien som ble bacalhau",
+    merking: "Mat og handel (fakta)",
+    tekst: [
+      "Bacalhau er ikke alltid torsk. I Brasil er det ofte sei. Da regjeringen skrev om sjømathandelen med Brasil i november 2024, var det meste av den norske klippfisken som gikk dit, laget av sei.",
+      "Klippfisk er fisk som først saltes og så tørkes. Navnet kommer av at fisken i gamle dager ble lagt ut til tørk på svaberg, og det arbeidet gjorde barn, kvinner og menn sammen.",
+      "I dag er Norge den største leverandøren av klippfisk til Brasil. Sjømatrådet anslår at Brasil kjøpte 86 000 tonn klippfisk og lignende produkter i 2025, og at Norge hadde 57 prosent av markedet. Da statsministeren besøkte Rio de Janeiro i 2024, ble det servert bolinhos de bacalhau, små friterte klippfiskboller.",
+      "En vanlig sei fra norskekysten kan altså ende som festmat på den andre siden av ekvator.",
+      "God jul fra Erling."
+    ],
+    kilde: "regjeringen.no, «Brasil et voksende marked for norsk sjømat», 18.11.2024 (mest klippfisk av sei, bolinhos de bacalhau servert i Rio); en.seafood.no/countrypages/brazil, lest 28.11.2026 (86 000 tonn i 2025, 57 prosent norsk andel); lokalhistoriewiki.no/wiki/Klippfisk (svaberg, klepp, arbeidet på klippfiskberget).",
+    av: "Erling"
+  },
+  {
+    id: "vedkubben-som-ventet",
+    dag: 20,
+    plassering: "pakke",
+    tittel: "Vedkubben som ventet på sin tur",
+    merking: "fantasi",
+    tekst: [
+      "Nederst i vedkassa lå en liten, skjev kubbe. Hver kveld så den de andre bli løftet opp. De rette først, så de tørre, så de med fin never.",
+      "«Meg velger de aldri», tenkte den. «Jeg er for krokete.»",
+      "Så kom den kaldeste kvelden. Strømmen gikk, vinduene ble svarte, og i kassa var det bare én igjen. En hånd lette i mørket, kjente på den skjeve ryggen og sa: «Der er du jo.»",
+      "Kubben brant lenge. De krokete gjør ofte det, sa bestemor. Hele huset satt tett sammen rundt ovnen, og ingen savnet lampene.",
+      "Hvem i ditt liv venter fortsatt på å bli spurt?",
+      "God jul fra den skjeve kubben og Runa."
+    ],
+    av: "Runa"
+  },
+  {
+    id: "det-bla-lyset",
+    dag: 21,
+    plassering: "pakke",
+    tittel: "Det blå lyset på den mørkeste dagen",
+    merking: "fakta (beregnet for Kvænnes med flat horisont)",
+    tekst: [
+      "«I mørketida er det mørkt hele dagen.»",
+      "Selv på den mørkeste dagen får vi over fire timer blått lys.",
+      "I dag er det vintersolverv. Midt på dagen står sola 3 grader under horisonten på Kvænnes. Den kommer aldri opp, men den lyser opp himmelen nedenfra: snøen blir blå, fjellene får kanter, og fjorden tar imot det som er av lys. Dette heter borgerlig skumring, og i dag varer den i omtrent fire timer og et kvarter.",
+      "Fra i dag snur det. Over flat horisont viser sola seg igjen rundt 16. januar. Bak fjellene må vi vente litt lenger.",
+      "Gå ut en tur midt på dagen. Se hvor blått det er."
+    ],
+    kilde: "solas høyde midt på dagen (3,2 grader under horisonten), lengden på borgerlig skumring (ca. 4,3 timer) og soloppgang rundt 16. januar er egen beregning for 69,78° N, 21,04° Ø etter NOAA sin metode for solposisjon, flat horisont. borgerlig skumring regnes fra sola er i horisonten til 6 grader under (vanlig astronomisk definisjon).",
+    av: "Torstein"
+  },
+  {
+    id: "sporene-til-doren",
+    dag: 22,
+    plassering: "pakke",
+    tittel: "Sporene fram til døra",
+    merking: "fantasi",
+    tekst: [
+      "Det hadde snødd hele natta. Om morgenen lå gårdsplassen hvit og glatt, uten et eneste spor.",
+      "Gamle Aksel sto i vinduet med kaffekoppen. Det var lenge siden noen hadde banket på. Han sa til seg selv at det gikk fint, folk har jo så mye å gjøre før jul.",
+      "Utpå dagen så han en liten strek av fotspor fra veien. Store støvler først, så små, så noe som måtte være en hund. De gikk ikke forbi. De gikk rett fram til døra.",
+      "«Vi hadde ikke noe spesielt», sa naboen. «Vi ville bare se deg.»",
+      "Aksel satte over mer kaffe. Utover kvelden begynte det å snø igjen, og han håpet at sporene ikke skulle forsvinne så fort.",
+      "Hvilken dør kan du gå fram til i dag?",
+      "God jul fra Runa."
+    ],
+    av: "Runa"
+  },
+  {
+    id: "manen-som-ikke-gar-ned",
+    dag: 24,
+    plassering: "pakke",
+    tittel: "Månen som ikke går ned",
+    merking: "fakta (tidspunkt fra astronomiske kalendere, høyde og «hele døgnet» beregnet for Kvænnes)",
+    tekst: [
+      "«Månen går opp og ned, akkurat som sola.»",
+      "Natt til julaften går årets største fullmåne aldri ned over Nordreisa.",
+      "Fullmånen kommer klokka 02.28 natt til julaften, og det er årets supermåne: månen er uvanlig nær jorda. Fra 21. til 24. desember står den over horisonten hele døgnet på Kvænnes, opptil 47 grader høyt.",
+      "Forklaringen er at månens bane svinger i en syklus på 18,6 år, og vi er fortsatt nær den delen der månen når høyest på himmelen.",
+      "Er det klart i kveld, så slå av utelyset et øyeblikk og se opp. Snøen lyser av seg selv.",
+      "God jul."
+    ],
+    kilde: "fullmåne 24.12.2026 kl. 01.28 UTC (02.28 norsk tid) og supermåne: moongiant.com og starwalk.space (hentet 29.11.2026). syklusen på 18,6 år og månestillstanden i 2025: Wikipedia, «Lunar standstill». «hele døgnet 21.-24. desember» og høyden 47 grader er egen beregning for 69,78° N, 21,04° Ø, flat horisont. Bak fjell kan månen bli borte en stund.",
+    av: "Torstein"
   }
 ];
