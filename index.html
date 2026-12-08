@@ -22,8 +22,8 @@
 /* Layout: phone-first personal day app. A sky band on top, a wrapping tab row, then one view at a time as a column of cards. */
 :root{
   --bg:#f3f6f6; --surface:#ffffff; --surface-2:#e8efee; --ink:#14232b; --muted:#56666d; --line:#d3dedd;
-  --accent:#1f8a6d; --accent-ink:#ffffff; --sun:#d98a1c; --soft-accent:#d8efe7; --soft-sun:#f7e8cf;
-  --fact:#1f6f9e; --fact-bg:#dcebf5; --hyp:#8a6a12; --hyp-bg:#f4ecd2; --meta:#7a4a9c; --meta-bg:#ece2f4;
+  --accent:#166f57; --accent-ink:#ffffff; --sun:#d98a1c; --soft-accent:#d8efe7; --soft-sun:#f7e8cf;
+  --fact:#1f6f9e; --fact-bg:#dcebf5; --hyp:#7a5c0e; --hyp-bg:#f4ecd2; --meta:#7a4a9c; --meta-bg:#ece2f4;
   --warn-bg:#fdf1e4; --warn-ink:#7a4a10;
   --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body:"Nunito Sans", "Segoe UI", system-ui, sans-serif;
@@ -267,6 +267,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <a href="#personvern">Mine data</a>
   </nav>
 
+  <main id="innhold">
+
   <!-- MIN DAG -->
   <section class="view" id="view-dag" aria-labelledby="h-dag">
     <h2 id="h-dag" class="sr">Min dag</h2>
@@ -279,7 +281,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <article class="card wide" id="jul-card">
         <div class="card-head"><h3><span aria-hidden="true">❄ </span>Lyskalenderen</h3><span class="tag fact">Gratis</span></div>
         <p>24 dører fra 1. desember. Hver dør gir deg noe du kan gi til andre, og et felles nordlys vokser for hver stjerne som tennes.</p>
-        <p><a class="btn" href="/julekalender/" style="text-decoration:none;display:inline-block">Åpne julekalenderen</a></p>
+        <p><a class="btn" href="/lyskalender/" style="text-decoration:none;display:inline-block">Åpne julekalenderen</a></p>
       </article>
       <article class="card">
         <div class="card-head"><h3>Tallene dine</h3><span class="tag meta">Tradisjon</span></div>
@@ -620,6 +622,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
+  </main>
+
   <footer>my.voteapp.eu · prototype v0.3 · 13. november 2026 · eksempeldata, ingen ekte persondata · <a href="/portal/">Medlemsportal</a></footer>
 </div>
 
@@ -630,13 +634,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="/lib/uka.js?v=2026-11-22"></script>
 <!-- Relativ sti, så forhåndsvisningen på raw.githack også finner skriptet. -->
 <script src="lib/sang.js?v=2026-11-21k"></script>
-<script src="lib/ferdige-sanger.js?v=2026-11-22b"></script>
+<script src="lib/ferdige-sanger.js?v=2026-12-04a"></script>
 <script src="/portal/hopp.js?v=2026-11-21b"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script defer src="/portal/supabase-public.js"></script>
 <script src="/lib/meg-konto.js?v=2026-11-22b"></script>
 <script src="/lib/medlem-meny.js?v=2026-11-30a"></script>
-<script src="/lib/jul.js?v=2026-11-28d" defer></script>
+<script src="/lib/jul.js?v=2026-12-04a" defer></script>
 <script src="/lib/mybiz.js?v=2026-11-21"></script>
 <script src="/lib/arrangementer.js?v=2026-12-01b"></script>
 <script>
