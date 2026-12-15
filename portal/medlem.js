@@ -1,9 +1,9 @@
 /* Medlemskap for me.voteapp: innlogging med e-post og passord eller e-postlenke, lagring av navn og fødselsdata (bare med samtykke),
-   prøvetid på 7 dager og spørsmål om å fortsette etterpå. Etter "Ja" går man til kassen i Scale.gg (ScalePay).
+   prøvetid på 30 dager (første måned gratis for testpiloter, V-2026-12-15-07) og spørsmål om å fortsette etterpå. Etter "Ja" går man til kassen i Scale.gg (ScalePay).
    Webhooken scale-webhook kjenner igjen kjøperen på e-posten, så den må være den samme som innloggingen. */
 (function(){
   var CFG = window.ME_SUPABASE || {};
-  var TRIAL_DAYS = 7, PRICE = "€9 i måneden";
+  var TRIAL_DAYS = 30, PRICE = "€9 i måneden";
   var CHECKOUT = "https://scalepay.gg/checkout/4d6ceb71-f488-4599-a227-71a2c6ce50e8?flowId=f5724901-f2b3-4e6e-a1df-05099d638953&cardId=3cb184f1-2bee-4471-ba37-6398d51659e1";
   var $ = function(id){ return document.getElementById(id); };
   var msg = $("acct-msg"), out = $("acct-out");
