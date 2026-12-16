@@ -7,16 +7,16 @@
 <title>Testpanelet i Min dag</title>
 <meta name="description" content="For testpanelet: gratis tilgang i en uke, gå gjennom modulen og si hva du mener.">
 <style>
-:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2430;--muted:#5a6372;--line:#e3e1da;--accent:#1f5f8b;--ok:#2e7d4f;--warn:#a33a3a;--chip:#eef3f7}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1a2029;--ink:#e8ebef;--muted:#a3acb9;--line:#2c3440;--accent:#6fb3e0;--ok:#6cc792;--warn:#e58a8a;--chip:#222b36}}
-:root[data-theme="dark"]{--bg:#12161c;--card:#1a2029;--ink:#e8ebef;--muted:#a3acb9;--line:#2c3440;--accent:#6fb3e0;--ok:#6cc792;--warn:#e58a8a;--chip:#222b36}
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1d2430;--muted:#5a6372;--line:#e3e1da;--accent:#1f5f8b; --accent-ink:#fff; --merke-ink:#fff;--ok:#2e7d4f;--warn:#a33a3a;--chip:#eef3f7}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1a2029;--ink:#e8ebef;--muted:#a3acb9;--line:#2c3440;--accent:#6fb3e0; --accent-ink:#0b1a26; --merke-ink:#0b1a26;--ok:#6cc792;--warn:#e58a8a;--chip:#222b36}}
+:root[data-theme="dark"]{--bg:#12161c;--card:#1a2029;--ink:#e8ebef;--muted:#a3acb9;--line:#2c3440;--accent:#6fb3e0; --accent-ink:#0b1a26; --merke-ink:#0b1a26;--ok:#6cc792;--warn:#e58a8a;--chip:#222b36}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:32px 16px 80px}
 h1{font-size:2rem;line-height:1.2;margin:0 0 6px}h2{font-size:1.25rem;margin:0 0 8px}
 .lead,.muted{color:var(--muted)}.lead{margin:0 0 20px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
-button{font:inherit;font-weight:700;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
+button{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 18px;cursor:pointer}
 button[disabled]{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 a{color:var(--accent)}
