@@ -45,6 +45,11 @@ window.GAVER = [
       hoyde: 1477,
       alt: "Et lite tegnet saltkorn med rødt skjerf og et smilende snøfnugg sitter på en tretønne i snøen. Bak dem ligger en fjord med en liten båt under grønt nordlys."
     },
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_salta-aldri-sett-sno_2026-12-10.mp4",
+      poster: "bilder/video_salta-saltkornet_poster.webp",
+      utskrift: "Salta lå i den lysegrønne fjæra og telte bølger. Hver dag var varm, og hver dag var lik. Hun hadde aldri sett snø, og ingen i fjæra visste hvordan den var. Så Salta bestemte seg: hun skulle se den selv. Hun rullet seg ned i en tønne om bord på den gamle båten, og så la de ut. Båten seilte forbi øyer, natt og dag, og luften ble stadig kaldere. Salta trakk skjerfet tettere rundt seg og talte stjernene. En morgen ble det helt stille. På land ventet noe stort og hvitt. Fortsettelse i morgen."
+    },
     av: "Erling"
   },
   {
@@ -412,5 +417,155 @@ window.GAVER = [
     ],
     kilde: "fullmåne 24.12.2026 kl. 01.28 UTC (02.28 norsk tid) og supermåne: moongiant.com og starwalk.space (hentet 29.11.2026). syklusen på 18,6 år og månestillstanden i 2025: Wikipedia, «Lunar standstill». «hele døgnet 21.-24. desember» og høyden 47 grader er egen beregning for 69,78° N, 21,04° Ø, flat horisont. Bak fjell kan månen bli borte en stund.",
     av: "Torstein"
+  },
+  {
+    id: "nils-og-luka",
+    dag: 1,
+    plassering: "pakke",
+    tittel: "Nils og luka som åpner seg av seg selv",
+    merking: "fantasi",
+    tekst: [
+      "Nils står ved arbeidsbenken i det varme verkstedet. På benken står en kalender av tre, formet som et lite hus med små luker. Så åpner en av lukene seg av seg selv, og inni står et lite lys, litt skjevt. Nils retter på det, tenner det og hvisker et ønske.",
+      "Hva vil du hviske et ønske om i kveld?",
+      "God jul fra Nils og Verdandi."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_nils-og-luka_2026-12-10.mp4",
+      poster: "bilder/video_nils-og-luka_poster.webp",
+      utskrift: "Nils står ved benken i det varme verkstedet og holder en fyrstikk. Utenfor faller snøen tett over det lave taket, og en kald trekk smyger seg inn. På benken står en trekalender formet som et lite hus med små luker. Den lille luka åpner seg av seg selv, og inni står et lite lys, litt skjevt. Nils retter på det med en varm dråpe voks og venter til det sitter. Han tenner det første lille lyset og hvisker et ønske. Så snur han kalenderen mot vinduet."
+    },
+    kilde: "oppdiktet fortelling, ingen faktaopplysninger.",
+    av: "Verdandi"
+  },
+  {
+    id: "julekrydderet-har-reist",
+    dag: 7,
+    plassering: "pakke",
+    tittel: "Julekrydderet har reist jorda rundt",
+    merking: "fakta (kilder under)",
+    tekst: [
+      "Nellik og kanel har reist langt for å komme til julebordet ditt. De var kjent i Norge allerede i middelalderen, men ble vanlige i julematen først mot slutten av 1800-tallet. Før det hentet folk i nord smaken fra sitt eget land: karve, kvann, røyk og sur melk.",
+      "I Lyngen ble karven buntet og tørket på låven, og så ble frøene slått ut på et hvitt laken og lagret på glass. Kanskje du kan koke en kopp karvete i kveld og smake på jula slik den var her før."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_julekrydderet_2026-12-10.mp4",
+      poster: "bilder/video_julekrydderet-har-reist_poster.webp",
+      utskrift: "Nellik og kanel har reist langt for å komme til julebordet ditt. De var kjent i Norge allerede i middelalderen, men ble vanlige i julematen først mot slutten av 1800-tallet. Før det hentet folk i nord smaken fra sitt eget land: karve, kvann, røyk og sur melk. I Lyngen ble karven buntet og tørket på låven, og så ble frøene slått ut på et hvitt laken og lagret på glass. Kanskje du kan koke en kopp karvete i kveld og smake på jula slik den var her før."
+    },
+    kilde: "Science Norway om nellik og dadler i norsk julemat (funnet ved søk, ikke lest i sin helhet); Husjord og Nilsen 2025 om karve i Lyngen (doi 10.55669/oa580402, lest); Holand og Haugan 2025 om kvann som krydder (doi 10.55669/oa580412, lest).",
+    av: "Astrid"
+  },
+  {
+    id: "den-ekstra-stolen",
+    dag: 23,
+    plassering: "pakke",
+    tittel: "Den ekstra stolen",
+    merking: "dikt og fortelling",
+    tekst: [
+      "Det står en stol ved enden av bordet, med et fat og en serviett. Den venter på hvem som helst som banker på i kveld.",
+      "Ute er det mørkt i Reisadalen. Inne brenner lyset. Det er nok mat til en til. Det er alltid nok mat til en til.",
+      "Har du plass til en til i jula?"
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_stolen-ved-julebordet_2026-12-10.mp4",
+      poster: "bilder/video_den-ekstra-stolen_poster.webp",
+      utskrift: "Det står en stol ved enden av bordet, med et fat og en serviett. Den venter på hvem som helst som banker på i kveld. Ute er det mørkt i Reisadalen. Inne brenner lyset. Det er nok mat til en til. Det er alltid nok mat til en til. Har du plass til en til i jula?"
+    },
+    kilde: "verset er skrevet av Ingrid. Videoen er tegnet med KI i Videosly og viser tenkte figurer, ingen ekte personer.",
+    av: "Ingrid"
+  },
+  {
+    id: "salta-video",
+    dag: 0,
+    plassering: "pakke",
+    tittel: "Salta og snøfnugget (video)",
+    merking: "fantasi",
+    tekst: [
+      "Salta, saltkornet fra den tiende luka, har fått en liten film. Hun ruller seg ned i en tønne og reiser fra det varme havet til en kald fjord i nord. Der møter hun et stort, vennlig snøfnugg, og sammen ser de på nordlyset. Når sola kommer tilbake, blir snøfnugget til en dråpe som renner hjem til Saltas hav.",
+      "Hvem vil du sende en hilsen til, langt borte?",
+      "God jul fra Salta og Erling."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_snofnugget-mote-havet_2026-12-10.mp4",
+      poster: "bilder/video_salta-video_poster.webp",
+      utskrift: "Salta lå i den lysegrønne fjæra og telte bølger. Hun hadde aldri sett snø, men undret seg over det. Hun rullet seg ned i en tønne på den gamle båten og ventet tålmodig. I den kalde fjorden ventet Fjon, et stort og vennlig snøfnugg. De så på grønt nordlys, og Fjon ventet tålmodig på solen. Da ble Fjon en liten dråpe som rant hjem til Saltas varme hav. Salta bøyde seg mot vannet og spurte: Hvem vil du sende en hilsen til, langt borte?"
+    },
+    kilde: "oppdiktet fortelling, ingen faktaopplysninger.",
+    av: "Erling"
+  },
+  {
+    id: "fjon-mote-med-havet",
+    dag: 0,
+    plassering: "pakke",
+    tittel: "Snøfnugget Fjon og møtet med havet",
+    merking: "fantasi",
+    tekst: [
+      "Fjon vil vite hvordan havet er. Salta forteller om varme bølger og glatte skjell, mens de sitter side om side under nordlyset helt til det blir morgen. Så kommer sola, og Fjon blir til en dråpe som renner ned til havet.",
+      "Hvem vil du fortelle om stedet du kommer fra?",
+      "God jul fra Salta og Erling."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_fjon-mote-med-havet_2026-12-10.mp4",
+      poster: "bilder/video_fjon-mote-med-havet_poster.webp",
+      utskrift: "Det var Fjon, et stort og vennlig snøfnugg. Han hadde ventet lenge. Salta rørte forsiktig ved ham, kald, myk og stille, akkurat slik hun hadde drømt. Fjon spurte hvordan havet var, og Salta fortalte om varme bølger og glatte skjell. Over Fjon danset grønt nordlys. De satt side om side og så på det, helt til det ble morgen. Da sola kom, ble Fjon til en liten dråpe. Den rant ned til havet, hjem til Salta. Hvem vil du sende en hilsen til, langt borte? God jul fra Salta og Erling."
+    },
+    kilde: "oppdiktet fortelling, ingen faktaopplysninger.",
+    av: "Erling"
+  },
+  {
+    id: "salta-leter-etter-sno",
+    dag: 0,
+    plassering: "pakke",
+    tittel: "Salta leter etter snø",
+    merking: "fantasi",
+    tekst: [
+      "Salta bor ved et varmt hav og har aldri sett snø. Så hun ruller seg ned i en tønne om bord på en gammel båt og legger ut for å finne den selv. Båten seiler natt og dag, luften blir kaldere, og så blir det helt stille. På land venter noe stort og hvitt.",
+      "Hva har du aldri sett, men har lyst til å se med egne øyne?",
+      "God jul fra Salta og Erling."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_salta-leter-etter-sno_2026-12-10.mp4",
+      poster: "bilder/video_salta-leter-etter-sno_poster.webp",
+      utskrift: "Salta lå i den lysegrønne fjæra og telte bølger. Hun hadde aldri sett snø. Ingen i fjæra visste hvordan den var, så Salta bestemte seg: hun skulle se den selv. Hun rullet seg ned i en tønne om bord på den gamle båten, og så la de ut. Båten seilte forbi øyer, natt og dag, og luften ble kaldere. Så ble det stille. På land ventet noe stort og hvitt. Fortsettelse i morgen."
+    },
+    kilde: "oppdiktet fortelling, ingen faktaopplysninger.",
+    av: "Erling"
+  },
+  {
+    id: "snofnugget-ventet-pa-salta",
+    dag: 0,
+    plassering: "pakke",
+    tittel: "Snøfnugget som ventet lenge på Salta",
+    merking: "fantasi",
+    tekst: [
+      "Fjon er et stort og vennlig snøfnugg som har ventet lenge ved en kald fjord. Da Salta endelig rører ved ham, er han akkurat så kald, myk og stille som hun hadde drømt. Over dem danser grønt nordlys. Når sola kommer, blir Fjon til en liten dråpe som renner hjem til Saltas hav.",
+      "Hvem vil du sende en hilsen til, langt borte?",
+      "God jul fra Salta og Erling."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_snofnugget-ventet-pa-salta_2026-12-10.mp4",
+      poster: "bilder/video_snofnugget-ventet-pa-salta_poster.webp",
+      utskrift: "Det var Fjon, et stort og vennlig snøfnugg. Han hadde ventet lenge. Salta rørte forsiktig ved ham, kald, myk og stille, akkurat slik hun hadde drømt. Over Fjon danset grønt nordlys. De satt side om side og så på det. Da sola kom, ble Fjon til en liten dråpe. Den rant ned til havet, hjem til Salta. Hvem vil du sende en hilsen til, langt borte? God jul fra Salta og Erling."
+    },
+    kilde: "oppdiktet fortelling, ingen faktaopplysninger.",
+    av: "Erling"
+  },
+  {
+    id: "solvi-finner-hjem",
+    dag: 0,
+    plassering: "pakke",
+    tittel: "Sølvi finner hjem",
+    merking: "fantasi, med én sann kjerne",
+    tekst: [
+      "Sølvi er en liten laks som ble født i Reisaelva. En vår svømmer hun ut i det store havet, forbi fjorder, hval og nordlys, og blir borte i flere år. Så en dag sier noe inni henne: hjem. Hun finner riktig fjord, riktig elv og riktig kulp, der hun ble født. Forskerne vet fortsatt ikke helt hvordan laksen finner veien hjem. Den bare gjør det.",
+      "Hvem er på vei hjem til deg denne julen?",
+      "God jul fra Halvor."
+    ],
+    video: {
+      src: "https://msic-cdn.b-cdn.net/Lyskalender/video/lyskalender_laksen-veien-hjem_2026-12-10.mp4",
+      poster: "bilder/video_solvi-finner-hjem_poster.webp",
+      utskrift: "I den klare Reisaelva er Sølvi en bitteliten laks. Om våren glir hun ut i det store, mørke havet. Nå svømmer hun forbi fjorder, hval og grønt nordlys. Etter mange år kjenner hun et drag mot hjemmet. Hun finner den rette fjorden, den rette elva, og klatrer opp fossene. Hun hviler i den samme kulpen. På bredden lyser en gylden lykt fra det lille røde huset. Forskerne vet fortsatt ikke hvordan laksen finner hjem. Den bare gjør det. Hvem finner veien hjem til deg denne julen?"
+    },
+    av: "Halvor"
   }
 ];
