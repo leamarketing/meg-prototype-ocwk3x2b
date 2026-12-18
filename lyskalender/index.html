@@ -773,6 +773,17 @@
       margin: 0 0 1rem;
     }
 
+    /* Stående video (9:16): aldri høyere enn skjermen, så knappene alltid er synlige */
+    .modal-media video {
+      width: auto;
+      max-width: 100%;
+      max-height: 68vh;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 14px;
+      background: #000;
+    }
+
     .modal-media img {
       display: block;
       width: 100%;
@@ -1487,6 +1498,7 @@
         v.controls = true;
         v.preload = "none";
         v.playsInline = true;
+        v.setAttribute("aria-label", g.tittel ? `Video: ${g.tittel}` : "Video");
         v.src = g.video.src;
         if (trygg(g.video.poster)) v.poster = g.video.poster;
         mal.appendChild(v);
