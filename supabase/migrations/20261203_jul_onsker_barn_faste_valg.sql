@@ -1,5 +1,5 @@
 -- Lyskalenderen: ønskeskjemaet tar ikke imot fri tekst fra aldersgruppene 1-6 og 7-14.
--- UTKAST. IKKE KJØRT. Skal ikke kjøres før Geir har sagt ja til akkurat denne filen.
+-- KJØRT på me-voteapp 3.12.2026 av Lyse etter Geirs ja, bekreftet av Sigurd 4.12.2026 (lesing av funksjonsdefinisjonen). Ikke kjør på nytt.
 -- Bakgrunn: Ingrids personvernvurdering 2.12.2026 og Geirs svar 3.12.2026 («Ja, rett det»).
 -- Skjemaet skjuler fri tekst for barn, men det er ikke nok alene: serveren må avvise det også,
 -- siden funksjonen kan kalles direkte. De fire valgene må være de samme som i lyskalender/index.html (FASTE_VALG).
