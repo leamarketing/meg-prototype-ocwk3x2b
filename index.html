@@ -219,24 +219,6 @@ footer{font-size:13px;color:var(--muted);text-align:center;padding-top:8px}
 .mb-prog{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700}
 .mb-prog progress{width:100%;height:12px;accent-color:var(--accent)}
 .mb-step{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;background:var(--surface-2)}
-/* Sangene mine */
-.songrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.songrow[hidden]{display:none}
-.songrow select,.til select,.til input[type=text],.til textarea{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;max-width:100%}
-.til{display:flex;flex-direction:column;gap:10px}
-.til label{font-weight:600;font-size:14px}
-.til textarea{width:100%;min-height:96px;resize:vertical;box-sizing:border-box}
-.til .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
-.til .pair > div{display:flex;flex-direction:column;gap:4px}
-.lyrics{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;background:var(--surface-2)}
-details.utkast{border-top:1px solid var(--line);padding:10px 0}
-details.utkast > summary{cursor:pointer;font-weight:700;padding:4px 0}
-details.utkast .row{margin-top:8px;gap:8px}
-details.sang-mer > summary{cursor:pointer;color:var(--muted);padding:4px 0}
-.lyrics[hidden]{display:none}
-.lyrics h4{font-family:var(--display);font-size:17px;margin:0}
-.lyr-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.lyr{font-family:var(--display);font-size:17px;line-height:1.5}
 button:disabled{opacity:.5;cursor:not-allowed}
 </style>
 
@@ -271,7 +253,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <a href="#helse">Kropp og balanse</a>
     <a href="#interesser">Interesser og fellesskap</a>
     <a href="#livet">Livet mitt</a>
-    <a href="#sang">Sangene mine</a>
     <a href="#personvern">Mine data</a>
   </nav>
 
@@ -346,7 +327,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <p>Pust inn i fire, hold i fire, pust ut i seks. Tre runder gir en liten pause i en travel dag.</p>
         <div class="orb-wrap" aria-hidden="true"><div class="orb" id="orb"></div></div>
         <div class="row"><button type="button" class="primary" id="breath-btn">Start tre runder</button><span class="muted" id="breath-state" aria-live="polite"></span></div>
-        <p class="muted">Frekvensmusikk fra Ny Verden kan legges til her senere. Den merkes som personlig opplevelse, ikke som behandling.</p>
       </article>
       <article class="card">
         <div class="card-head"><h3>Ny sak i VoteApp</h3><span class="tag fact">Dine interesser</span></div>
@@ -518,70 +498,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
-  <!-- SANGENE MINE -->
-  <section class="view" id="view-sang" aria-labelledby="h-sang" hidden>
-    <div class="grid">
-      <article class="card wide">
-        <div class="card-head"><h2 id="h-sang">Morgensang og kveldssang</h2><span class="tag hyp">Demo</span></div>
-        <p>Trykk «Lag morgensang» eller «Lag kveldssang», så får du en tekst laget av navnet ditt, horoskopet og dagens tall. Den havner i «Mine sangutkast» og blir liggende der.</p>
-        <details class="sang-mer">
-        <summary>Flere valg</summary>
-        <div class="chips">
-          <label class="chip" for="sang-morgen"><input type="checkbox" id="sang-morgen"> Ny morgensang hver dag</label>
-          <label class="chip" for="sang-kveld"><input type="checkbox" id="sang-kveld"> Ny kveldssang hver dag</label>
-        </div>
-        <p class="muted" id="sang-status" aria-live="polite"></p>
-        <fieldset id="sang-bruk" class="chips" style="border:0;padding:0;margin:0">
-          <legend class="muted" style="padding:0;margin-bottom:6px">Hva sangen kan bygge på (du velger)</legend>
-          <label class="chip"><input type="checkbox" value="navn" checked> Navnet mitt</label>
-          <label class="chip"><input type="checkbox" value="sol" checked> Soltegn</label>
-          <label class="chip"><input type="checkbox" value="maane" checked> Månetegn</label>
-          <label class="chip"><input type="checkbox" value="tall" checked> Dagens tall</label>
-          <label class="chip"><input type="checkbox" value="fase" checked> Månefasen</label>
-        </fieldset>
-        <p class="muted" id="sang-person"></p>
-        <div class="songrow"><label for="sang-stemme">Stemme</label><select id="sang-stemme"><option value="kvinne">Kvinnestemme</option><option value="mann">Mannsstemme</option></select><span class="muted">Brukes når den sungne versjonen kommer.</span></div>
-        </details>
-        <div class="songrow" id="rad-morgen" hidden><label for="sang-morgen-type">Morgensang som</label><select id="sang-morgen-type"><option value="vuggevise">Rolig vuggevise</option><option value="morgensang" selected>Glad morgensang</option><option value="ballade">Ballade</option><option value="vise">Vise</option><option value="country">Country</option><option value="pop">Pop</option></select><button type="button" class="primary" id="lag-morgen" disabled>Lag morgensang</button></div>
-        <div class="lyrics" id="ut-morgen" aria-live="polite" hidden></div>
-        <div class="songrow" id="rad-kveld" hidden><label for="sang-kveld-type">Kveldssang som</label><select id="sang-kveld-type"><option value="vuggevise" selected>Rolig vuggevise</option><option value="morgensang">Glad morgensang</option><option value="ballade">Ballade</option><option value="vise">Vise</option><option value="country">Country</option><option value="pop">Pop</option></select><button type="button" class="primary" id="lag-kveld" disabled>Lag kveldssang</button></div>
-        <div class="lyrics" id="ut-kveld" aria-live="polite" hidden></div>
-        <p class="muted">Horoskop, månetegn og tall er tradisjon og inspirasjon, ikke fakta, og sangene gir ingen råd om helse. En sang lages bare når du trykker på knappen.</p>
-      </article>
-      <article class="card wide">
-        <div class="card-head"><h3>Sang til noen</h3><span class="tag hyp">Demo</span></div>
-        <p>Skriv noen ord om en du er glad i, eller det du vil si til dem. Vi gjør ordene om til en sangtekst som passer sangtypen du velger.</p>
-        <form class="til" id="til-form">
-          <div class="pair">
-            <div><label for="til-mottaker">Sangen er til</label><select id="til-mottaker"><option value="kjæreste">Kjæreste</option><option value="ektefelle">Ektefelle</option><option value="datter">Datter</option><option value="sønn">Sønn</option><option value="mor">Mor</option><option value="far">Far</option><option value="barnebarn">Barnebarn</option><option value="venn">Venn</option><option value="kollega">Kollega</option><option value="annen">Annen</option></select></div>
-            <div><label for="til-navn">Fornavnet deres (valgfritt)</label><input type="text" id="til-navn" maxlength="40" autocomplete="off"></div>
-            <div><label for="til-type">Sangtype og melodi</label><select id="til-type"><option value="vuggevise">Rolig vuggevise</option><option value="morgensang">Glad morgensang</option><option value="ballade">Ballade</option><option value="vise" selected>Vise</option><option value="country">Country</option><option value="pop">Pop</option></select></div>
-          </div>
-          <label for="til-tekst">Det du vil si</label>
-          <textarea id="til-tekst" maxlength="400" placeholder="For eksempel: Takk for alle turene i fjæra. Du lærte meg å fiske. Du får meg alltid til å le."></textarea>
-          <div class="row"><button type="submit" class="primary">Lag sang</button><span class="muted">Opptil 400 tegn.</span></div>
-          <p class="muted" id="til-msg" aria-live="polite"></p>
-        </form>
-        <div class="lyrics" id="ut-til" aria-live="polite" hidden></div>
-      </article>
-      <article class="card wide" id="mine-utkast-kort" hidden>
-        <div class="card-head"><h3>Mine sangutkast</h3><span class="tag fact" data-konto="Lagret på kontoen din">Bare på denne enheten</span></div>
-        <p class="muted">Alle utkastene du har laget, nyeste øverst. Trykk på et utkast for å lese det.</p>
-        <div id="mine-utkast"></div>
-      </article>
-      <article class="card">
-        <div class="card-head"><h3>Slik blir det senere</h3><span class="tag hyp">Kommer senere</span></div>
-        <p>Den sungne versjonen skal lages med CloneVoice. Det er ikke koblet til ennå, så i dag får du bare tekstutkastet.</p>
-        <p><b>Pris:</b> Gratis den første uka. Deretter €9 per måned. Du kan avslutte når som helst.</p>
-        <p class="muted">Ingen KI brukes i denne prototypen. Teksten lages av enkle maler på enheten din, og ingenting sendes ut.</p>
-      </article>
-      <article class="card">
-        <div class="card-head"><h3>Dine sangvalg</h3><span class="tag fact" data-konto="Lagret på kontoen din">Bare på denne enheten</span></div>
-        <p class="muted"><span data-konto="Valgene og teksten du skriver lagres på kontoen din.">Valgene og teksten du skriver lagres bare i nettleseren på denne enheten.</span> De er helt atskilt fra stemmene dine og sakene i VoteApp, og er med når du laster ned eller sletter under Mine data.</p>
-        <div class="row"><button type="button" id="sang-glem">Slett sangvalgene mine</button></div>
-      </article>
-    </div>
-  </section>
 
   <!-- PERSONVERN -->
   <section class="view" id="view-personvern" aria-labelledby="h-pv" hidden>
@@ -597,7 +513,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <tr><td>Målinger og helsenotater</td><td>Matforslag</td><td>Bare deg</td><td><label class="chip"><input type="checkbox" aria-label="Målinger og helsenotater" checked> På</label></td></tr>
             <tr><td>Matforråd og middager</td><td>Handleliste</td><td>Bare deg</td><td><label class="chip"><input type="checkbox" aria-label="Matforråd og middager" checked> På</label></td></tr>
             <tr><td>Interesser</td><td>Varsler om saker</td><td>Bare deg</td><td><label class="chip"><input type="checkbox" aria-label="Interesser" checked> På</label></td></tr>
-            <tr><td>Sangvalg og tekst til sanger</td><td>Utkast til morgensang, kveldssang og sang til noen</td><td data-konto="Bare deg, lagres på kontoen din">Bare deg, lagres bare på enheten</td><td><a href="#sang">Velg under Sangene mine</a></td></tr>
             <tr><td>MinBiz-plan og steg</td><td>Kortet MyBiz med fremdrift og dagens steg</td><td>Bare deg, hentes fra MinBiz-kontoen din og kobles aldri til stemmene dine</td><td><a href="https://my.bizplanpilot.com/app.html">Styres i MinBiz</a></td></tr>
             <tr><td>Synlighet i grupper</td><td>Fellesskap</td><td>Gruppene du velger</td><td><label class="chip"><input type="checkbox" aria-label="Synlighet i grupper"> Av</label></td></tr>
           </tbody>
@@ -637,8 +552,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="/lib/himmel.js?v=2026-11-20"></script>
 <script src="/lib/uka.js?v=2026-11-22"></script>
 <!-- Relativ sti, så forhåndsvisningen på raw.githack også finner skriptet. -->
-<script src="lib/sang.js?v=2026-11-21k"></script>
-<script src="lib/ferdige-sanger.js?v=2026-11-22b"></script>
 <script src="/portal/hopp.js?v=2026-11-21b"></script>
 <script defer src="/lib/vendor/supabase-2.118.0.js?v=2026-12-16"></script>
 <script defer src="/portal/supabase-public.js"></script>
@@ -1719,7 +1632,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
      «Slett alt» fjerner også dagene og de lagrede hendelsene. Lagt til som egne lyttere. */
   (function(){
     var msg = $("pv-msg");
-    var info = el("p", {"class":"muted"}, (window.MegKonto && window.MegKonto.paKonto ? "Planen, middagene, interessene, de store dagene og sangene dine lagres på kontoen din, adskilt fra stemmene dine. Stedet lagres bare på denne enheten. Alt er med når du laster ned, og blir borte fra både enheten og kontoen når du sletter." : "Dine store dager i Livet mitt lagres bare på denne enheten. De er med når du laster ned, og blir borte når du sletter."));
+    var info = el("p", {"class":"muted"}, (window.MegKonto && window.MegKonto.paKonto ? "Planen, middagene, interessene og de store dagene dine lagres på kontoen din, adskilt fra stemmene dine. Stedet lagres bare på denne enheten. Alt er med når du laster ned, og blir borte fra både enheten og kontoen når du sletter." : "Dine store dager i Livet mitt lagres bare på denne enheten. De er med når du laster ned, og blir borte når du sletter."));
     msg.parentNode.insertBefore(info, msg);
     $("export-btn").addEventListener("click", function(){
       var data = {laget: new Date().toISOString(), kilde: "my.voteapp.eu prototype, lagret i nettleseren", data: {}};
@@ -1732,18 +1645,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
     });
     msg.addEventListener("click", function(e){
       var b = e.target; if(!b || b.tagName !== "BUTTON" || !b.classList.contains("primary")){ return; }
-      try{ var del = []; for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k === "meg-dager" || k === "meg-sang" || k === "meg-sang-utkast" || k.indexOf("meg-otd-") === 0){ del.push(k); } } del.forEach(function(k){ localStorage.removeItem(k); }); }catch(x){}
+      try{ var del = []; for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(k === "meg-dager" || k.indexOf("meg-otd-") === 0){ del.push(k); } } del.forEach(function(k){ localStorage.removeItem(k); }); }catch(x){}
       days = []; renderTimeline();
     });
   })();
 
-  /* ---- Sangene mine (lib/sang.js): morgensang, kveldssang og sang til noen. Demo: bare tekstutkast, ingen lyd. ---- */
-  if(window.Sang){
-    try{ window.Sang.start({navn: NAVN, egen: EGEN, sol: birth ? birth.sol.tegn : null, maane: birth && birth.maane.sikker ? birth.maane.tegn : null, tall: pDay, fase: phase || null}); }catch(e){}
-  } else if($("sang-person")){ $("sang-person").textContent = "Sangdelen kunne ikke lastes. Prøv å laste siden på nytt."; }
 
   /* ---- hash routing ---- */
-  var views = ["dag","plan","mat","helse","interesser","livet","sang","personvern"];
+  var views = ["dag","plan","mat","helse","interesser","livet","personvern"];
   function route(){
     var v = (location.hash || "#dag").slice(1); if(views.indexOf(v) === -1){ v = "dag"; }
     views.forEach(function(x){ $("view-" + x).hidden = x !== v; });
