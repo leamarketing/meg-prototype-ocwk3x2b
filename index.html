@@ -235,7 +235,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <p class="msg" id="day-msg">Dagens tall er en invitasjon til å starte noe nytt. Ta det første lille steget før lunsj.</p>
       </div>
       <div class="facts" aria-label="Fakta for stedet ditt i dag">
-        <span>Sted</span><b id="head-place">Storslett, Nordreisa</b>
+        <span>Sted</span><b id="head-place">Ditt sted</b>
         <span>Sol opp</span><b id="sunrise">–</b>
         <span>Sol ned</span><b id="sunset">–</b>
         <span>Dagslys</span><b id="daylen">–</b>
@@ -288,7 +288,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="seg" role="group" aria-label="Vis himmelen for" id="sky-seg"><button type="button" data-span="dag" aria-pressed="true" aria-controls="sky-dag">I dag</button><button type="button" data-span="uke" aria-pressed="false" aria-controls="sky-uke">Uka</button><button type="button" data-span="mnd" aria-pressed="false" aria-controls="sky-mnd">Måneden</button></div>
         <div class="panel" id="sky-dag">
         <div class="art"><svg class="moonsvg" id="moonsvg" viewBox="0 0 100 100" role="img" aria-label="Månen i dag"></svg><ul class="sky-facts" id="sky-facts"><li>–</li></ul></div>
-        <div class="local" id="sky-local"><b>Sett fra <span id="local-name">Storslett</span></b><ul class="sky-facts" id="local-facts"><li>–</li></ul><p class="muted">Månefasen er den samme overalt på jorda. Det som endrer seg med stedet, er klokkeslettene og om månen er synlig. <a href="#personvern">Bytt sted under Mine data</a>.</p></div>
+        <div class="local" id="sky-local"><b>Sett fra <span id="local-name">ditt sted</span></b><ul class="sky-facts" id="local-facts"><li>–</li></ul><p class="muted">Månefasen er den samme overalt på jorda. Det som endrer seg med stedet, er klokkeslettene og om månen er synlig. <a href="#personvern">Bytt sted under Mine data</a>.</p></div>
         <p class="muted" id="sky-method">Regnet ut i nettleseren din med Astronomy Engine (MIT-lisens). Ingenting sendes ut. Tegnene følger den tropiske dyrekretsen, 30 grader per tegn. Baklengs betyr at planeten ser ut til å gå bakover sett fra jorda.</p>
         <div class="trad"><span class="tag meta">Tradisjon</span><p id="moon-tradition">–</p></div>
         </div>
@@ -318,9 +318,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </article>
       <article class="card">
         <div class="card-head"><h3>Lys og rytme i nord</h3><span class="tag fact">Fakta</span></div>
-        <div class="arcbox" id="sunarc" role="img" aria-label="Solas høyde over horisonten gjennom døgnet i Storslett"></div>
+        <div class="arcbox" id="sunarc" role="img" aria-label="Solas høyde over horisonten gjennom døgnet"></div>
         <p id="light-tip">–</p>
-        <p class="muted">Solbanen og soltidene er beregnet for Storslett (69,8° N). Fjellene rundt kan skjule sola i kortere tid enn tallene viser.</p>
+        <p class="muted">Solbanen og soltidene er beregnet for stedet ditt. Fjell og horisont kan skjule sola i kortere tid enn tallene viser.</p>
       </article>
       <article class="card">
         <div class="card-head"><h3>Ro og pust</h3><span class="tag meta">Opplevelse</span></div>
@@ -330,7 +330,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </article>
       <article class="card">
         <div class="card-head"><h3>Ny sak i VoteApp</h3><span class="tag fact">Dine interesser</span></div>
-        <p><b>Skal det bygges flere turstier langs Reisaelva?</b></p>
+        <p><b>Bør kommunen bygge flere turstier?</b></p>
         <p class="muted">Eksempelsak. Du får den fordi du følger «Natur og friluftsliv».</p>
         <div class="row"><a class="btn" href="#interesser">Se saker for meg</a></div>
       </article>
@@ -356,7 +356,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <article class="card wide" id="week-card">
         <div class="card-head"><h3>Uka di</h3><span class="tag fact">Himmel og kalender</span></div>
         <div class="strip" id="week-strip"></div>
-        <p class="muted">Himmelen er beregnet på enheten for <span id="strip-place">Storslett</span>. Merkedagene er eksempler når du ikke er logget inn. En stjerne (★) betyr en vinkel til sola ved fødselen: selve vinkelen er fakta, tolkningen er tradisjon.</p>
+        <p class="muted">Himmelen er beregnet på enheten for <span id="strip-place">ditt sted</span>. Merkedagene er eksempler når du ikke er logget inn. En stjerne (★) betyr en vinkel til sola ved fødselen: selve vinkelen er fakta, tolkningen er tradisjon.</p>
         <div class="row"><button type="button" id="week-ask" aria-expanded="false" aria-controls="week-answer">Hvordan ser uka mi ut?</button></div>
         <div id="week-answer" hidden>
           <ul class="meaning" id="week-lines"></ul>
@@ -382,7 +382,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <ul class="plain naer-liste" id="naer-liste"></ul>
         <div class="row"><button type="button" id="naer-kart-knapp" aria-expanded="false" aria-controls="naer-kart">Vis på kart</button></div>
         <div id="naer-kart" hidden></div>
-        <p class="muted">Offentlige arrangementer fra kommunenes kalendere og Hei Nord-Troms, med lenke til kilden. Plassen på kartet er midten av tettstedet, ikke nøyaktig adresse. «Legg i kalenderen» lager en kalenderfil på telefonen din. Ingenting sendes ut, og ingen registrerer hva du ser på.</p>
+        <p class="muted">Offentlige arrangementer fra kommunale kalendere, med lenke til kilden. Plassen på kartet er midten av tettstedet, ikke nøyaktig adresse. «Legg i kalenderen» lager en kalenderfil på telefonen din. Ingenting sendes ut, og ingen registrerer hva du ser på.</p>
         <p class="muted">Flere julekonserter i hele landet: <a href="https://julekonsert.no/" target="_blank" rel="noopener">julekonsert.no</a></p>
       </article>
       <article class="card">
@@ -481,7 +481,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <label class="sr" for="day-kind">Type dag</label>
           <select id="day-kind"><option>Fødsel</option><option>Bryllup</option><option>Flytting</option><option>Første jobb</option><option>Barn født</option><option>Annet</option></select>
           <label class="sr" for="day-title">Hva skjedde</label>
-          <input type="text" id="day-title" placeholder="Kort tekst, for eksempel «Flyttet til Storslett»" maxlength="80">
+          <input type="text" id="day-title" placeholder="Kort tekst, for eksempel «Flyttet til ny by»" maxlength="80">
           <button class="primary" type="submit">Legg til</button>
         </form>
         <p class="muted" id="livet-msg" aria-live="polite"></p>
@@ -742,7 +742,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     "America/Los_Angeles":["Los Angeles",34.052,-118.244], "Asia/Shanghai":["Beijing",39.904,116.407], "Asia/Hong_Kong":["Hong Kong",22.320,114.169], "Asia/Taipei":["Taipei",25.033,121.565],
     "Asia/Tokyo":["Tokyo",35.676,139.650], "Asia/Singapore":["Singapore",1.352,103.820], "Australia/Sydney":["Sydney",-33.869,151.209], "Africa/Johannesburg":["Johannesburg",-26.204,28.047]};
   var TZG = TZSTED[TZ_EGEN];
-  var STANDARD = TZG ? {type:"by", navn:TZG[0], lat:TZG[1], lon:TZG[2]} : {type:"by", navn:"Storslett", lat:69.768, lon:21.030};
+  var STANDARD = TZG ? {type:"by", navn:TZG[0], lat:TZG[1], lon:TZG[2]} : {type:"by", navn:"Oslo", lat:59.913, lon:10.752};
   var PROFSTED = PROF && typeof PROF.lat === "number" && typeof PROF.lon === "number" ? {type:"by", navn:PROF.sted || "Hjemstedet", lat:PROF.lat, lon:PROF.lon} : null;
   var MITT = hentSted() || PROFSTED || STANDARD;
   var STEDKORT = MITT.type === "posisjon" ? "posisjonen din" : MITT.navn;
@@ -969,7 +969,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   function burstFrom(elm){ var r = elm.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2); }
 
   /* ---- smiles ---- */
-  var smiles = ["Visste du at oter holder hverandre i labben når de sover, så de ikke driver fra hverandre?","Et smil bruker færre muskler enn du tror, og gir mer tilbake enn du gir.","Nordlyset over Nordreisa har ingen billettpris. Se opp i kveld.","Dagens utfordring: si takk til tre personer før klokka tre.","Kaffe smaker best når den deles med en nabo.","Du trenger ikke ha alt på stell for å ha en god dag. Én god ting holder."];
+  var smiles = ["Visste du at oter holder hverandre i labben når de sover, så de ikke driver fra hverandre?","Et smil bruker færre muskler enn du tror, og gir mer tilbake enn du gir.","Nordlyset har ingen billettpris. Se opp i kveld.","Dagens utfordring: si takk til tre personer før klokka tre.","Kaffe smaker best når den deles med en nabo.","Du trenger ikke ha alt på stell for å ha en god dag. Én god ting holder."];
   var si = Math.floor(Math.random()*smiles.length);
   function showSmile(){ $("smile-text").textContent = smiles[si % smiles.length]; }
   showSmile(); $("smile-next").addEventListener("click", function(){ si++; showSmile(); burstFrom($("smile-next")); });
@@ -1097,15 +1097,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var interestList = ["Natur og friluftsliv","Helse og velvære","Mat og lokalproduksjon","Skole og barn","Veier og samferdsel","Kultur og frivillighet","Næring og arbeid"];
   var mine = store("interests") || (INN ? [] : ["Natur og friluftsliv","Helse og velvære","Mat og lokalproduksjon"]);
   var cases = [
-    {t:"Skal det bygges flere turstier langs Reisaelva?", i:"Natur og friluftsliv", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Bør skolene servere et varmt måltid hver dag?", i:"Skole og barn", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Skal lokal mat prioriteres i kommunale innkjøp?", i:"Mat og lokalproduksjon", s:"Under arbeid", by:"Nord-Troms"},
-    {t:"Trengs det et lavterskeltilbud for trening for eldre?", i:"Helse og velvære", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Bør E6 gjennom Storslett få lavere fartsgrense?", i:"Veier og samferdsel", s:"Avsluttet, oppfølging pågår", by:"Nordreisa"}
+    {t:"Bør kommunen bygge flere turstier?", i:"Natur og friluftsliv", s:"Åpen for svar", by:"Din kommune"},
+    {t:"Bør skolene servere et varmt måltid hver dag?", i:"Skole og barn", s:"Åpen for svar", by:"Din kommune"},
+    {t:"Skal lokal mat prioriteres i kommunale innkjøp?", i:"Mat og lokalproduksjon", s:"Under arbeid", by:"Din kommune"},
+    {t:"Trengs det et lavterskeltilbud for trening for eldre?", i:"Helse og velvære", s:"Åpen for svar", by:"Din kommune"},
+    {t:"Bør fartsgrensen senkes gjennom sentrum?", i:"Veier og samferdsel", s:"Avsluttet, oppfølging pågår", by:"Din kommune"}
   ];
   var groups = [
-    {n:"Turvenner i Nordreisa", i:"Natur og friluftsliv", m:"Tur hver søndag kl. 11"},
-    {n:"Sunn mat i nord", i:"Mat og lokalproduksjon", m:"Deler oppskrifter med lokale råvarer"},
+    {n:"Turvenner i nærheten", i:"Natur og friluftsliv", m:"Tur hver søndag kl. 11"},
+    {n:"Sunn mat lokalt", i:"Mat og lokalproduksjon", m:"Deler oppskrifter med lokale råvarer"},
     {n:"Stille stund", i:"Helse og velvære", m:"Digital meditasjon tirsdager kl. 20"},
     {n:"Stjerner og nordlys", i:"Natur og friluftsliv", m:"Varsler når nordlyset er sterkt"}
   ];
@@ -1456,7 +1456,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     }
     if(!INN){ line("fact", "Kalender", "Fredag har Ola bursdag (eksempel)."); }
     var uka = arrSorter(arrKommende(isoDag(now), 7));
-    if(uka.length){ line("fact", "Lokalt", "Denne uka er det " + uka.length + " juleting i registeret for Nord-Troms og omegn. Først ut: " + uka[0].navn + " " + arrDato(uka[0].d) + ", " + arrSted(uka[0]) + "."); }
+    if(uka.length){ line("fact", "Lokalt", "Denne uka er det " + uka.length + " juleting i registeret nær deg. Først ut: " + uka[0].navn + " " + arrDato(uka[0].d) + ", " + arrSted(uka[0]) + "."); }
     var valgt = dishes.filter(function(x){ return chosen.indexOf(x.id) > -1; }).map(function(x){ return x.name.toLowerCase(); });
     line("fact", "Din plan", valgt.length ? "Middager du har valgt for uka: " + (H ? H.liste(valgt) : valgt.join(", ")) + ". Handlelisten ligger under Middag og handleliste." : "Du har ikke valgt middager for uka ennå.");
     if(U){
@@ -1490,7 +1490,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   }
   (function(){
     var sel = $("by-select"); if(!sel){ return; }
-    (U && U.BYER ? U.BYER : [["Storslett", 69.768, 21.030]]).forEach(function(b){ var o = el("option", {value:b[0]}, b[0]); sel.appendChild(o); });
+    (U && U.BYER ? U.BYER : [["Oslo", 59.913, 10.752]]).forEach(function(b){ var o = el("option", {value:b[0]}, b[0]); sel.appendChild(o); });
     sel.addEventListener("change", function(){
       var b = (U && U.BYER ? U.BYER : []).filter(function(x){ return x[0] === sel.value; })[0];
       if(b){ nyttSted({type:"by", navn:b[0], lat:b[1], lon:b[2]}); }
@@ -1527,8 +1527,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
   var exampleDays = [
     {d:FY + "-" + p2(FM) + "-" + p2(FD), k:"Fødsel", t:NAVN + " blir født" + EKS},
-    {d:"1994-06-18", k:"Bryllup", t:"Bryllup i Nordreisa kirke (eksempel)"},
-    {d:"2005-08-01", k:"Flytting", t:"Flyttet til Storslett (eksempel)"}
+    {d:"1994-06-18", k:"Bryllup", t:"Bryllup (eksempel)"},
+    {d:"2005-08-01", k:"Flytting", t:"Flyttet til ny by (eksempel)"}
   ];
   /* Innlogget: bare fødselsdagen din fra profilen, ingen eksempeldager */
   var days = store("dager") || (INN ? exampleDays.slice(0, EGEN ? 1 : 0) : exampleDays.slice());
