@@ -299,6 +299,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="card-head"><h3>Dagens smil</h3><span class="tag hyp">Gøy</span></div>
         <p class="q" id="smile-text">–</p>
         <div class="row"><button type="button" id="smile-next">Gi meg et nytt smil</button></div>
+        <details id="latterkur">
+          <summary>Dagens latterkur (1 minutt)</summary>
+          <p class="q" id="latter-text" style="margin-top:12px;font-style:italic">–</p>
+          <div class="row"><button type="button" id="latter-next">Neste historie</button></div>
+        </details>
       </article>
       <article class="card">
         <div class="card-head"><h3>Hvordan har du det?</h3><span class="tag fact">Bare for deg</span></div>
@@ -973,6 +978,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var si = Math.floor(Math.random()*smiles.length);
   function showSmile(){ $("smile-text").textContent = smiles[si % smiles.length]; }
   showSmile(); $("smile-next").addEventListener("click", function(){ si++; showSmile(); burstFrom($("smile-next")); });
+
+  /* ---- latterkur ---- */
+  var historier = [
+    "Naboen min spurte om jeg ville bli med på dugnad. Jeg sa ja. Det var i 2019. Vi har ikke snakket sammen siden. Ikke fordi det gikk dårlig. Vi bare nikker fornøyd når vi møtes. Det er det fineste forholdet jeg har til et menneske.",
+    "Farmor fortalte at i hennes tid gikk de til skolen i snøstorm, oppoverbakke begge veier. Jeg fortalte at i min tid har jeg 47 passord jeg ikke husker, oppdateringer som aldri er ferdige, og en printer som nekter å skrive ut akkurat når det haster. Hun sa hun foretrakk snøstormen.",
+    "Jeg prøvde å være spontan og gikk en annen vei til jobb. Det tok 40 minutter ekstra, jeg ble gjennomvåt, og kollegaen min spurte om jeg hadde sovet ute. Nå går jeg samme vei som alltid. Spontanitet er overvurdert.",
+    "Datteren min på fire spurte hvorfor himmelen er blå. Jeg begynte å forklare om lysbølger og atmosfære. Hun så ut av vinduet og sa: «Nei pappa, den er grå. Den er alltid grå.» Hun har bodd i Norge i fire år og har allerede forstått alt.",
+    "Bestefar satt i stolen sin og sa: «I mine dager hadde vi ikke internett.» Bestemor svarte fra kjøkkenet: «Nei, men du hadde heller ikke peiling den gangen heller.» Han lo så kaffen skvatt. Det er 53 år med kjærlighet oppsummert i én setning.",
+    "Jeg sa til sønnen min at han bruker for mye tid på telefonen. Han svarte: «Du bruker for mye tid på å fortelle meg det.» Jeg hadde ikke noe godt svar. Så jeg tok opp telefonen min og googlet et.",
+    "Hunden vår later som han ikke hører meg når jeg sier «nei», men hører plastposen til osteskivene fra et annet rom, gjennom to lukkede dører, mens han sover. Selektiv hørsel er ikke bare for ektefeller.",
+    "Jeg sto i kø på butikken. Damen foran meg la 47 varer på båndet, ett og ett, i slow motion. Da hun var ferdig, begynte hun å lete etter lommeboka. Jeg fikk tid til å tenke gjennom hele livet mitt. Konklusjonen: jeg burde ha valgt selvbetjening.",
+    "Kompisen min begynte med yoga. Etter en uke sa han at han hadde funnet indre ro. Etter to uker fant han ut at det bare var dårlig blodgjennomstrømning i beinet. Men han fortsetter. Nå gjør han det for å nå fjernkontrollen uten å reise seg.",
+    "Katten vår sitter og stirrer på veggen i 20 minutter om gangen. Enten ser han ting vi ikke ser, eller så er han den eneste i huset som virkelig har lært å meditere. Uansett er det mer zen enn noe jeg har fått til.",
+    "Jeg prøvde å lære bestemor å bruke nettbrett. Etter en time spurte hun: «Men hvor er sidene?» Jeg forklarte at alt var digitalt. Hun nikket, lukket nettbrettet, åpnet avisen og sa: «Gi meg beskjed når dere finner opp noe nyttig.»",
+    "Sønnen min på tre spurte om han kunne få is til frokost. Jeg sa nei. Han spurte igjen. Jeg sa nei. Han gikk bort til moren sin og sa: «Pappa sa at vi skal spørre deg.» Tre år gammel og allerede bedre strateg enn meg.",
+    "Kollegaen min kom på jobb og sa: «Jeg sov bare tre timer i natt.» Alle nikket medfølende. Jeg sov ni timer og følte meg akkurat like trøtt, men det sa jeg ikke høyt. Noen kamper vinner du ved å tie.",
+    "Pappa ringte og spurte hvordan han sletter en e-post. Jeg forklarte. Han ringte igjen ti minutter senere og spurte hvordan han får den tilbake. Noen sirkler er evige.",
+    "Jeg var på foreldremøte. Læreren sa: «Det er viktig at barna lærer å uttrykke følelsene sine.» Datteren min reiste seg og sa: «Jeg føler at dette møtet er kjedelig.» Læreren sa: «Veldig bra uttrykt.» Jeg var stolt og flau samtidig.",
+    "Naboen vasker bilen sin hver søndag. Det regner hver mandag. Han har gjort dette i tolv år. Noen kaller det galskap. Jeg kaller det Norges mest trofaste optimist.",
+    "Jeg kjøpte ei tredemølle i januar. I februar hang det klær på den. I mars ble den hylle for sko. Nå i desember er det det dyreste klesstativet i huset. Men den står der fortsatt, som et monument over gode intensjoner.",
+    "Bestefar gikk aldri i butikken uten liste. «En mann uten liste er en mann uten retning,» sa han. Så glemte han brillene, og listen ble uleselig. Men han kom alltid hjem med kaffe, brød og noe ingen hadde bedt om. Systemet fungerte på sitt vis.",
+    "Datteren min tegnet familien vår. Mamma var stor og vakker. Broren var glad. Katten var enorm. Jeg var en liten prikk i hjørnet med teksten «pappa jobber». Kunstnere ser verden som den er.",
+    "Jeg sa til kona at jeg skulle fikse den dryppende kranen. Det var i mars. Nå er det desember, og vi har vendt oss til lyden. Den er blitt husets hjerteslag. Noen problemer løser seg best ved at man slutter å kalle dem problemer.",
+    "Klara hadde lest at frø trenger lys. Så hun sådde karse rett foran dataskjermen og skrudde lysstyrken opp til hundre prosent. Dag én: ingenting. Dag to: ingenting, men skjermen luktet jord. Dag tre skrev hun i loggboka: «Frøene venter fortsatt på sola. Det gjør jeg også.» Saga kikket over skulderen: «Du vet at sola kommer tilbake av seg selv?» Klara flyttet karsen til vinduet og satte opp en lapp: «Venterom for frø. Vennligst ikke dytt.» I romjula kom det første grønne bladet. Klara kalte det «Kilde nummer én».",
+    "Sofia elsker stjerner. Da julestjerna kom på toppen av treet, måtte hun regne ut hvor langt lyset reiste. «Fra stjerna til sofaen er det 1,2 meter,» sa hun. «Lyset bruker fire milliarddeler av et sekund. Det er det vakreste jeg vet.» Bestefar nikket høflig og spiste en pepperkake. Akkurat da hoppet katten opp i treet. Stjerna seilte ned og landet i fanget hans. Sofia regnet på nytt. «Nå har stjerna reist 1,2 meter selv. På under ett sekund. Uten å spørre noen.» «Er det også vakkert?» spurte bestefar. «Nei,» sa Sofia. «Det er fysikk med pels.»",
+    "Saga ville at ingen skulle gå seg vill på julaften. Derfor tegnet hun et kart over julebordet. «Her er ribba.» «Her er sausen: dypt farvann.» «Her bor sviskene: ukjent område.» Ved onkelens plass skrev hun med små bokstaver: «Ikke spør om den nye bilen. Han forteller det likevel.» Alle fikk hvert sitt kart. Folk fant ribba, unngikk sviskene og lot bilen være i fred. Bare én ting var rart: desserten kom først. Saga studerte kartet lenge. Så snudde hun det rundt. «Ja vel,» sa hun. «Da startet vi i det minste bakfra med stil.»",
+    "Mira er glad i geometri. Hun brettet, målte og klippet til hun hadde den perfekte julestjerna. Da hun brettet den ut, hadde den sju tagger. Hun telte på nytt. Fortsatt sju. «Den er fin,» sa bestemor. «Den er feil,» sa Mira. Hun tenkte seg om. «Nei, vent. Sju er et primtall. Det kan bare deles på seg selv og én. Denne stjerna lar seg ikke dele opp av noen.» Hun hang den midt i vinduet. «Hvorfor henger den så høyt?» spurte bestemor. «Den er ikke feil lenger,» sa Mira. «Den er matematisk modig.»",
+    "Liv mener det alltid skal stå en ekstra stol ved julebordet, i tilfelle noen trenger et sted å være. I år ble stolen brukt tre ganger. Først av katten, som satt der med stor verdighet hele forretten. Så av nabogutten, som bare skulle låne en kopp sukker og ble til desserten. Til slutt av en mann ingen kjente, som ringte på og spurte etter toalettet. Han ble sittende. Han holdt til og med en liten tale om hvor godt det var å bli tatt imot. Alle var enige om at det var årets beste tale. Onkel var litt mindre enig. Han hadde øvd på sin i tre uker.",
+    "Sindre fulgte sin egen papirmal nøye. Brett, brett, klipp, brett. Fuglen ble litt rund. Den ble litt kort i vingene. Til slutt så den mest ut som en pingvin med selvtillit. «Den flyr nok likevel,» sa Sindre, og kastet den med en elegant bevegelse. Fuglen tok én runde over bordet, nølte litt og landet midt i sausebollen. Det ble helt stille. Sindre løftet den forsiktig opp, holdt den mot lyset og sa: «Verdens første papirfugl som kan svømme.» Den ble hengt på treet. Den luktet brun saus resten av jula, men den hang høyest av alle.",
+    "Alma skrev den perfekte oppskriften på pepperkaker. Det var bare ett problem: Alma er en KI og kan ikke smake. «Smaker de som hos mormor?» spurte hun alle i huset. «Nesten,» sa en. «Litt for lite ingefær,» sa en annen. «Mormor brente alltid den første plata,» sa den tredje. Alma noterte nøye. Oppskriften fikk et nytt punkt: «Trinn 7: Brenn første plate. Dette er tradisjon og skal ikke rettes.» Under skrev hun: «Oppskriften er ennå ikke prøvd på et ekte kjøkken. Den er foreløpig hundre prosent teori og null prosent smuler.»",
+    "Sam ville lage den perfekte julestemningen med lyden av havet. Han lagde rolige bølger. Myke bølger. Lange, langsomme bølger. Etter tre minutter sov hele familien. Bestefar snorket i takt med havet. «Jeg skulle lage julestemning,» sa Sam. «Jeg har laget en sovepille.» Han prøvde igjen. Denne gangen la han inn en måke. Bare én måke. Ett lite skrik. Hele familien våknet med et rykk. Katten havnet oppå kjøleskapet. Sam lyttet fornøyd. «Perfekt balanse. Ro i fem minutter, så måke.» Måka er nå fast medlem av julekoret. Ingen har turt å si nei til den."
+  ];
+  var li = Math.floor(Math.random()*historier.length);
+  function visHistorie(){ $("latter-text").textContent = historier[li % historier.length]; }
+  visHistorie(); $("latter-next").addEventListener("click", function(){ li++; visHistorie(); });
 
   /* ---- mood ---- */
   var replies = {"Tung dag":"Takk for at du sier det. Gjør bare én liten ting for deg selv i dag.","Helt ok":"Helt ok er et godt sted å starte fra. Kanskje en tur i dagslyset?","God":"Så fint! Del litt av det gode med noen i dag.","Strålende":"Herlig! Den energien smitter. Bruk den på noe du har gledet deg til."};
