@@ -1054,29 +1054,73 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
   /* ---- dinners, pantry, shopping list ---- */
   var dishes = [
-    {id:"laks", name:"Ovnsbakt laks med potet og brokkoli", why:"Rik på D-vitamin", ing:["Laks","Potet","Brokkoli","Smør","Sitron"]},
-    {id:"linse", name:"Linsegryte med spinat", why:"Rik på jern og magnesium", ing:["Røde linser","Spinat","Løk","Hvitløk","Hermetiske tomater","Kokosmelk"]},
-    {id:"reinsdyr", name:"Finnbiff med potetmos og tyttebær", why:"Lokal klassiker, rik på jern", ing:["Finnbiff","Potet","Løk","Fløte","Tyttebær","Smør"]},
-    {id:"omelett", name:"Omelett med sopp og fullkornsbrød", why:"Rask middag, egg gir D-vitamin", ing:["Egg","Sopp","Fullkornsbrød","Smør","Ost"]},
-    {id:"makrell", name:"Makrell i tomat på knekkebrød med salat", why:"Fet fisk, rask lunsj eller kveldsmat", ing:["Makrell i tomat","Knekkebrød","Salat","Agurk"]}
+    {id:"laks", name:"Ovnsbakt laks med potet og brokkoli", cat:"Fisk", ing:["Laks","Potet","Brokkoli","Smør","Sitron"]},
+    {id:"torsk", name:"Torsk med gulrotpuré og erter", cat:"Fisk", ing:["Torsk","Gulrot","Erter","Fløte","Smør"]},
+    {id:"sei", name:"Ovnsbakt sei med sennepssaus", cat:"Fisk", ing:["Sei","Potet","Sennep","Fløte","Smør"]},
+    {id:"makrell", name:"Makrell i tomat med salat", cat:"Fisk", ing:["Makrell i tomat","Knekkebrød","Salat","Agurk"]},
+    {id:"fiskesuppe", name:"Fiskesuppe med knekkebrød", cat:"Fisk", ing:["Fiskefilet","Potet","Gulrot","Fløte","Purre"]},
+    {id:"fiskegrateng", name:"Fiskegrateng med makaroni", cat:"Fisk", ing:["Fiskefilet","Makaroni","Melk","Smør","Mel","Ost"]},
+    {id:"fiskepinner", name:"Fiskepinner med potetstappe", cat:"Fisk", ing:["Fiskepinner","Potet","Erter","Smør"]},
+    {id:"finnbiff", name:"Finnbiff med potetmos og tyttebær", cat:"Kjøtt", ing:["Finnbiff","Potet","Løk","Fløte","Tyttebær","Smør"]},
+    {id:"kyllinggryte", name:"Kyllinggryte med rotgrønnsaker", cat:"Kjøtt", ing:["Kyllingfilet","Gulrot","Potet","Løk","Fløte","Paprika"]},
+    {id:"taco", name:"Taco med kjøttdeig", cat:"Kjøtt", ing:["Kjøttdeig","Tacoskjell","Rømme","Ost","Salat","Tomat","Mais"]},
+    {id:"kjottkaker", name:"Kjøttkaker med brun saus", cat:"Kjøtt", ing:["Kjøttdeig","Løk","Potet","Kål","Fløte","Smør","Mel"]},
+    {id:"koteletter", name:"Svinekoteletter med surkål", cat:"Kjøtt", ing:["Svinekoteletter","Surkål","Potet","Smør"]},
+    {id:"polse", name:"Pølse med lompe", cat:"Enkelt", ing:["Pølser","Lompe","Ketchup","Sennep"]},
+    {id:"kyllingwok", name:"Wok med kylling og nudler", cat:"Kjøtt", ing:["Kyllingfilet","Nudler","Paprika","Gulrot","Soyasaus"]},
+    {id:"linse", name:"Linsegryte med spinat", cat:"Vegetar", ing:["Røde linser","Spinat","Løk","Hvitløk","Hermetiske tomater","Kokosmelk"]},
+    {id:"omelett", name:"Omelett med sopp og brød", cat:"Vegetar", ing:["Egg","Sopp","Fullkornsbrød","Smør","Ost"]},
+    {id:"boenner", name:"Bønnegryte med paprika", cat:"Vegetar", ing:["Kidneybønner","Paprika","Løk","Hvitløk","Hermetiske tomater","Ris"]},
+    {id:"pastabrokkoli", name:"Pasta med brokkoli og ost", cat:"Vegetar", ing:["Pasta","Brokkoli","Ost","Hvitløk","Olivenolje"]},
+    {id:"vegetarwrap", name:"Vegetarwrap med hummus", cat:"Vegetar", ing:["Tortilla","Hummus","Salat","Tomat","Agurk","Paprika"]},
+    {id:"risotto", name:"Risotto med sopp", cat:"Vegetar", ing:["Risottoris","Sopp","Løk","Hvitløk","Parmesan","Smør"]},
+    {id:"ertesuppe", name:"Ertesuppe med flesk", cat:"Suppe", ing:["Gule erter","Flesk","Gulrot","Løk"]},
+    {id:"tomatsuppe", name:"Tomatsuppe med ostesmørbrød", cat:"Suppe", ing:["Hermetiske tomater","Løk","Hvitløk","Fløte","Brød","Ost"]},
+    {id:"blomkalsuppe", name:"Blomkålsuppe med brød", cat:"Suppe", ing:["Blomkål","Potet","Løk","Fløte","Smør","Brød"]},
+    {id:"gronnsakssuppe", name:"Grønnsakssuppe med brød", cat:"Suppe", ing:["Gulrot","Potet","Purre","Selleri","Løk","Brød"]},
+    {id:"bolognese", name:"Spaghetti bolognese", cat:"Pasta", ing:["Kjøttdeig","Spaghetti","Løk","Hvitløk","Hermetiske tomater","Gulrot"]},
+    {id:"carbonara", name:"Pasta carbonara", cat:"Pasta", ing:["Spaghetti","Egg","Bacon","Parmesan"]},
+    {id:"lammegryte", name:"Lammegryte med ris", cat:"Kjøtt", ing:["Lammekjøtt","Ris","Løk","Gulrot","Hvitløk","Hermetiske tomater"]},
+    {id:"pannekaker", name:"Pannekaker med syltetøy", cat:"Enkelt", ing:["Mel","Egg","Melk","Smør","Blåbærsyltetøy"]},
+    {id:"toast", name:"Ostesmørbrød med skinke", cat:"Enkelt", ing:["Brød","Ost","Skinke","Tomat","Smør"]},
+    {id:"bacalao", name:"Bacalao", cat:"Fisk", ing:["Klippfisk","Potet","Løk","Hvitløk","Hermetiske tomater","Olivenolje","Paprika"]}
   ];
-  var chosen = store("chosen") || (INN ? [] : ["laks","linse","reinsdyr"]);
-  var pantryItems = ["Potet","Smør","Løk","Hvitløk","Egg","Hermetiske tomater","Knekkebrød","Ost","Fløte","Tyttebær","Sitron","Salat","Agurk","Kokosmelk"];
-  var have = store("have") || (INN ? [] : ["Potet","Smør","Løk","Hvitløk","Egg","Knekkebrød","Tyttebær"]);
+  function finnRett(rid){ for(var i=0;i<dishes.length;i++) if(dishes[i].id===rid) return dishes[i]; return null; }
+  var ukeNr = (function(){ var d = new Date(), jan1 = new Date(d.getFullYear(),0,1); return Math.ceil(((d - jan1)/86400000 + jan1.getDay() + 1)/7); })();
+  var ukensIder = []; for(var u=0;u<7;u++) ukensIder.push(dishes[((ukeNr-1)*7+u) % dishes.length].id);
+  var chosen = store("chosen") || (INN ? [] : ukensIder.slice(0,3));
+  var have = store("have") || (INN ? [] : ["Potet","Smør","Løk","Hvitløk","Egg","Ost","Mel","Melk","Brød"]);
+  function lagRettRad(box, dsh){
+    var id = "dish-" + dsh.id, lab = el("label", {"class":"dish", "for":id});
+    var cb = el("input", {type:"checkbox", id:id}); cb.checked = chosen.indexOf(dsh.id) > -1;
+    cb.addEventListener("change", function(){ if(cb.checked){ chosen.push(dsh.id); } else { chosen = chosen.filter(function(x){ return x !== dsh.id; }); } store("chosen", chosen); renderPantry(); renderShop(); });
+    var txt = el("span"); txt.appendChild(el("b", null, dsh.name)); txt.appendChild(document.createTextNode(" ")); txt.appendChild(el("span", {"class":"muted"}, dsh.cat));
+    lab.appendChild(cb); lab.appendChild(txt); box.appendChild(lab);
+  }
   function renderDishes(){
     var box = $("dishes"); box.textContent = "";
-    dishes.forEach(function(dsh){
-      var id = "dish-" + dsh.id, lab = el("label", {"class":"dish", "for":id});
-      var cb = el("input", {type:"checkbox", id:id}); cb.checked = chosen.indexOf(dsh.id) > -1;
-      cb.addEventListener("change", function(){ if(cb.checked){ chosen.push(dsh.id); } else { chosen = chosen.filter(function(x){ return x !== dsh.id; }); } store("chosen", chosen); renderShop(); });
-      var txt = el("span"); txt.appendChild(el("b", null, dsh.name)); txt.appendChild(el("br")); txt.appendChild(el("span", {"class":"muted"}, dsh.why));
-      lab.appendChild(cb); lab.appendChild(txt); box.appendChild(lab);
+    box.appendChild(el("p", {"class":"muted", "style":"margin:0 0 4px"}, "Ukens forslag (uke " + ukeNr + "):"));
+    var vist = {};
+    ukensIder.forEach(function(rid){ vist[rid] = true; var d = finnRett(rid); if(d) lagRettRad(box, d); });
+    var ekstra = [];
+    chosen.forEach(function(cid){ if(!vist[cid]){ var d = finnRett(cid); if(d) ekstra.push(d); } });
+    if(ekstra.length){ box.appendChild(el("p", {"class":"muted", "style":"margin:12px 0 4px"}, "Valgt fra andre uker:")); ekstra.forEach(function(d){ lagRettRad(box, d); }); }
+    var visAlleBtn = el("button", {type:"button", "style":"margin-top:8px"}, "Vis alle " + dishes.length + " retter");
+    visAlleBtn.addEventListener("click", function(){
+      visAlleBtn.remove();
+      box.appendChild(el("p", {"class":"muted", "style":"margin:12px 0 4px"}, "Alle retter:"));
+      dishes.forEach(function(d){ if(!vist[d.id] && chosen.indexOf(d.id) === -1) lagRettRad(box, d); });
     });
+    box.appendChild(visAlleBtn);
   }
   function renderPantry(){
+    var items = {};
+    dishes.forEach(function(dsh){ if(chosen.indexOf(dsh.id) > -1){ dsh.ing.forEach(function(g){ items[g] = true; }); } });
+    var pantryItems = Object.keys(items).sort(function(a,b){ return a.localeCompare(b, "nb"); });
     var box = $("pantry"); box.textContent = "";
-    pantryItems.forEach(function(p, i){
-      var id = "pan-" + i, lab = el("label", {"class":"chip", "for":id}), cb = el("input", {type:"checkbox", id:id});
+    if(!pantryItems.length){ box.appendChild(el("p", {"class":"muted"}, "Velg middager først, så kommer ingrediensene her.")); return; }
+    pantryItems.forEach(function(p){
+      var pid = "pan-" + p.replace(/\s+/g,"-"), lab = el("label", {"class":"chip", "for":pid}), cb = el("input", {type:"checkbox", id:pid});
       cb.checked = have.indexOf(p) > -1;
       cb.addEventListener("change", function(){ if(cb.checked){ have.push(p); } else { have = have.filter(function(x){ return x !== p; }); } store("have", have); renderShop(); });
       lab.appendChild(cb); lab.appendChild(document.createTextNode(p)); box.appendChild(lab);
@@ -1102,7 +1146,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   /* ---- nutrients and foods (general food knowledge; real version cites Matvaretabellen) ---- */
   var nutrients = {
     "D-vitamin": {foods:["Laks","Makrell","Sild","Tran","Egg"], dish:"laks", tip:"Lite sol i mørketiden gjør fet fisk ekstra aktuelt i nord."},
-    "Jern": {foods:["Finnbiff og rødt kjøtt","Leverpostei","Linser","Spinat","Gresskarkjerner"], dish:"reinsdyr", tip:"C-vitamin i samme måltid, for eksempel paprika eller appelsin, hjelper kroppen å ta opp jern fra planter."},
+    "Jern": {foods:["Finnbiff og rødt kjøtt","Leverpostei","Linser","Spinat","Gresskarkjerner"], dish:"finnbiff", tip:"C-vitamin i samme måltid, for eksempel paprika eller appelsin, hjelper kroppen å ta opp jern fra planter."},
     "Magnesium": {foods:["Gresskarkjerner","Mandler","Havregryn","Linser og bønner","Mørk sjokolade"], dish:"linse", tip:"Nøtter og frø er et enkelt mellommåltid."},
     "B12": {foods:["Fisk og skalldyr","Egg","Melk og ost","Kjøtt"], dish:"omelett", tip:"Følger du et plantebasert kosthold, snakk med lege om B12."}
   };
