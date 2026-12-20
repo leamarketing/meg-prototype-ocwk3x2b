@@ -330,7 +330,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </article>
       <article class="card">
         <div class="card-head"><h3>Ny sak i VoteApp</h3><span class="tag fact">Dine interesser</span></div>
-        <p><b>Skal det bygges flere turstier langs Reisaelva?</b></p>
+        <p><b>Skal det bygges flere turstier i kommunen?</b></p>
         <p class="muted">Eksempelsak. Du får den fordi du følger «Natur og friluftsliv».</p>
         <div class="row"><a class="btn" href="#interesser">Se saker for meg</a></div>
       </article>
@@ -481,7 +481,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <label class="sr" for="day-kind">Type dag</label>
           <select id="day-kind"><option>Fødsel</option><option>Bryllup</option><option>Flytting</option><option>Første jobb</option><option>Barn født</option><option>Annet</option></select>
           <label class="sr" for="day-title">Hva skjedde</label>
-          <input type="text" id="day-title" placeholder="Kort tekst, for eksempel «Flyttet til Storslett»" maxlength="80">
+          <input type="text" id="day-title" placeholder="Kort tekst, for eksempel «Første jobb»" maxlength="80">
           <button class="primary" type="submit">Legg til</button>
         </form>
         <p class="muted" id="livet-msg" aria-live="polite"></p>
@@ -731,8 +731,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     }catch(e){}
   }
   /* Standardsted når man ikke har valgt selv: gjettes ut fra telefonens tidssone (Geir 22.11.2026). Ingen IP-adresse, ingenting sendes ut.
-     Står telefonen på norsk tid, er det Storslett som før. */
-  var TZSTED = {"Arctic/Longyearbyen":["Longyearbyen",78.223,15.647], "Europe/Stockholm":["Stockholm",59.329,18.069], "Europe/Copenhagen":["København",55.676,12.568],
+     Norsk tidssone gir Oslo (flest folk), byttes under Mine data. */
+  var TZSTED = {"Europe/Oslo":["Oslo",59.913,10.752], "Arctic/Longyearbyen":["Longyearbyen",78.223,15.647], "Europe/Stockholm":["Stockholm",59.329,18.069], "Europe/Copenhagen":["København",55.676,12.568],
     "Europe/Helsinki":["Helsinki",60.170,24.938], "Atlantic/Reykjavik":["Reykjavík",64.147,-21.942], "Europe/London":["London",51.507,-0.128], "Europe/Dublin":["Dublin",53.349,-6.260],
     "Europe/Berlin":["Berlin",52.520,13.405], "Europe/Amsterdam":["Amsterdam",52.370,4.895], "Europe/Paris":["Paris",48.857,2.352], "Europe/Madrid":["Madrid",40.417,-3.704],
     "Europe/Lisbon":["Lisboa",38.722,-9.139], "Europe/Rome":["Roma",41.903,12.496], "Europe/Warsaw":["Warszawa",52.230,21.012],
@@ -968,7 +968,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   function burstFrom(elm){ var r = elm.getBoundingClientRect(); confetti(r.left + r.width/2, r.top + r.height/2); }
 
   /* ---- smiles ---- */
-  var smiles = ["Visste du at oter holder hverandre i labben når de sover, så de ikke driver fra hverandre?","Et smil bruker færre muskler enn du tror, og gir mer tilbake enn du gir.","Nordlyset over Nordreisa har ingen billettpris. Se opp i kveld.","Dagens utfordring: si takk til tre personer før klokka tre.","Kaffe smaker best når den deles med en nabo.","Du trenger ikke ha alt på stell for å ha en god dag. Én god ting holder."];
+  var smiles = ["Visste du at oter holder hverandre i labben når de sover, så de ikke driver fra hverandre?","Et smil bruker færre muskler enn du tror, og gir mer tilbake enn du gir.","Nordlyset har ingen billettpris. Se opp i kveld.","Dagens utfordring: si takk til tre personer før klokka tre.","Kaffe smaker best når den deles med en nabo.","Du trenger ikke ha alt på stell for å ha en god dag. Én god ting holder."];
   var si = Math.floor(Math.random()*smiles.length);
   function showSmile(){ $("smile-text").textContent = smiles[si % smiles.length]; }
   showSmile(); $("smile-next").addEventListener("click", function(){ si++; showSmile(); burstFrom($("smile-next")); });
@@ -1095,16 +1095,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   /* ---- interests, cases, groups ---- */
   var interestList = ["Natur og friluftsliv","Helse og velvære","Mat og lokalproduksjon","Skole og barn","Veier og samferdsel","Kultur og frivillighet","Næring og arbeid"];
   var mine = store("interests") || (INN ? [] : ["Natur og friluftsliv","Helse og velvære","Mat og lokalproduksjon"]);
+  var EKS_BY = STEDKORT;
   var cases = [
-    {t:"Skal det bygges flere turstier langs Reisaelva?", i:"Natur og friluftsliv", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Bør skolene servere et varmt måltid hver dag?", i:"Skole og barn", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Skal lokal mat prioriteres i kommunale innkjøp?", i:"Mat og lokalproduksjon", s:"Under arbeid", by:"Nord-Troms"},
-    {t:"Trengs det et lavterskeltilbud for trening for eldre?", i:"Helse og velvære", s:"Åpen for svar", by:"Nordreisa"},
-    {t:"Bør E6 gjennom Storslett få lavere fartsgrense?", i:"Veier og samferdsel", s:"Avsluttet, oppfølging pågår", by:"Nordreisa"}
+    {t:"Skal det bygges flere turstier i kommunen?", i:"Natur og friluftsliv", s:"Åpen for svar", by:EKS_BY},
+    {t:"Bør skolene servere et varmt måltid hver dag?", i:"Skole og barn", s:"Åpen for svar", by:EKS_BY},
+    {t:"Skal lokal mat prioriteres i kommunale innkjøp?", i:"Mat og lokalproduksjon", s:"Under arbeid", by:EKS_BY},
+    {t:"Trengs det et lavterskeltilbud for trening for eldre?", i:"Helse og velvære", s:"Åpen for svar", by:EKS_BY},
+    {t:"Bør fartsgrensen i sentrum senkes?", i:"Veier og samferdsel", s:"Avsluttet, oppfølging pågår", by:EKS_BY}
   ];
   var groups = [
-    {n:"Turvenner i Nordreisa", i:"Natur og friluftsliv", m:"Tur hver søndag kl. 11"},
-    {n:"Sunn mat i nord", i:"Mat og lokalproduksjon", m:"Deler oppskrifter med lokale råvarer"},
+    {n:"Turvenner i " + EKS_BY, i:"Natur og friluftsliv", m:"Tur hver søndag kl. 11"},
+    {n:"Sunn mat lokalt", i:"Mat og lokalproduksjon", m:"Deler oppskrifter med lokale råvarer"},
     {n:"Stille stund", i:"Helse og velvære", m:"Digital meditasjon tirsdager kl. 20"},
     {n:"Stjerner og nordlys", i:"Natur og friluftsliv", m:"Varsler når nordlyset er sterkt"}
   ];
@@ -1526,8 +1527,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
   var MND = ["januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember"];
   var exampleDays = [
     {d:FY + "-" + p2(FM) + "-" + p2(FD), k:"Fødsel", t:NAVN + " blir født" + EKS},
-    {d:"1994-06-18", k:"Bryllup", t:"Bryllup i Nordreisa kirke (eksempel)"},
-    {d:"2005-08-01", k:"Flytting", t:"Flyttet til Storslett (eksempel)"}
+    {d:"1994-06-18", k:"Bryllup", t:"Bryllup (eksempel)"},
+    {d:"2005-08-01", k:"Flytting", t:"Flyttet hit (eksempel)"}
   ];
   /* Innlogget: bare fødselsdagen din fra profilen, ingen eksempeldager */
   var days = store("dager") || (INN ? exampleDays.slice(0, EGEN ? 1 : 0) : exampleDays.slice());
