@@ -743,7 +743,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
     "Asia/Tokyo":["Tokyo",35.676,139.650], "Asia/Singapore":["Singapore",1.352,103.820], "Australia/Sydney":["Sydney",-33.869,151.209], "Africa/Johannesburg":["Johannesburg",-26.204,28.047]};
   var TZG = TZSTED[TZ_EGEN];
   var STANDARD = TZG ? {type:"by", navn:TZG[0], lat:TZG[1], lon:TZG[2]} : {type:"by", navn:"Storslett", lat:69.768, lon:21.030};
-  var MITT = hentSted() || STANDARD;
+  var PROFSTED = PROF && typeof PROF.lat === "number" && typeof PROF.lon === "number" ? {type:"by", navn:PROF.sted || "Hjemstedet", lat:PROF.lat, lon:PROF.lon} : null;
+  var MITT = hentSted() || PROFSTED || STANDARD;
   var STEDKORT = MITT.type === "posisjon" ? "posisjonen din" : MITT.navn;
   /* Oversettelsen kjenner tekstene med «Storslett» og «Norsk tid.». Andre steder og egen tid byttes inn etterpå (lib/sprak.js). */
   window.MEG_BYTT = [];
