@@ -1297,7 +1297,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return 6371 * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
   /* Kontaktadresse for «Meld fra om ditt sted». DATA MANGLER: Geir velger adressen. Tom = knappen vises ikke. */
-  var MELD_EPOST = window.MEG_MELD_EPOST || "";
+  var MELD_EPOST = window.MEG_MELD_EPOST || "admin@voteapp.eu";
   function isoDag(d){ return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function arrSted(a){ return a.kommune && a.kommune !== "DATA MANGLER" ? (a.sted.indexOf(a.kommune) > -1 ? a.sted : a.sted + ", " + a.kommune) : a.sted; }
   function arrDato(iso){ var p = iso.split("-"); return +p[2] + "." + +p[1] + "."; }
