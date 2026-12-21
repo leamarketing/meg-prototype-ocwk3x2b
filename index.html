@@ -103,6 +103,12 @@ button:hover{filter:brightness(1.05)}
 .chip input{accent-color:var(--accent);margin:0}
 .chip:has(input:checked){background:var(--soft-accent);border-color:var(--accent)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+.finn{flex:1 1 100%;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.finn input[type=search]{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;flex:1 1 220px}
+.treff{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.treff button{font:inherit;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.treff button:hover,.treff button:focus-visible{background:var(--soft-accent);border-color:var(--accent)}
+.treff small{color:var(--muted);margin-left:6px}
 .mood{display:flex;gap:8px;flex-wrap:wrap}
 .mood button[aria-pressed="true"]{background:var(--soft-sun);border-color:var(--sun)}
 .smile{background:var(--soft-sun);border-color:transparent}
@@ -540,7 +546,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
           <label class="chip" for="st-by"><input type="radio" name="stedtype" value="by" id="st-by" checked> By</label>
           <label class="chip" for="st-pos"><input type="radio" name="stedtype" value="posisjon" id="st-pos"> Nøyaktig posisjon</label>
         </div>
-        <div class="row" id="sted-by"><label for="by-select">By</label><select id="by-select"></select></div>
+        <div class="row" id="sted-by"><label for="by-select">By</label><select id="by-select"></select>
+          <div class="finn"><label for="sted-sok">Finn stedet ditt</label><input type="search" id="sted-sok" autocomplete="off" autocapitalize="words" placeholder="Skriv by, tettsted eller bygd, for eksempel Rotsundelv"></div></div>
+        <p class="muted" id="sted-sok-msg" aria-live="polite"></p>
+        <ul class="treff" id="sted-treff" aria-label="Treff på steder"></ul>
+        <p class="muted">Stedssøket dekker hele Norge. Det du skriver der, sendes til Kartverkets åpne stedsnavn for å finne treff, uten navn og uten innlogging.</p>
         <div class="row" id="sted-pos" hidden><button type="button" id="pos-btn">Hent posisjonen min én gang</button></div>
         <p class="muted" id="sted-status" aria-live="polite"></p>
         <p class="muted">Stedet lagres bare i nettleseren på denne enheten og sendes aldri ut. Posisjonen hentes bare når du trykker på knappen, én gang, og aldri i bakgrunnen. Den lagres avrundet til om lag 100 meter. Klokkeslettene vises i norsk tid. «Last ned mine data» og «Slett alt» tar med stedet.</p>
@@ -557,6 +567,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script src="/lib/himmel.js?v=2026-11-20"></script>
 <script src="/lib/uka.js?v=2026-11-22"></script>
 <!-- Relativ sti, så forhåndsvisningen på raw.githack også finner skriptet. -->
+<script src="/portal/stedsok.js?v=2026-12-21"></script>
 <script src="/portal/hopp.js?v=2026-11-21b"></script>
 <script defer src="/lib/vendor/supabase-2.118.0.js?v=2026-12-16"></script>
 <script defer src="/portal/supabase-public.js"></script>
@@ -1579,6 +1590,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
       var b = (U && U.BYER ? U.BYER : []).filter(function(x){ return x[0] === sel.value; })[0];
       if(b){ nyttSted({type:"by", navn:b[0], lat:b[1], lon:b[2]}); }
     });
+    var sok = $("sted-sok"), treff = $("sted-treff"), smsg = $("sted-sok-msg"), tid = null, nr = 0;
+    if(sok && window.Stedsok){
+      sok.addEventListener("input", function(){
+        clearTimeout(tid); treff.textContent = ""; var q = sok.value.trim();
+        if(q.length < 2){ smsg.textContent = ""; nr++; return; }
+        tid = setTimeout(function(){
+          var mitt = ++nr; smsg.textContent = "Søker ...";
+          window.Stedsok.search(q).then(function(l){
+            if(mitt !== nr){ return; }
+            treff.textContent = "";
+            if(!l.length){ smsg.textContent = "Fant ingen steder med det navnet. Sjekk skrivemåten, eller skriv nærmeste tettsted. Du kan også bruke nøyaktig posisjon."; return; }
+            smsg.textContent = "Velg stedet du mener:";
+            l.slice(0, 8).forEach(function(p){
+              var li = document.createElement("li"), b = el("button", {type:"button"}, p.label);
+              if(p.type){ b.appendChild(el("small", null, p.type)); }
+              b.addEventListener("click", function(){
+                nyttSted({type:"by", navn:p.label, lat:Math.round(p.lat * 1000) / 1000, lon:Math.round(p.lon * 1000) / 1000});
+                treff.textContent = ""; smsg.textContent = ""; sok.value = "";
+              });
+              li.appendChild(b); treff.appendChild(li);
+            });
+          }).catch(function(){ if(mitt === nr){ treff.textContent = ""; smsg.textContent = "Stedssøket svarte ikke akkurat nå. Velg en by i listen, eller bruk posisjonen din."; } });
+        }, 400);
+      });
+    }
     $("st-by").addEventListener("change", function(){ $("sted-by").hidden = false; $("sted-pos").hidden = true; var b = (U && U.BYER ? U.BYER : []).filter(function(x){ return x[0] === sel.value; })[0]; nyttSted(b ? {type:"by", navn:b[0], lat:b[1], lon:b[2]} : null); });
     $("st-pos").addEventListener("change", function(){ $("sted-by").hidden = true; $("sted-pos").hidden = false; $("sted-status").textContent = "Trykk på knappen for å hente posisjonen én gang. Inntil da brukes " + stedNavn(sted()) + "."; });
     $("pos-btn").addEventListener("click", function(){
